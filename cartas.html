@@ -12,7 +12,7 @@
   <style>
     :root{--gold:#d8b983;--gold-light:#f0dfbe;--ink:#0c0e0e;--muted:#b4a99a;--border:rgba(216,185,131,.28)}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:auto!important}
     body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29221a 0%,#121211 40%,#0c0d0d 100%);color:#f9f3e8;font:14px/1.6 'Montserrat',Arial,sans-serif}
     a{color:inherit;text-decoration:none}
     button{font:inherit;cursor:pointer}
@@ -33,7 +33,7 @@
     .layout{width:min(1450px,calc(100% - 32px));margin:0 auto 72px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
     .choose{border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#1d1a16,#121313);padding:22px;position:sticky;top:15px;box-shadow:0 18px 40px rgba(0,0,0,.15)}
     .choose h2{font:500 34px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0 20px;color:var(--gold-light)}
-    .location-choice{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:17px 14px;margin:0 0 12px;background:#181816;color:#efe7da;border:1px solid rgba(255,255,255,.17);border-radius:10px;transition:background .2s,border-color .2s,transform .2s}
+    .location-choice{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:17px 14px;margin:0 0 12px;background:#181816;color:#efe7da;border:1px solid rgba(255,255,255,.17);border-radius:10px;transition:none!important}
     .location-choice:hover{transform:translateY(-2px);border-color:var(--gold)}
     .location-choice[aria-pressed="true"]{background:linear-gradient(135deg,#e8ce9d,#b99257);color:#1b160f;border-color:#e8ce9d;box-shadow:0 8px 22px #0004}
     .location-choice__arrow{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid currentColor;border-radius:50%;font-size:19px;font-weight:700}
@@ -68,11 +68,11 @@
     .book-cover .cover-name{font:500 clamp(29px,4vw,53px)/1 'Cormorant Garamond',serif;color:var(--gold-light)}
     .book-cover .cover-line{width:50px;height:1px;background:#bda275;margin:22px 0}
     .book-cover p{font-size:11px;line-height:2;letter-spacing:1px;color:#dacbb5;text-transform:uppercase}
-    .book.turning{animation:pageTurn .29s ease-out both;transform-origin:50% 50%}
+    .book.turning{animation:none!important;transform-origin:50% 50%}
     @keyframes pageTurn{from{opacity:.5;transform:perspective(1100px) rotateY(-5deg) translateX(9px)}to{opacity:1;transform:perspective(1100px) rotateY(0) translateX(0)}}
     .load-message{position:absolute;inset:0;z-index:5;display:grid;place-content:center;text-align:center;gap:13px;padding:20px;color:#eee0c6;background:#211d18;font-size:13px}
     .load-message[hidden]{display:none}
-    .load-message .spinner{width:30px;height:30px;border:2px solid #846e4a;border-top-color:#f9e3b8;border-radius:50%;animation:spin 1s linear infinite;margin:auto}
+    .load-message .spinner{width:30px;height:30px;border:2px solid #846e4a;border-top-color:#f9e3b8;border-radius:50%;animation:none!important;margin:auto}
     @keyframes spin{to{transform:rotate(360deg)}}
     .error{max-width:510px;margin:auto;line-height:1.9}
     .error a{text-decoration:underline;color:#fff4c8}
@@ -280,7 +280,7 @@
         if(token!==renderToken)return;
         book.className='book'+(open?'':' single');
         book.replaceChildren(...fragments);
-        book.classList.remove('turning');void book.offsetWidth;book.classList.add('turning');
+        book.classList.remove('turning');
         status.hidden=true;
         updateNavigation();
       }catch(e){if(token!==renderToken)return;console.error('No se pudo mostrar la carta',e);error('No pudimos mostrar la carta en este momento.')}
@@ -352,6 +352,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#590c0c,#1f0808 38%,#090707 80
 body{background:radial-gradient(ellipse at 85% 0%,#801414 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%);min-height:100vh}
 .choose,.reader{background:radial-gradient(ellipse at 100% 0%,#280b0b,#0e0e0e 58%);border-color:#b67d6e65}
 .location-choice{background:#171010}.location-choice[aria-pressed=true]{background:linear-gradient(135deg,#e8ce9d,#b99257);color:#1b160f}.tool:hover{background:#471010}
+</style>
+<style id="static-ruby-performance">
+/* Modo estático: sin repintados continuos ni desplazamientos animados. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html,body{background-color:#000;scroll-behavior:auto!important}
 </style>
 </body>
 </html>
