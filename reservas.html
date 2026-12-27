@@ -191,7 +191,26 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 .easy-reservation #deck-weather-notice strong{font-size:1rem}.easy-reservation #deck-weather-notice p{font-size:.9rem}
 </style>
 <link rel="canonical" href="https://la-tasca-santori.pages.dev/reservas">
-</head>
+<style id="arrival-policy-booking">
+.arrival-policy-early{padding:13px 15px;margin:10px 0 18px;border:1px solid #cba16b88;border-left:4px solid #e8c18a;border-radius:8px;background:#170c09;color:#fff0d7;font:500 13px/1.6 Montserrat,Arial,sans-serif}
+.arrival-policy-early strong{display:block;color:#ffdda5;font-weight:800;margin-bottom:3px}
+.arrival-time-note{margin:0;text-align:center;color:#f6d49d;font-weight:700;font-size:12px}
+#bookingPunctuality{border-color:#c9a16b;background:#170c09}
+html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:13px;line-height:1.6}
+#todayCloseNotice[data-other-open=true] .pause-other-actions{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#todayCloseNotice[data-other-open=true]{display:flex;flex-direction:column}
+#todayCloseNotice[data-other-open=true][hidden]{display:none!important}
+#todayCloseNotice[data-other-open=true]>strong{order:-3}
+#todayCloseNotice[data-other-open=true]>p{order:-2}
+#todayCloseNotice[data-other-open=true] #chooseOtherVenue{grid-column:1/-1;justify-self:center;min-height:58px;display:flex;align-items:center;justify-content:center;width:min(100%,450px);font-size:17px;background:#f1d39b;color:#211006;border:1px solid #ffe8b5;text-decoration:none;font-weight:800}
+#todayCloseNotice[data-other-open=true] #chooseOtherShift,#todayCloseNotice[data-other-open=true] #chooseTomorrow{background:transparent;color:#f5dbad;font-size:12px;text-decoration:underline;padding:4px}
+#todayCloseNotice[data-other-open=true] .pause-contact-primary::after{animation:none!important;opacity:.2}
+#todayCloseNotice[data-other-open=true] .pause-contact-primary{min-height:44px;font-size:14px;max-width:370px}
+#quickVenueButtons button[data-recommended=true]{border:2px solid #e6ca91;box-shadow:0 0 0 1px #e6ca9140}
+#quickVenueButtons button[data-recommended=true]::after{content:"Consultá disponibilidad";font-size:11px;color:#f9da9c;font-weight:750}
+html[lang^=en] #quickVenueButtons button[data-recommended=true]::after{content:"Check availability"}html[lang^=pt] #quickVenueButtons button[data-recommended=true]::after{content:"Consulte a disponibilidade"}
+#quickVenueButtons button[data-recommended=true][aria-pressed=true]::after{color:#392008}
+</style></head>
 <body>
 <main class="layout">
  <a class="back" href="index.html">← Volver a La Tasca y Santori</a>
@@ -219,7 +238,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   <section class="panel" aria-labelledby="formHeading">
    <div class="easy-reservation-prompt" aria-label="Guía para reservar"><h2>Reserva fácil, paso a paso</h2><p><strong>1.</strong> Elegí restaurante. <strong>2.</strong> Elegí fecha, horario y personas. <strong>3.</strong> Escribí tu nombre y teléfono. <strong>4.</strong> Confirmá y guardá el comprobante.</p><p><a href="modo-facil.html">← Volver al Modo fácil</a></p></div>
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
-   <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
+   <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p><p class="arrival-policy-early" data-no-translate><strong>◷ <span data-book-fast-lang="es">15 minutos de tolerancia</span><span data-book-fast-lang="en">15-minute grace period</span><span data-book-fast-lang="pt">15 minutos de tolerância</span></strong> <span data-book-fast-lang="es">Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp.</span><span data-book-fast-lang="en">Please arrive on time. We hold your table for 15 minutes from your booked time; after that, if you have not arrived, the table will be released. If you are running late, let us know on WhatsApp.</span><span data-book-fast-lang="pt">Esperamos você no horário. Guardamos sua mesa por 15 minutos a partir do horário reservado; depois desse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp.</span></p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
    <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><div class="pause-contact-actions" id="pauseContactActions" hidden><a id="pauseContactPrimary" class="pause-contact-primary" target="_blank" rel="noopener noreferrer"></a><a id="pauseContactSantori" class="pause-contact-secondary" target="_blank" rel="noopener noreferrer" hidden></a><small id="pauseContactFoot"></small></div><div class="pause-other-actions"><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div></div>
 <section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical de <strong>22:00 a 23:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 to 11:00 PM</strong></span><span data-book-fast-lang="pt">Show musical das <strong>22h às 23h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
@@ -259,7 +278,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
       <span id="serviceHoursHint" data-no-translate style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
       <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
     </label>
-    <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div>
+    <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div><p class="wide arrival-time-note" data-no-translate>◷ <span data-book-fast-lang="es">15 minutos de tolerancia</span><span data-book-fast-lang="en">15-minute grace period</span><span data-book-fast-lang="pt">15 minutos de tolerância</span></p>
     <aside id="kitchen-hours-notice" class="wide" role="status" aria-live="polite" aria-atomic="true" data-no-translate>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       <div><strong id="kitchenHoursTitle">Horario de cocina · Almuerzo hasta las 15:30 hs</strong><p id="kitchenHoursDetail">Para disfrutar tu experiencia, te pedimos realizar tu pedido antes del cierre de cocina.</p></div>
@@ -293,7 +312,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
     <aside class="booking-punctuality wide" id="bookingPunctuality" aria-label="Condiciones de puntualidad de la reserva">
      <div class="clock-icon" aria-hidden="true">◷</div>
      <strong id="bookingPunctualityTitle">Tolerancia de llegada: 15 minutos</strong>
-     <p id="bookingPunctualityText">Te esperamos a la hora de tu reserva. Contás con 15 minutos de tolerancia; pasado ese tiempo, si no te presentaste, la mesa quedará liberada. Si tenés una demora, avisanos por WhatsApp.</p>
+     <p id="bookingPunctualityText">Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp.</p>
     </aside>
     <button class="submit wide" id="send" type="submit" disabled>Verificando disponibilidad…</button>
     <p class="notice wide" id="notice" role="status" aria-live="polite"></p>
@@ -365,7 +384,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   for(const node of [
    timeInput.closest("label"),document.querySelector("#quickTimeButtons"),availabilityBox,
    form.elements.guest_name.closest("label"),form.elements.phone.closest("label"),
-   form.querySelector(".quick-notes"),form.querySelector(".agree"),document.querySelector("#bookingPunctuality")
+   form.querySelector(".quick-notes"),form.querySelector(".agree"),document.querySelector("#bookingPunctuality"),form.querySelector(".arrival-time-note")
   ])node.classList.toggle("holiday-hidden",active);
   if(!active)return;
   document.querySelector("#holidayBookingTitle").textContent=copy[dateInput.value.endsWith("-24")?0:1];
@@ -468,7 +487,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    waitDetail:n=>"No quedan suficientes lugares para "+n+" personas en el salón a esa hora. Podés anotarte en la lista de espera; te contactaremos por WhatsApp si se libera una mesa. No queda confirmada.",
    previewError:"No pudimos consultar el cupo",
    previewErrorDetail:"Podés continuar. Al enviar, el sistema verificará si queda lugar y te informará si tu reserva está confirmada o pasa a lista de espera.",
-   confirmBtn:"Confirmar mi reserva",waitBtn:"Anotarme en la lista de espera",
+   confirmBtn:"Confirmar mi reserva · 15 min de tolerancia",waitBtn:"Anotarme en la lista de espera",
    submitting:"Verificando disponibilidad y registrando tus datos...",
    confirmedSuccess:"¡Tu reserva quedó confirmada! Gracias por elegir La Tasca y Santori. Importante: tenés 15 minutos de tolerancia desde el horario reservado. Si no te presentás, la mesa quedará liberada. Si vas a demorarte, avisanos por WhatsApp. ¡Te esperamos!",
    waitlistSuccess:"Por ahora no quedan mesas disponibles para ese turno. Tus datos quedaron en LISTA DE ESPERA, pero tu reserva NO está confirmada. Si se libera una mesa, nos comunicaremos por WhatsApp.",
@@ -511,7 +530,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    waitDetail:n=>"There aren't enough seats for "+n+" guests in the dining room at this time. You can join the waiting list and we'll message you on WhatsApp if a table opens up. This is NOT a confirmed booking.",
    previewError:"Couldn't check availability",
    previewErrorDetail:"You can continue. When you submit, we'll check availability and tell you whether your booking is confirmed or placed on the waiting list.",
-   confirmBtn:"Confirm my booking",waitBtn:"Join the waiting list",
+   confirmBtn:"Confirm my booking · 15 min grace period",waitBtn:"Join the waiting list",
    submitting:"Checking availability and saving your details…",
    confirmedSuccess:"Your booking is confirmed! Thank you for choosing La Tasca & Santori. Please note: there is a 15-minute grace period from your booked time. If you do not arrive, the table will be released. If you are running late, please message us on WhatsApp. We look forward to welcoming you!",
    waitlistSuccess:"There are currently no tables available for this time. You've joined the WAITING LIST, but your table is NOT confirmed. We'll contact you via WhatsApp if a table becomes available.",
@@ -554,7 +573,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    waitDetail:n=>"Não há lugares suficientes para "+n+" pessoas no salão nesse horário. Você pode entrar na lista de espera e entraremos em contato pelo WhatsApp se houver uma mesa disponível. A reserva NÃO está confirmada.",
    previewError:"Não foi possível consultar a disponibilidade",
    previewErrorDetail:"Você pode continuar. Ao enviar, verificaremos a disponibilidade e informaremos se sua reserva foi confirmada ou se entrou na lista de espera.",
-   confirmBtn:"Confirmar minha reserva",waitBtn:"Entrar na lista de espera",
+   confirmBtn:"Confirmar minha reserva · 15 min de tolerância",waitBtn:"Entrar na lista de espera",
    submitting:"Verificando a disponibilidade e registrando seus dados…",
    confirmedSuccess:"Sua reserva está confirmada! Obrigado por escolher La Tasca e Santori. Atenção: há uma tolerância de 15 minutos após o horário reservado. Se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp. Esperamos por você!",
    waitlistSuccess:"No momento, não há mesas disponíveis para esse horário. Você entrou na LISTA DE ESPERA, mas sua reserva NÃO está confirmada. Entraremos em contato pelo WhatsApp se uma mesa ficar disponível.",
@@ -568,9 +587,9 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   }
  };
  const punctualityText={
-  es:{title:"Tolerancia de llegada: 15 minutos",detail:"Te esperamos a la hora de tu reserva. Contás con 15 minutos de tolerancia; pasado ese tiempo, si no te presentaste, la mesa quedará liberada. Si tenés una demora, avisanos por WhatsApp."},
-  en:{title:"Arrival grace period: 15 minutes",detail:"Please arrive at your reserved time. Your table will be held for 15 minutes; if you have not arrived after that, it will be released. If you are running late, let us know via WhatsApp."},
-  pt:{title:"Tolerância de chegada: 15 minutos",detail:"Chegue no horário reservado. Há uma tolerância de 15 minutos; após esse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp."}
+  es:{title:"Tolerancia de llegada: 15 minutos",detail:"Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp."},
+  en:{title:"Arrival grace period: 15 minutes",detail:"Please arrive on time. We hold your table for 15 minutes from your booked time; after that, if you have not arrived, the table will be released. If you are running late, let us know on WhatsApp."},
+  pt:{title:"Tolerância de chegada: 15 minutos",detail:"Esperamos você no horário. Guardamos sua mesa por 15 minutos a partir do horário reservado; depois desse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp."}
  };
  const updatePunctualityText=()=>{
   const copy=punctualityText[getLang()]||punctualityText.es;
@@ -863,6 +882,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    const contactActions=document.querySelector("#pauseContactActions"),primaryContact=document.querySelector("#pauseContactPrimary"),secondaryContact=document.querySelector("#pauseContactSantori");
    contactActions.hidden=!showContact;
    notice.classList.toggle("pause-contact-active",Boolean(showContact));
+   notice.dataset.otherOpen=String(Boolean(showContact&&other));
    if(showContact){
     const selected=form.elements.venue.value;
     const contactVenue=closed.includes(selected)?selected:closed.includes("La Tasca")?"La Tasca":"Santori";
@@ -877,18 +897,18 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   document.querySelector("#pauseVenueTitle").textContent=!ps?.loaded?words.loading:other?words.one(closed[0]):words.all;
   document.querySelector("#pauseVenueDetail").textContent=!ps?.loaded?words.wait:other?words.detail(other):words.full;
    if(showContact){
-    document.querySelector("#pauseVenueTitle").textContent=(other?closed[0]+" · ":"")+shiftWord+" · "+contactCopy.title;
-    document.querySelector("#pauseVenueDetail").textContent=contactCopy.hint;
+    document.querySelector("#pauseVenueTitle").textContent=other?({es:other+" · Consultá disponibilidad",en:other+" · Check availability",pt:other+" · Consulte a disponibilidade"}[lang]+" · "+shiftWord):shiftWord+" · "+contactCopy.title;
+    document.querySelector("#pauseVenueDetail").textContent=(other?closed[0]+" · "+contactCopy.title+". ":"")+contactCopy.hint;
    }
   document.querySelector("#chooseTomorrow").textContent=words.dates;
-  switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other):"";
+  switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other)+" ↗":"";
   const shiftLink=document.querySelector("#chooseOtherShift");
   shiftLink.hidden=!ps?.loaded||shiftBlocked(alternate)||alternate==="lunch"&&nowClock()>="15:15";
   shiftLink.dataset.shift=alternate;shiftLink.textContent=words.otherShift;
   if(lang==="es"&&alternate==="lunch")shiftLink.textContent="Consultar disponibilidad para el almuerzo";
   for(const control of document.querySelectorAll("[data-quick-venue]")){
    const paused=dateInput.value===today()&&closed.includes(control.dataset.quickVenue);
-   control.dataset.pausedToday=String(paused);
+   control.dataset.pausedToday=String(paused);control.dataset.recommended=String(Boolean(showContact&&other===control.dataset.quickVenue));
    control.setAttribute("aria-label",control.dataset.quickVenue+(paused?" · "+words.one(control.dataset.quickVenue).split(" · ")[1]:""));
   }
   document.querySelector(".panel[aria-labelledby='formHeading']").classList.toggle("request-paused",blocked);
@@ -1043,7 +1063,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 })();
 </script>
 <script src="booking-receipt.js?v=3"></script>
-<script src="booking-pause-banner.js?v=15" defer></script>
+<script src="booking-pause-banner.js?v=16" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
 <script id="booking-fast-ux-script">
