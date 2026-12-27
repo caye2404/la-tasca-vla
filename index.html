@@ -2894,6 +2894,7 @@ html.fi26-nochebuena #salonCompletoAviso{display:none!important}
 
 <body id="page-start" tabindex="-1">
 
+<div class="cl-authorship-strip" data-no-translate><a href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer"><span data-home-lang="es">Diseñado por</span><span data-home-lang="en">Designed by</span><span data-home-lang="pt">Design por</span> <strong>CayeLab (Cayetano)</strong></a></div>
 <header class="premium-header"><div class="premium-header-inner"><div class="hero-logos">
 
         <div class="hero-logo-wrap">
@@ -3839,7 +3840,11 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
   <div class="site-footer__divider" aria-hidden="true"></div>
   <p class="site-footer__legal">© 2026 La Tasca &amp; Santori · Todos los derechos reservados.</p>
   <div class="site-footer__credit" aria-label="Crédito de diseño y desarrollo web" data-no-translate>
-    <a class="site-footer__credit-label" href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer"><span><span data-home-lang="es">Diseñado por</span><span data-home-lang="en">Designed by</span><span data-home-lang="pt">Design por</span></span><strong class="cl-footer-name">CayeLab</strong></a>
+    <a id="cl-author-card" class="site-footer__credit-label cl-author-card" href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer">
+  <span class="cl-author-identity"><svg aria-hidden="true" width="54" height="54" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="cl-credit-gradient" x2="1" y2="1"><stop stop-color="#79f0d3"/><stop offset="1" stop-color="#83afff"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#101b29"/><path d="M41 16A22 22 0 1 0 41 48" fill="none" stroke="#f1f5fa" stroke-width="8"/><path d="M45 15v33h13" fill="none" stroke="url(#cl-credit-gradient)" stroke-width="8" stroke-linejoin="bevel"/></svg><span class="cl-author-wordmark"><strong class="cl-footer-name">CayeLab</strong><span class="cl-author-person">Cayetano Benítez</span></span></span>
+  <span class="cl-author-work"><span data-home-lang="es">Diseño y desarrollo web</span><span data-home-lang="en">Web design &amp; development</span><span data-home-lang="pt">Design e desenvolvimento web</span></span>
+  <span class="cl-author-visit"><span data-home-lang="es">Conocé CayeLab</span><span data-home-lang="en">Discover CayeLab</span><span data-home-lang="pt">Conheça a CayeLab</span> <span aria-hidden="true">↗</span></span>
+</a>
   </div>
 </footer>
 
@@ -4221,6 +4226,33 @@ for(const group of groups){const els=group.classList.contains('winery-double-rai
 window.addEventListener('site:languagechange',sync);sync();
 })();</script>
 <script src="location-guard.js?v=2" defer></script>
+<style id="cl-mobile-rails-author-20261227">
+.cl-authorship-strip{display:flex;justify-content:center;align-items:center;min-height:25px;padding:4px 12px;background:#080808;border-bottom:1px solid rgba(224,190,133,.23);font-size:10px;line-height:1.4;letter-spacing:.075em;text-align:center;color:#c8b79b}
+.cl-authorship-strip a{color:inherit;text-decoration:none}.cl-authorship-strip strong{color:#e8ce9d;font-weight:600}.cl-authorship-strip a:hover{text-decoration:underline}
+.site-footer #cl-author-card{box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;gap:10px;width:min(100%,380px);margin:0 auto;padding:22px 18px!important;border:1px solid rgba(222,190,135,.46);border-radius:12px;background:linear-gradient(135deg,#101b29 0%,#0b0b0c 70%);color:#e9d5af;letter-spacing:normal;text-decoration:none;box-shadow:none;transition:none}
+#cl-author-card .cl-author-identity{display:flex;align-items:center;gap:13px;text-align:left}#cl-author-card svg{flex:0 0 54px;display:block}
+#cl-author-card .cl-author-wordmark{display:flex;flex-direction:column;gap:2px}#cl-author-card .cl-footer-name{font-family:inherit;font-size:27px;line-height:1.12;color:#fff;font-weight:700;letter-spacing:-.025em}
+#cl-author-card .cl-author-person{font-size:14px;color:#d7e2ea;letter-spacing:.015em}#cl-author-card .cl-author-work{font-size:12px;color:#bfc8ce}
+#cl-author-card .cl-author-visit{width:100%;padding-top:10px;border-top:1px solid rgba(121,240,211,.19);color:#9cebd8;font-size:12px;font-weight:650}
+#cl-author-card:focus-visible{outline:2px solid #79f0d3;outline-offset:4px}
+.payment-methods__marquee .payment-methods__track{animation-duration:25s!important}
+@media(max-width:760px){
+.cl-authorship-strip{font-size:10px;min-height:24px}
+.winery-double-rail{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;width:100%;min-width:0;overflow:hidden}
+.winery-double-rail>.winery-marquee{display:block!important;visibility:visible!important;width:100%;min-width:0;max-width:100%;height:auto;min-height:46px;margin:0;padding:8px 0}
+.winery-double-rail .winery-marquee__item{font-size:clamp(19px,5.2vw,24px)!important;white-space:nowrap}
+.winery-double-rail .winery-marquee__grape{font-size:12px!important}
+.winery-double-rail .winery-rail-1 .winery-marquee__track{animation-duration:56s!important}
+.winery-double-rail .winery-rail-2 .winery-marquee__track{animation-duration:59s!important;animation-direction:reverse!important}
+.payment-methods__marquee .payment-methods__track{animation-duration:20s!important}
+.site-footer #cl-author-card{width:min(100%,340px);padding:18px 14px!important}
+body.cl-has-dock{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}
+body.cl-credit-visible #easyModeFloating:not(:focus-visible),body.cl-credit-visible #cl-back-to-top:not(:focus-visible){visibility:hidden!important;pointer-events:none!important}
+}
+</style>
+<script id="cl-footer-clearance-20261227">
+(function(){var card=document.getElementById('cl-author-card');if(!card||!('IntersectionObserver' in window))return;new IntersectionObserver(function(entries){document.body.classList.toggle('cl-credit-visible',entries[0].isIntersecting);},{threshold:0}).observe(card);})();
+</script>
 </body>
 
 </html>
