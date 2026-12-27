@@ -3,3 +3,8 @@
 
 body{background:radial-gradient(ellipse at 18% 15%,#590c0c,#1f0808 39%,#090707 82%)}.header{background:linear-gradient(110deg,#090707,#2a0909,#090707)}.band{background:linear-gradient(110deg,#0f0808,#4c0a0a,#0f0808)}.footer{background:#0a0707}
 body{background:radial-gradient(ellipse at 90% 0%,#751111 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%)}.header{background:linear-gradient(105deg,#080808,#200a0a,#080808)}.band{background:radial-gradient(ellipse at 100% 0%,#661010 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%)}.footer{background:#080808}
+
+.review-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.review-links a{padding:12px 18px;border:1px solid var(--line);border-radius:8px;color:var(--gold);text-decoration:underline}
+.review-links a:hover,.review-links a:focus-visible{background:#490f0f;color:var(--cream)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

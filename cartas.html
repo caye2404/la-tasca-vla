@@ -8,7 +8,7 @@
   <title>Cartas y menú | La Tasca &amp; Santori, Villa La Angostura</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root{--gold:#d8b983;--gold-light:#f0dfbe;--ink:#0c0e0e;--muted:#b4a99a;--border:rgba(216,185,131,.28)}
     *{box-sizing:border-box}
@@ -131,6 +131,14 @@
 </style>
 <link rel="canonical" href="https://la-tasca-santori.pages.dev/cartas">
 <style>.reservation-arrival-note{font:500 13px/1.6 system-ui,sans-serif;color:inherit;margin:10px 0 18px;padding:10px 12px;border:1px solid #b79a6b;border-radius:7px}.reservation-arrival-note strong{display:block;margin-bottom:3px;font-weight:800}</style><style>.menu-arrival-mobile{display:none}@media(max-width:760px){.menu-arrival-mobile{display:block}}</style><link rel="stylesheet" href="location-guard.css?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="La Tasca &amp; Santori">
+<meta property="og:title" content="Cartas y menú | La Tasca &amp; Santori, Villa La Angostura">
+<meta property="og:description" content="Consultá las cartas de La Tasca, cocina patagónica, y Santori, sushi Nikkei, en Puerto Manzano, Villa La Angostura. Menús, reservas y Take Away.">
+<meta property="og:url" content="https://la-tasca-santori.pages.dev/cartas">
+<meta property="og:image" content="https://la-tasca-santori.pages.dev/portada-tasca-invierno-2026.webp">
+<meta property="og:image:alt" content="La Tasca y Santori en Puerto Manzano">
 </head>
 <body>
   <header class="topbar">
@@ -294,7 +302,9 @@
       $('sidebarReserve').href=d.whatsapp;$('mobileReserve').href=d.whatsapp;$('originalPdf').href=d.pdf;
       $('sidebarOrder').href='pedidos.html';$('mobileOrder').href='pedidos.html';
       document.querySelectorAll('[data-restaurant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.restaurant===key)));
-      history.replaceState(null,'','?restaurante='+key);
+      const menuUrl=new URL(location.href);
+      menuUrl.searchParams.set('restaurante',key);
+      history.replaceState(null,'',menuUrl);
       book.replaceChildren();updateNavigation();loading('Abriendo la carta de '+d.name+'…');
       try{
         if(!window.pdfjsLib)throw new Error('Librería PDF no disponible');
