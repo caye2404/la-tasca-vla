@@ -1130,4 +1130,13 @@ input:disabled,select:disabled,textarea:disabled{background:#181515}
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html,body{background-color:#000;scroll-behavior:auto!important}
 body{background:radial-gradient(ellipse at 0% 0%,#810d0d 0%,#300404 22%,#100202 42%,#000 75%)!important}</style>
+<style id="emerald-waitlist">
+/* Solo este botón recupera un pulso ligero, de opacidad y escala. */
+#salonCompletoAviso .salon-completo-secondary,#todayCloseNotice .pause-contact-primary{position:relative;isolation:isolate;color:#fff!important;background:linear-gradient(135deg,#177c51,#085b3b 72%)!important;border:1px solid #a4e4b8!important;border-radius:8px;box-shadow:0 3px 12px #0006}
+#salonCompletoAviso .salon-completo-secondary:hover,#todayCloseNotice .pause-contact-primary:hover{background:#168455!important;border-color:#e1ffdf!important}
+#salonCompletoAviso .salon-completo-secondary::before,#todayCloseNotice .pause-contact-primary::before{background:#c9ffdc;box-shadow:0 0 0 3px #c9ffdc22}
+#salonCompletoAviso .salon-completo-secondary::after,#todayCloseNotice .pause-contact-primary::after{content:"";position:absolute;inset:-5px;pointer-events:none;border:2px solid #6ce5a6;border-radius:12px;opacity:.45;animation:waitlistSoftPulse 2.7s ease-in-out infinite!important}
+@keyframes waitlistSoftPulse{0%,100%{opacity:.24;transform:scale(1)}50%{opacity:.88;transform:scale(1.018)}}
+@media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-secondary::after,#todayCloseNotice .pause-contact-primary::after{animation:none!important;opacity:.5}}
+</style>
 </body></html>
