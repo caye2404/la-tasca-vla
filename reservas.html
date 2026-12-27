@@ -454,7 +454,8 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   const syncBookingSector=()=>{
    const select=form.elements.sector,venue=form.elements.venue.value,w=sectorCopy[getLang()]||sectorCopy.es;
    const old=select.value;
-   const choices=venue==="La Tasca"?[["salon",w.salon],["deck-alto",w.alto],["deck-bajo",w.bajo]]:venue==="Santori"?[["sushi",w.sushi]]:[["",w.first]];
+   const deckEntry=new URLSearchParams(location.search).get("sector")==="deck";
+    const choices=venue==="La Tasca"?(deckEntry?[["",getLang()==="en"?"Choose a deck":getLang()==="pt"?"Escolha o deck":"Elegí tu Deck"],["deck-alto",w.alto],["deck-bajo",w.bajo],["salon",w.salon]]:[["salon",w.salon],["deck-alto",w.alto],["deck-bajo",w.bajo]]):venue==="Santori"?[["sushi",w.sushi]]:[["",w.first]];
    select.replaceChildren(...choices.map(([v,label])=>new Option(label,v)));
    if(choices.some(([v])=>v===old))select.value=old;
    document.querySelector("#bookingSectorTitle").textContent=w.title;
@@ -490,11 +491,11 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Elegí restaurante, fecha, horario y personas para consultar lugares disponibles.",
    checking:"Consultando disponibilidad…",checkingDetail:"Estamos comprobando los lugares para el turno seleccionado.",
    available:"Hay lugar para tu grupo",
-   availableDetail:n=>n+" lugares disponibles en el salón para este turno. La reserva se confirma al finalizar.",
+   availableDetail:n=>n+" lugares disponibles en el sector elegido para este turno. La reserva se confirma al finalizar.",
    wait:"Sin disponibilidad · Lista de espera",
    waitDetail:n=>"No quedan suficientes lugares para "+n+" personas en el salón a esa hora. Podés anotarte en la lista de espera; te contactaremos por WhatsApp si se libera una mesa. No queda confirmada.",
    previewError:"No pudimos consultar el cupo",
-   previewErrorDetail:"Podés continuar. Al enviar, el sistema verificará si queda lugar y te informará si tu reserva está confirmada o pasa a lista de espera.",
+   previewErrorDetail:"No podemos confirmar tu mesa en este momento. Probá otro horario o consultanos por WhatsApp.",
    confirmBtn:"Confirmar mi reserva · 15 min de tolerancia",waitBtn:"Anotarme en la lista de espera",
    submitting:"Verificando disponibilidad y registrando tus datos...",
    confirmedSuccess:"¡Tu reserva quedó confirmada! Gracias por elegir La Tasca y Santori. Importante: tenés 15 minutos de tolerancia desde el horario reservado. Si no te presentás, la mesa quedará liberada. Si vas a demorarte, avisanos por WhatsApp. ¡Te esperamos!",
@@ -533,11 +534,11 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Choose your restaurant, date, time and party size to check available seats.",
    checking:"Checking availability…",checkingDetail:"We're checking availability for your selected time.",
    available:"A table is available for your group",
-   availableDetail:n=>n+" seats are available in the dining room for this time slot. Your booking is confirmed when you finish.",
+   availableDetail:n=>n+" seats are available in the selected area for this time slot. Your booking is confirmed when you finish.",
    wait:"Fully booked · Waiting list",
    waitDetail:n=>"There aren't enough seats for "+n+" guests in the dining room at this time. You can join the waiting list and we'll message you on WhatsApp if a table opens up. This is NOT a confirmed booking.",
    previewError:"Couldn't check availability",
-   previewErrorDetail:"You can continue. When you submit, we'll check availability and tell you whether your booking is confirmed or placed on the waiting list.",
+   previewErrorDetail:"We cannot confirm your table right now. Try another time or contact us on WhatsApp.",
    confirmBtn:"Confirm my booking · 15 min grace period",waitBtn:"Join the waiting list",
    submitting:"Checking availability and saving your details…",
    confirmedSuccess:"Your booking is confirmed! Thank you for choosing La Tasca & Santori. Please note: there is a 15-minute grace period from your booked time. If you do not arrive, the table will be released. If you are running late, please message us on WhatsApp. We look forward to welcoming you!",
@@ -576,11 +577,11 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Escolha o restaurante, a data, o horário e o número de pessoas para consultar os lugares disponíveis.",
    checking:"Consultando disponibilidade…",checkingDetail:"Estamos verificando as vagas para o horário selecionado.",
    available:"Há lugar para seu grupo",
-   availableDetail:n=>n+" lugares disponíveis no salão para este horário. Sua reserva será confirmada ao finalizar.",
+   availableDetail:n=>n+" lugares disponíveis no setor escolhido para este horário. Sua reserva será confirmada ao finalizar.",
    wait:"Sem disponibilidade · Lista de espera",
    waitDetail:n=>"Não há lugares suficientes para "+n+" pessoas no salão nesse horário. Você pode entrar na lista de espera e entraremos em contato pelo WhatsApp se houver uma mesa disponível. A reserva NÃO está confirmada.",
    previewError:"Não foi possível consultar a disponibilidade",
-   previewErrorDetail:"Você pode continuar. Ao enviar, verificaremos a disponibilidade e informaremos se sua reserva foi confirmada ou se entrou na lista de espera.",
+   previewErrorDetail:"Não podemos confirmar sua mesa neste momento. Tente outro horário ou fale conosco pelo WhatsApp.",
    confirmBtn:"Confirmar minha reserva · 15 min de tolerância",waitBtn:"Entrar na lista de espera",
    submitting:"Verificando a disponibilidade e registrando seus dados…",
    confirmedSuccess:"Sua reserva está confirmada! Obrigado por escolher La Tasca e Santori. Atenção: há uma tolerância de 15 minutos após o horário reservado. Se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp. Esperamos por você!",
