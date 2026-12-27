@@ -2,7 +2,7 @@
 // No consulta ni expone nombres, teléfonos ni datos de reservas.
 (()=>{
  "use strict";
- const endpoint="https://jtcltmnulmxvzqmlhgge.supabase.co/rest/v1/rpc/reservation_online_pause_shift_status";
+ const endpoint="https://jtcltmnulmxvzqmlhgge.supabase.co/rest/v1/rpc/reservation_online_pause_shift_status_v2";
  const key="sb_publishable_oNcWsBjaDpmvN3zMzNtRww_Z9HbpqGN";
  const localDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  // La advertencia extraordinaria corresponde únicamente a esta noche.
@@ -65,7 +65,7 @@
  if(homeAnchor)homeAnchor.before(banner);
  else if(bookingAnchor)bookingAnchor.before(banner);
  else document.body.prepend(banner);
- let state={date:localDay(),pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},loaded:false};
+ let state={date:localDay(),pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},deckPausedByShift:{lunch:false,dinner:false},loaded:false};
  const copy={
   es:{lunch:"Almuerzo",dinner:"Cena",eyebrow:"HOY · DISPONIBILIDAD DE MESAS",title:"Reservas online pausadas",both:s=>s+" · Reservas online pausadas",one:(s,v)=>v+" · "+s+" con reservas online pausadas",status:(s,v)=>(v.length===2?"La Tasca y Santori":v[0])+": reservas online pausadas para "+(s==="Cena"?"la cena":"el almuerzo"),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" en "+v:""),dates:"Ver otras fechas",cancel:"Consultar por WhatsApp · Lista de espera",hint:"Mesas para 2 a 4 personas: ¡consultanos! Pueden liberarse lugares durante el servicio. Si no hay disponibilidad, podés ingresar a la lista de espera.",foot:"Grupos de más de 4 personas: consultá por WhatsApp para confirmar disponibilidad antes de venir.",open:(s,v)=>"También podés consultar disponibilidad para "+(s==="Cena"?"la cena":"el almuerzo")+(v?" en "+v:"")+".",noOther:"",prefill:s=>"Hola, quisiera consultar si se liberó alguna mesa para hoy ("+s+") o ingresar a la lista de espera. Somos ___ personas. ¡Gracias!"},
   en:{lunch:"Lunch",dinner:"Dinner",eyebrow:"TODAY · TABLE AVAILABILITY",title:"Online bookings paused",both:s=>s+" · Online bookings paused",one:(s,v)=>v+" · "+s+" online bookings paused",status:(s,v)=>(v.length===2?"La Tasca and Santori":v[0])+": online bookings paused for "+s.toLowerCase(),book:(s,v)=>"Book "+s.toLowerCase()+(v?" at "+v:""),dates:"Other dates",cancel:"WhatsApp enquiries · Waiting list",hint:"Tables for 2–4 guests: ask us! Tables may become available during service. If none are available, you can join the waiting list.",foot:"Groups of more than 4 guests: contact us on WhatsApp to confirm availability before arriving.",open:(s,v)=>"You can also check availability for "+s.toLowerCase()+(v?" at "+v:"")+".",noOther:"",prefill:s=>"Hello, is a table available for "+s+" today? If not, may we join the waiting list? We are ___ guests. Thank you!"},
@@ -74,7 +74,7 @@
  const render=()=>{
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
-  const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(!state.loaded||state.date!==day||state.pausedByShift.dinner.length===2);
+  const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
   if(deckOnly&&!orderPage){
    const d={
     es:{title:"Salones completos · Deck disponible",message:"Esta noche los salones de La Tasca y Santori están completos. Tenemos disponibilidad únicamente en el deck de La Tasca, sujeto a las condiciones climáticas.",cta:"Consultar disponibilidad del deck por WhatsApp",foot:"Reservas online pausadas por hoy. Confirmá tu mesa con nuestro equipo antes de venir.",prefill:"Hola, quisiera consultar disponibilidad para cenar hoy en el deck de La Tasca. Somos ___ personas. ¡Gracias!"},
@@ -93,6 +93,14 @@
   const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:00"?["dinner"]:[]);
   const closed=state.date===day?state.pausedByShift:{lunch:[],dinner:[]};
   const active=shifts.filter(s=>closed[s].length>0);
+  const deckShifts=shifts.filter(s=>state.deckPausedByShift?.[s]);
+  if(!orderPage&&state.loaded&&!active.length&&deckShifts.length){
+   banner.hidden=false;banner.dataset.partial="true";banner.dataset.demand="false";banner.dataset.openVenue="false";
+   eyebrow.textContent=w.eyebrow;title.textContent=({es:"Deck · Reservas online pausadas",en:"Deck · Online bookings paused",pt:"Deck · Reservas online pausadas"})[lang];
+   message.textContent=({es:"El Deck no recibe reservas online para ",en:"The Deck is not accepting online bookings for ",pt:"O Deck não recebe reservas online para "})[lang]+deckShifts.map(s=>w[s]).join(" / ")+". "+({es:"Consultá disponibilidad en los salones.",en:"Check availability indoors.",pt:"Consulte a disponibilidade nos salões."})[lang];
+   delay.hidden=true;actions.hidden=false;actions.style.display="";otherLink.hidden=false;otherLink.textContent=w.book(w[deckShifts[0]],"La Tasca");otherLink.href="reservas.html?restaurante=La%20Tasca#requestForm";
+   link.textContent=w.cancel;link.href="https://wa.me/5492944788994?text="+encodeURIComponent(w.prefill(deckShifts.map(s=>w[s]).join(" / ")));datesLink.hidden=true;foot.textContent=w.foot;punctuality.textContent="";return;
+  }
   banner.hidden=orderPage||!active.length||!state.loaded;
   if(banner.hidden)return;
   banner.dataset.partial="true";banner.dataset.demand="false";delay.hidden=true;actions.hidden=false;actions.style.display="";
@@ -112,10 +120,11 @@
  };
  const publish=()=>{window.reservationsPause=state;render();window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}))};
  const update=(rows)=>{
-  const day=localDay(),by={lunch:[],dinner:[]};
-  if(!Array.isArray(rows)||rows.length!==4)return;
+  const day=localDay(),by={lunch:[],dinner:[]},deck={lunch:false,dinner:false};
+  if(!Array.isArray(rows)||rows.length!==6)return;
   for(const r of rows){if(r.service_date===day&&r.paused===true&&["La Tasca","Santori"].includes(r.venue)&&["lunch","dinner"].includes(r.shift)&&!by[r.shift].includes(r.venue))by[r.shift].push(r.venue)}
-  state={date:day,pausedVenues:by.lunch.filter(v=>by.dinner.includes(v)),pausedByShift:by,loaded:true};publish();
+  for(const r of rows){if(r.service_date===day&&r.venue==="Deck"&&["lunch","dinner"].includes(r.shift))deck[r.shift]=r.paused===true;}
+  state={date:day,deckPausedByShift:deck,pausedVenues:by.lunch.filter(v=>by.dinner.includes(v)),pausedByShift:by,loaded:true};publish();
  };
  window.addEventListener("site:languagechange",render);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
@@ -125,7 +134,7 @@
   expirePreviousDay();if(busy)return;busy=true;const requestedDay=localDay();
   try{const resp=await fetch(endpoint,{method:"POST",headers:{"apikey":key,"authorization":"Bearer "+key,"content-type":"application/json"},body:"{}",cache:"no-store"});
    if(!resp.ok)throw new Error("Error de estado");const rows=await resp.json();
-   if(!Array.isArray(rows)||rows.length!==4)throw new Error("Estado inválido");
+   if(!Array.isArray(rows)||rows.length!==6)throw new Error("Estado inválido");
    if(requestedDay!==localDay()){expirePreviousDay();return;}update(rows);
   }catch(e){console.warn("No se pudo consultar el estado anónimo por turno.");}
   finally{busy=false;if(requestedDay!==localDay())void refresh();}
