@@ -210,7 +210,8 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:13px;l
 #quickVenueButtons button[data-recommended=true]::after{content:"Consultá disponibilidad";font-size:11px;color:#f9da9c;font-weight:750}
 html[lang^=en] #quickVenueButtons button[data-recommended=true]::after{content:"Check availability"}html[lang^=pt] #quickVenueButtons button[data-recommended=true]::after{content:"Consulte a disponibilidade"}
 #quickVenueButtons button[data-recommended=true][aria-pressed=true]::after{color:#392008}
-</style></head>
+</style><link rel="stylesheet" href="location-guard.css?v=1">
+</head>
 <body>
 <main class="layout">
  <a class="back" href="index.html">← Volver a La Tasca y Santori</a>
@@ -243,6 +244,13 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><div class="pause-contact-actions" id="pauseContactActions" hidden><a id="pauseContactPrimary" class="pause-contact-primary" target="_blank" rel="noopener noreferrer"></a><a id="pauseContactSantori" class="pause-contact-secondary" target="_blank" rel="noopener noreferrer" hidden></a><small id="pauseContactFoot"></small></div><div class="pause-other-actions"><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div></div>
 <section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical de <strong>22:00 a 23:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 to 11:00 PM</strong></span><span data-book-fast-lang="pt">Show musical das <strong>22h às 23h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
     <form id="requestForm" class="grid">
+<fieldset id="booking-locality" class="locality-gate wide" data-no-translate>
+ <legend><span data-locality-lang="es">¿En qué localidad querés reservar?</span><span data-locality-lang="en">In which town would you like to book?</span><span data-locality-lang="pt">Em qual cidade você quer reservar?</span></legend>
+ <p><span data-locality-lang="es">La Tasca &amp; Santori están en Av. Arrayanes 6155, Puerto Manzano, Villa La Angostura. Este sitio no corresponde al restaurante de San Martín de los Andes.</span><span data-locality-lang="en">La Tasca &amp; Santori are at Av. Arrayanes 6155, Puerto Manzano, Villa La Angostura. This website is not for the restaurant in San Martín de los Andes.</span><span data-locality-lang="pt">La Tasca &amp; Santori ficam na Av. Arrayanes 6155, Puerto Manzano, Villa La Angostura. Este site não é do restaurante de San Martín de los Andes.</span></p>
+ <div class="locality-options"><label><input type="radio" name="location_confirmed" value="vla" required> <span>Villa La Angostura</span></label><label><input type="radio" name="location_confirmed" value="sma" required> <span>San Martín de los Andes</span></label></div>
+ <p class="locality-error" role="alert" hidden></p>
+ <a class="locality-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155%2C+Villa+La+Angostura%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener noreferrer"><span data-locality-lang="es">Ver ubicación en Google Maps</span><span data-locality-lang="en">View location on Google Maps</span><span data-locality-lang="pt">Ver localização no Google Maps</span> ↗</a>
+</fieldset>
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
       <button type="button" data-quick-venue="La Tasca" data-no-translate><strong>La Tasca</strong><small><span data-book-fast-lang="es">Cocina patagónica y de autor · Planta baja</span><span data-book-fast-lang="en">Patagonian and signature cuisine · Ground floor</span><span data-book-fast-lang="pt">Cozinha patagônica e autoral · Térreo</span></small></button>
       <button type="button" data-quick-venue="Santori" data-no-translate><strong>Santori</strong><small><span data-book-fast-lang="es">Sushi Nikkei · Planta alta</span><span data-book-fast-lang="en">Nikkei sushi · Upstairs</span><span data-book-fast-lang="pt">Sushi Nikkei · Andar superior</span></small></button>
@@ -913,7 +921,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   }
   document.querySelector(".panel[aria-labelledby='formHeading']").classList.toggle("request-paused",blocked);
   for(const field of form.querySelectorAll("input,select,textarea")){
-   if(field===dateInput||field.name==="website")continue;
+   if(field===dateInput||field.name==="website"||field.name==="location_confirmed")continue;
    if(field.name==="venue"&&pauseState()?.loaded&&closed.length===1){field.disabled=false;continue;}
    field.disabled=blocked;
   }
@@ -992,6 +1000,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  form.elements.guests.addEventListener("input",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
  form.addEventListener("submit",async event=>{
   event.preventDefault();
+  if(form.elements.location_confirmed.value!=="vla"){window.localityGuard?.check("booking-locality");return;}
   if(holidayConsultationOnly()){updatePauseUI();return;}
   if(isPausedToday()){updatePauseUI();return;}
   if(specialDate()&&timeInput.value>"22:00"){updateSlots();void checkAvailability();return;}
@@ -1018,6 +1027,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
     return;
    }
    if(isPausedToday()||["2026-12-24","2026-12-31"].includes(fields.service_date)){updatePauseUI();return;}
+   if(form.elements.location_confirmed.value!=="vla"){window.localityGuard?.check("booking-locality");return;}
    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fields)});
    const data=await response.json();
    if(response.status===409){if(data.code==="EXISTING_SECTOR"){notify(data.error,true,"error");return;}notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
@@ -1062,7 +1072,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  });
 })();
 </script>
-<script src="booking-receipt.js?v=3"></script>
+<script src="booking-receipt.js?v=4"></script>
 <script src="booking-pause-banner.js?v=16" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
@@ -1159,4 +1169,5 @@ body{background:radial-gradient(ellipse at 0% 0%,#810d0d 0%,#300404 22%,#100202 
 @keyframes waitlistSoftPulse{0%,100%{opacity:.24;transform:scale(1)}50%{opacity:.88;transform:scale(1.018)}}
 @media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-secondary::after,#todayCloseNotice .pause-contact-primary::after{animation:none!important;opacity:.5}}
 </style>
+<script src="location-guard.js?v=1" defer></script>
 </body></html>

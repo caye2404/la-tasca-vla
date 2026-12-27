@@ -21,7 +21,8 @@
   '<div><small id="receiptTimeLabel">Horario</small><strong id="receiptTime"></strong></div>'+
   '<div><small id="receiptGuestsLabel">Personas</small><strong id="receiptGuests"></strong></div>'+
   '<div><small id="receiptPhoneLabel">Teléfono</small><strong id="receiptPhone"></strong></div></div>'+
-  '<p id="receiptLocation"></p>'+
+  '<p id="receiptLocation"></p>'+ 
+  '<p><a id="receiptMap" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155%2C+Villa+La+Angostura%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:700">Ver ubicación en Google Maps ↗</a></p>'+
   '<div class="receipt-actions"><button type="button" id="receiptWhatsApp">Compartir por WhatsApp</button>'+
   '<button type="button" id="receiptCopy">Copiar comprobante</button>'+
   '<button type="button" id="receiptPrint">Guardar PDF / Imprimir</button></div>'+
@@ -76,7 +77,7 @@
   if(!saved)return "";
   const w=word(),r=saved;
   return [w.subject,"",w.name+": "+r.guest_name,w.venue+": "+r.venue,w.date+": "+dateText(r.service_date),
-   w.time+": "+r.service_time+" hs",w.guests+": "+r.guests,w.phone+": "+r.phone,"",w.location,kitchenNote(r)].join("\n");
+   w.time+": "+r.service_time+" hs",w.guests+": "+r.guests,w.phone+": "+r.phone,"",w.location,kitchenNote(r),"https://www.google.com/maps/search/?api=1&query=Av.+Arrayanes+6155%2C+Villa+La+Angostura%2C+Neuqu%C3%A9n%2C+Argentina"].join("\n");
  };
  const render=()=>{
   if(!saved)return;
@@ -88,6 +89,7 @@
   for(const [id,v] of [["receiptName",r.guest_name],["receiptVenue",r.venue],["receiptDate",dateText(r.service_date)],
     ["receiptTime",r.service_time+" hs"],["receiptGuests",String(r.guests)],["receiptPhone",r.phone]])el(id).textContent=v;
   el("receiptLocation").textContent=w.location+" "+kitchenNote(r);
+  el("receiptMap").textContent={es:"Ver ubicación en Google Maps ↗",en:"View location on Google Maps ↗",pt:"Ver localização no Google Maps ↗"}[language()];
   box.hidden=false;
   panel.classList.add("receipt-complete");
  };
