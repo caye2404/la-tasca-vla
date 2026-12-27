@@ -33,7 +33,7 @@
  const card=$("guest-review"),venue=$("guest-review-venue"),text=$("guest-review-text"),author=$("guest-review-author");
  const source=$("guest-review-source"),date=$("guest-review-date"),stars=$("guest-review-stars"),link=$("guest-review-link"),dots=$("guest-review-dots"),progress=$("guest-review-progress");
  const back=$("guest-review-back"),next=$("guest-review-next");
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const reduced=true; // navegación manual, sin reproducción automática
  const BUTTON_LABEL={es:"Ver más opiniones",en:"View more reviews",pt:"Ver mais avaliações"};
  const DOT_LABEL={es:"Ver opinión",en:"Show review",pt:"Ver avaliação"};
  let index=0;
