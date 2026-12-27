@@ -30,11 +30,12 @@
  datesLink.textContent="VER PRÓXIMAS FECHAS";
  link.className="salon-completo-action salon-completo-secondary";
  link.textContent="CONSULTAR CANCELACIONES POR WHATSAPP";
- actions.append(link,otherLink,datesLink);banner.setAttribute("data-no-translate","");
+ actions.append(otherLink,link,datesLink);banner.setAttribute("data-no-translate","");
  const foot=document.createElement("p");foot.className="salon-completo-foot";
  foot.textContent="Aviso actualizado automáticamente · Válido solo por hoy";
  const delay=document.createElement("p");delay.className="salon-completo-delay";delay.hidden=true;
- frame.append(eyebrow,separator,title,message,delay,actions,foot);banner.append(frame);
+ const punctuality=document.createElement("p");punctuality.className="salon-completo-punctuality";
+ frame.append(eyebrow,separator,title,message,delay,actions,foot,punctuality);banner.append(frame);
  const style=document.createElement("style");
  style.textContent=`
  .salon-completo-aviso[hidden],.salon-completo-aviso [hidden]{display:none!important}
@@ -52,6 +53,9 @@
  .salon-completo-actions .salon-completo-secondary:hover,.salon-completo-actions .salon-completo-secondary:focus-visible{background:#ffe6b5;border-color:#fff1d2}
  @keyframes salon-cancelacion-pulso{0%,100%{box-shadow:0 0 0 0 #efce8990,0 0 8px #efce8920;transform:scale(1)}50%{box-shadow:0 0 0 7px #efce8938,0 0 27px #efce8980;transform:scale(1.025)}}
  @media(prefers-reduced-motion:reduce){.salon-completo-actions .salon-completo-secondary{animation:none}}
+ .salon-completo-punctuality{color:#f5d8a8!important;font-size:12px!important;line-height:1.5;margin:6px 0 0!important;max-width:660px}
+ .salon-completo-aviso[data-open-venue=true] .salon-completo-actions .salon-completo-primary:first-child{width:100%;max-width:450px;min-height:58px;padding:13px 18px;background:#f0d29d;color:#211006!important;border:1px solid #ffe4ad;border-radius:7px;text-decoration:none!important;font-size:clamp(15px,2vw,18px)!important;order:-2}
+ .salon-completo-aviso[data-open-venue=true] .salon-completo-actions .salon-completo-secondary{width:auto;min-height:42px;padding:8px 12px;font-size:13px!important;order:0}
  .salon-completo-action:focus-visible{outline:2px solid #fff3de;outline-offset:4px}
  @media(max-width:700px){.salon-completo-aviso{width:calc(100% - 24px);margin:15px auto 18px;padding:19px 14px}.salon-completo-inner{gap:9px}.salon-completo-inner>strong{font-size:clamp(27px,7vw,36px)!important}.salon-completo-actions{gap:6px 14px;margin-top:6px}.salon-completo-actions .salon-completo-secondary{min-height:56px;padding:12px 9px;font-size:14px!important}.salon-completo-inner>span{font-size:14px!important}}
  `;
@@ -77,9 +81,12 @@
   banner.dataset.partial="true";banner.dataset.demand="false";delay.hidden=true;actions.hidden=false;actions.style.display="";
   title.textContent=active.length===1?(closed[active[0]].length===2?w.both(w[active[0]]):w.one(w[active[0]],closed[active[0]][0])):w.title;
   eyebrow.textContent=w.eyebrow;
-  const candidate=[...shifts].reverse().find(s=>closed[s].length<2);
+  const candidate=active.find(s=>closed[s].length===1)||[...shifts].reverse().find(s=>closed[s].length<2);
   const availableVenue=candidate&&closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";
-  message.textContent=(active.length>1?active.map(s=>w.status(w[s],closed[s])).join(" · ")+". ":"")+w.hint+(candidate?" "+w.open(w[candidate],availableVenue):"");
+  banner.dataset.openVenue=String(Boolean(availableVenue));
+  if(availableVenue){title.textContent=({es:availableVenue+" · Consultá disponibilidad",en:availableVenue+" · Check availability",pt:availableVenue+" · Consulte a disponibilidade"}[lang])+" · "+w[candidate];}
+  punctuality.textContent=({es:"◷ "+"Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp.",en:"◷ "+"Please arrive on time. We hold your table for 15 minutes from your booked time; after that, if you have not arrived, the table will be released. If you are running late, let us know on WhatsApp.",pt:"◷ "+"Esperamos você no horário. Guardamos sua mesa por 15 minutos a partir do horário reservado; depois desse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp."})[lang];
+  message.textContent=(availableVenue?w.status(w[candidate],closed[candidate])+". ":active.length>1?active.map(s=>w.status(w[s],closed[s])).join(" · ")+". ":"")+w.hint+(candidate?" "+w.open(w[candidate],availableVenue):"");
   otherLink.hidden=!candidate;
   if(candidate){const other=closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";otherLink.textContent=w.book(w[candidate],other);otherLink.href="reservas.html?fecha="+day+"&turno="+(candidate==="dinner"?"cena":"almuerzo")+(other?"&restaurante="+encodeURIComponent(other):"")+"#requestForm"}
   const tomorrow=new Date(day+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
