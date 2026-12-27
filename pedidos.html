@@ -155,7 +155,7 @@
 /* Modo fácil: el mismo carrito, los mismos platos y reglas, con controles ampliados. */
 .easy-order-guide{display:none}
 .easy-catalog-link{display:inline-block;margin-top:10px;font-size:12px;color:#f4deb2;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-html.easy-order{font-size:20px;scroll-behavior:smooth}
+html.easy-order{font-size:20px;scroll-behavior:auto!important}
 .easy-order body{line-height:1.55}
 .easy-order .easy-order-guide{display:block;max-width:960px;margin:10px auto 22px;padding:20px;border:2px solid #e9ca8f;background:#272b23;border-radius:15px}
 .easy-order-guide h2{margin:10px 0;font:800 1.55rem/1.3 Montserrat,Arial,sans-serif;color:#f5ddb0}
@@ -486,8 +486,8 @@ const catalog=window.tascaMenuCatalog;
  });
  function goCheckout(){
    const target=$('checkoutFields'),container=$('basket');
-   if(window.matchMedia('(max-width:830px)').matches)target.scrollIntoView({behavior:'smooth',block:'start'});
-   else{const y=target.getBoundingClientRect().top-container.getBoundingClientRect().top+container.scrollTop-18;container.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+   if(window.matchMedia('(max-width:830px)').matches)target.scrollIntoView({behavior:'auto',block:'start'});
+   else{const y=target.getBoundingClientRect().top-container.getBoundingClientRect().top+container.scrollTop-18;container.scrollTo({top:Math.max(0,y),behavior:'auto'})}
  }
  $('goCheckout').addEventListener('click',goCheckout);
  $('openBasket').addEventListener('click',goCheckout);
@@ -532,6 +532,11 @@ body{background:radial-gradient(ellipse at 90% 0%,#831414 0%,#270b0b 22%,#0c0a0a
 .catalog,.basket{background:radial-gradient(ellipse at 100% 0%,#2c0b0b,#0e0e0e 58%);border-color:#c49a7b45}
 .product,.easy-order .product{background:linear-gradient(145deg,#181111,#0e0e0e);border-color:#b27a695a}
 .category,.note,.easy-order .easy-order-guide{background:#171010}.category[aria-pressed=true]{background:#e0c28c;color:#21180f}.search{background:#101010}
+</style>
+<style id="static-ruby-performance">
+/* Modo estático: sin repintados continuos ni desplazamientos animados. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html,body{background-color:#000;scroll-behavior:auto!important}
 </style>
 </body>
 </html>
