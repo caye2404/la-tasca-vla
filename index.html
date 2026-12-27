@@ -2888,7 +2888,7 @@ html.fi26-nochebuena #salonCompletoAviso{display:none!important}
 .cl-dock .arrival-button-label{font-size:9px;margin-top:2px}
 @media(max-width:760px){.arrival-policy{margin:10px 12px;padding:10px 12px;font-size:12px}.cl-dock .arrival-button-label{font-size:8px}}
 #salonCompletoAviso[data-open-venue=true] .salon-completo-secondary::after{animation:none!important;opacity:.2}
-</style><link rel="stylesheet" href="location-guard.css?v=1">
+</style><link rel="stylesheet" href="location-guard.css?v=2">
 </head>
 
 
@@ -4220,7 +4220,7 @@ const groups=[...document.querySelectorAll('.winery-double-rail,.payment-methods
 for(const group of groups){const els=group.classList.contains('winery-double-rail')?[...group.querySelectorAll('.winery-marquee')]:[group];const row=document.createElement('div');row.className='curated-carousel-control';row.setAttribute('data-no-translate','');const b=document.createElement('button');b.type='button';row.append(b);group.after(row);buttons.push([b,els]);b.addEventListener('click',()=>{const paused=!els.some(el=>el.classList.contains('rail-manual'));for(const el of els){el.classList.toggle('rail-manual',paused);el.scrollLeft=0}sync()});for(const el of els){el.tabIndex=0;el.addEventListener('focusin',()=>{for(const other of els)other.classList.add('rail-manual');sync()})}}
 window.addEventListener('site:languagechange',sync);sync();
 })();</script>
-<script src="location-guard.js?v=1" defer></script>
+<script src="location-guard.js?v=2" defer></script>
 </body>
 
 </html>
