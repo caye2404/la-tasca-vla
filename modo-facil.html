@@ -9,7 +9,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:20px;color:#0a0707;background:#f8f5ed;line-height:1.55;--bg:#f8f5ed;--panel:#fffdf8;--ink:#0a0707;--sub:#330d0d;--line:#9bab9c;--accent:#530e0e;--accent-text:#fff;--tag:#e0e9dd;--focus:#ad5900}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-wrap:anywhere}
+html{scroll-behavior:auto!important;overflow-wrap:anywhere}
 body{background:var(--bg);color:var(--ink);margin:0;min-height:100vh}
 body.contraste{--bg:#050505;--panel:#111;--ink:#fff;--sub:#efefef;--line:#fff;--accent:#fff;--accent-text:#000;--tag:#222;--focus:#ffe15d}
 a{color:inherit}
@@ -69,7 +69,7 @@ h3{font-size:1.17rem;line-height:1.32;margin:0}
 [hidden]{display:none!important}
 @media(max-width:680px){.cards{grid-template-columns:1fr}.hero{padding-top:26px}.wrap{width:calc(100% - 22px)}.card{padding:16px}.top-inner{flex-direction:column;align-items:flex-start}.controls{padding:12px}h1{font-size:1.95rem}.section{margin-top:29px}}
 @media(max-width:420px){.venue-choices{grid-template-columns:1fr}.dish-actions{flex-direction:column}.dish-actions .action{flex-basis:auto}.controls-group{width:100%}.controls-group button{flex:1 1 auto}.helpers{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 .easy-language-host{display:flex;align-items:center;justify-content:center;min-height:42px}
 .easy-language-host .site-language{box-shadow:none;background:#200909;border:2px solid #a68550}
 .easy-language-host .site-language button{min-height:43px;min-width:48px;font-size:16px}
@@ -391,6 +391,11 @@ body:not(.contraste){color-scheme:dark;--bg:#0c0707;--panel:#250909;--ink:#fff5e
 <style id="carbon-red-premium-2027">
 body:not(.contraste){--bg:#080808;--panel:#111010;--ink:#fff5ea;--sub:#e8d0c5;--line:#ad8378;--accent:#e8cda1;--accent-text:#191111;--tag:#2d1010;background:radial-gradient(ellipse at 90% 0%,#7e1414 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%)}
 body:not(.contraste) .easy-language-host .site-language{background:#151010;border-color:#e8cda1}
+</style>
+<style id="static-ruby-performance">
+/* Modo estático: sin repintados continuos ni desplazamientos animados. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html,body{background-color:#000;scroll-behavior:auto!important}
 </style>
 </body>
 </html>
