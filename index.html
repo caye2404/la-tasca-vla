@@ -3849,7 +3849,7 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
 </footer>
 
 
-  <script src="booking-pause-banner.js?v=17" defer></script>
+  <script src="booking-pause-banner.js?v=18" defer></script>
   <script src="i18n.js?v=12" defer></script>
   <script src="reviews.js?v=4" defer></script>
 
@@ -4254,6 +4254,17 @@ body.cl-credit-visible #easyModeFloating:not(:focus-visible),body.cl-credit-visi
 <script id="cl-footer-clearance-20261227">
 (function(){var card=document.getElementById('cl-author-card');if(!card||!('IntersectionObserver' in window))return;new IntersectionObserver(function(entries){document.body.classList.toggle('cl-credit-visible',entries[0].isIntersecting);},{threshold:0}).observe(card);})();
 </script>
+
+<style id="waitlist-cta-emphasis">
+/* Highlight the actual waiting-list action, never the confirmation button. */
+#salonCompletoAviso .salon-completo-secondary[data-waitlist="true"],#todayCloseNotice .pause-contact-primary,.availability-waitlist-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:13px 18px;gap:8px;border:2px solid #b8f2cb!important;border-radius:9px;color:#fff!important;background:linear-gradient(135deg,#198451,#075432)!important;font-weight:750;text-decoration:none!important;text-align:center;box-shadow:0 0 16px #54ce8f35}
+.availability-waitlist-cta{align-self:stretch;margin:12px 4px 4px;font-size:14px;line-height:1.4}
+#salonCompletoAviso .salon-completo-secondary[data-waitlist="true"]::after,#todayCloseNotice:not([data-other-open="true"]) .pause-contact-primary::after,.availability-waitlist-cta::after{content:"";position:absolute;inset:-4px;border:2px solid #9af4b4;border-radius:12px;pointer-events:none;animation:waitlistInvitationPulse 2s ease-out infinite!important}
+#salonCompletoAviso .salon-completo-secondary[data-waitlist="false"]::after{animation:none!important;opacity:0}
+@keyframes waitlistInvitationPulse{0%{opacity:.95;transform:scale(1);box-shadow:0 0 0 0 #6ce5a66a}75%,100%{opacity:0;transform:scale(1.035);box-shadow:0 0 0 8px #6ce5a600}}
+.availability-waitlist-cta:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-secondary[data-waitlist="true"]::after,#todayCloseNotice:not([data-other-open="true"]) .pause-contact-primary::after,.availability-waitlist-cta::after{animation:none!important;opacity:.8;transform:none}}
+</style>
 </body>
 
 </html>
