@@ -73,6 +73,23 @@
  };
  const render=()=>{
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
+  // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
+  const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(!state.loaded||state.date!==day||state.pausedByShift.dinner.length===2);
+  if(deckOnly&&!orderPage){
+   const d={
+    es:{title:"Salones completos · Deck disponible",message:"Esta noche los salones de La Tasca y Santori están completos. Tenemos disponibilidad únicamente en el deck de La Tasca, sujeto a las condiciones climáticas.",cta:"Consultar disponibilidad del deck por WhatsApp",foot:"Reservas online pausadas por hoy. Confirmá tu mesa con nuestro equipo antes de venir.",prefill:"Hola, quisiera consultar disponibilidad para cenar hoy en el deck de La Tasca. Somos ___ personas. ¡Gracias!"},
+    en:{title:"Indoor dining fully booked · Outdoor deck available",message:"Tonight the indoor dining rooms at La Tasca and Santori are fully booked. Seating is available only on La Tasca’s outdoor deck, weather permitting.",cta:"Check deck availability on WhatsApp",foot:"Online bookings are paused today. Please confirm your table with our team before arriving.",prefill:"Hello, is there a table available on La Tasca’s outdoor deck for dinner tonight? We are ___ guests. Thank you!"},
+    pt:{title:"Salões lotados · Deck disponível",message:"Nesta noite, os salões do La Tasca e do Santori estão lotados. Temos disponibilidade somente no deck do La Tasca, conforme as condições climáticas.",cta:"Consultar disponibilidade do deck pelo WhatsApp",foot:"Reservas online pausadas hoje. Confirme sua mesa com nossa equipe antes de chegar.",prefill:"Olá, gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Somos ___ pessoas. Obrigado!"}
+   }[lang];
+   banner.hidden=false;banner.dataset.partial="true";banner.dataset.demand="false";banner.dataset.openVenue="false";
+   eyebrow.textContent=w.eyebrow;title.textContent=d.title;message.textContent=d.message;
+   delay.hidden=true;actions.hidden=false;actions.style.display="";otherLink.hidden=true;
+   link.textContent=d.cta;link.href="https://wa.me/5492944788994?text="+encodeURIComponent(d.prefill);
+   const next=new Date(day+"T12:00:00Z");next.setUTCDate(next.getUTCDate()+1);
+   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+next.toISOString().slice(0,10)+"#requestForm";
+   foot.textContent=d.foot;punctuality.textContent="";
+   return;
+  }
   const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:00"?["dinner"]:[]);
   const closed=state.date===day?state.pausedByShift:{lunch:[],dinner:[]};
   const active=shifts.filter(s=>closed[s].length>0);
