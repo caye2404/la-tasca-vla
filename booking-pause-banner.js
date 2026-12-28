@@ -16,6 +16,7 @@
  banner.setAttribute("role","status");banner.setAttribute("aria-live","polite");
  banner.className="salon-completo-aviso";
  const title=document.createElement("strong"),message=document.createElement("span"),link=document.createElement("a");
+ const thanks=document.createElement("p");thanks.className="salon-completo-thanks";thanks.hidden=true;
  link.textContent="Consultar cancelaciones por WhatsApp";
  link.rel="noopener noreferrer";link.target="_blank";
 
@@ -35,7 +36,7 @@
  foot.textContent="Aviso actualizado automáticamente · Válido solo por hoy";
  const delay=document.createElement("p");delay.className="salon-completo-delay";delay.hidden=true;
  const punctuality=document.createElement("p");punctuality.className="salon-completo-punctuality";
- frame.append(eyebrow,separator,title,message,delay,actions,foot,punctuality);banner.append(frame);
+ frame.append(eyebrow,separator,title,thanks,message,delay,actions,foot,punctuality);banner.append(frame);
  const style=document.createElement("style");
  style.textContent=`
  .salon-completo-aviso[hidden],.salon-completo-aviso [hidden]{display:none!important}
@@ -44,6 +45,13 @@
  .salon-completo-eyebrow{margin:0!important;color:#f4d39e!important;font-size:11px!important;font-weight:750!important;letter-spacing:.13em;line-height:1.4}
  .salon-completo-inner>strong{display:block;color:#fff3de!important;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600!important;font-size:clamp(29px,4vw,46px)!important;line-height:1.1!important;letter-spacing:0;margin:0!important}
  .salon-completo-inner>span{display:block;max-width:700px;color:#f4e4d1!important;font-size:clamp(14px,1.3vw,17px)!important;font-weight:500;line-height:1.55;margin:0!important}
+ .salon-completo-thanks{margin:0!important;color:#f0cb88!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.3;font-weight:800!important;letter-spacing:.02em}
+ /* One high-visibility CTA: transform/opacity only, without animating layout or shadows. */
+ #salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"]{animation:waitingListHeartbeatV19 1.65s ease-in-out infinite!important;will-change:transform;max-width:calc(100% - 12px)}
+ #salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"]::after{inset:-5px;border:2px solid #a7ffbe;border-radius:12px;animation:waitingListRingV19 1.65s ease-out infinite!important;pointer-events:none}
+ @keyframes waitingListHeartbeatV19{0%,100%{transform:scale(1)}19%{transform:scale(1.045)}33%{transform:scale(1.015)}49%{transform:scale(1.045)}67%{transform:scale(1)}}
+ @keyframes waitingListRingV19{0%{opacity:1;transform:scale(1)}65%,100%{opacity:0;transform:scale(1.085,1.22)}}
+ @media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"],#salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"]::after{animation:none!important;transform:none!important;will-change:auto}}
  .salon-completo-line,.salon-completo-delay{display:none!important}
  .salon-completo-foot{display:block;margin:4px 0 0!important;color:#f2d6a5!important;font-size:clamp(12px,1.2vw,14px)!important;font-weight:650!important;line-height:1.5;max-width:650px}
  .salon-completo-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;width:100%;max-width:620px;margin-top:9px}
@@ -67,12 +75,12 @@
  else document.body.prepend(banner);
  let state={date:localDay(),pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},deckPausedByShift:{lunch:false,dinner:false},loaded:false};
  const copy={
-  es:{lunch:"Almuerzo",dinner:"Cena",eyebrow:"HOY · DISPONIBILIDAD DE MESAS",title:"Reservas online pausadas",both:s=>s+" · Reservas online pausadas",one:(s,v)=>v+" · "+s+" con reservas online pausadas",status:(s,v)=>(v.length===2?"La Tasca y Santori":v[0])+": reservas online pausadas para "+(s==="Cena"?"la cena":"el almuerzo"),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" en "+v:""),dates:"Ver otras fechas",cancel:"Anotarme en lista de espera · WhatsApp",hint:"Mesas para 2 a 4 personas: ¡consultanos! Pueden liberarse lugares durante el servicio. Si no hay disponibilidad, podés ingresar a la lista de espera.",foot:"Grupos de más de 4 personas: consultá por WhatsApp para confirmar disponibilidad antes de venir.",open:(s,v)=>"También podés consultar disponibilidad para "+(s==="Cena"?"la cena":"el almuerzo")+(v?" en "+v:"")+".",noOther:"",prefill:s=>"Hola, quisiera anotarme en la lista de espera para hoy ("+s+"). Somos ___ personas. ¿Me avisan si se libera una mesa? ¡Gracias!"},
-  en:{lunch:"Lunch",dinner:"Dinner",eyebrow:"TODAY · TABLE AVAILABILITY",title:"Online bookings paused",both:s=>s+" · Online bookings paused",one:(s,v)=>v+" · "+s+" online bookings paused",status:(s,v)=>(v.length===2?"La Tasca and Santori":v[0])+": online bookings paused for "+s.toLowerCase(),book:(s,v)=>"Book "+s.toLowerCase()+(v?" at "+v:""),dates:"Other dates",cancel:"Join the waiting list · WhatsApp",hint:"Tables for 2–4 guests: ask us! Tables may become available during service. If none are available, you can join the waiting list.",foot:"Groups of more than 4 guests: contact us on WhatsApp to confirm availability before arriving.",open:(s,v)=>"You can also check availability for "+s.toLowerCase()+(v?" at "+v:"")+".",noOther:"",prefill:s=>"Hello, I would like to join the waiting list for "+s+" today. We are ___ guests. Please let me know if a table becomes available. Thank you!"},
-  pt:{lunch:"Almoço",dinner:"Jantar",eyebrow:"HOJE · DISPONIBILIDADE DE MESAS",title:"Reservas online pausadas",both:s=>s+" · Reservas online pausadas",one:(s,v)=>v+" · "+s+" com reservas online pausadas",status:(s,v)=>(v.length===2?"La Tasca e Santori":v[0])+": reservas online pausadas para o "+s.toLowerCase(),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" no "+v:""),dates:"Outras datas",cancel:"Entrar na lista de espera · WhatsApp",hint:"Mesas para 2 a 4 pessoas: consulte-nos! Podem surgir lugares durante o serviço. Se não houver disponibilidade, você pode entrar na lista de espera.",foot:"Grupos de mais de 4 pessoas: consulte pelo WhatsApp para confirmar a disponibilidade antes de chegar.",open:(s,v)=>"Você também pode consultar a disponibilidade para o "+s.toLowerCase()+(v?" no "+v:"")+".",noOther:"",prefill:s=>"Olá, gostaria de entrar na lista de espera para hoje ("+s+"). Somos ___ pessoas. Avisem-me se surgir uma mesa. Obrigado!"}
+  es:{lunch:"Almuerzo",dinner:"Cena",eyebrow:"HOY · DISPONIBILIDAD DE MESAS",title:"Disponibilidad limitada",both:s=>"Salones llenos · "+s,one:(s,v)=>v+" · Salón lleno · "+s,thanks:"¡Gracias por elegirnos!",status:(s,v)=>(v.length===2?"La Tasca y Santori: salones llenos":v[0]+": salón lleno")+" para "+(s==="Cena"?"la cena":"el almuerzo"),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" en "+v:""),dates:"Ver otras fechas",cancel:"Anotarme en lista de espera · WhatsApp",hint:"¿Todavía querés visitarnos? Pueden liberarse mesas de 2 a 4 personas durante el servicio. Anotate en nuestra lista de espera y te avisaremos si hay lugar.",foot:"Grupos de más de 4 personas: consultá por WhatsApp para confirmar disponibilidad antes de venir.",open:(s,v)=>"También podés consultar disponibilidad para "+(s==="Cena"?"la cena":"el almuerzo")+(v?" en "+v:"")+".",noOther:"",prefill:s=>"Hola, quisiera anotarme en la lista de espera para hoy ("+s+"). Somos ___ personas. ¿Me avisan si se libera una mesa? ¡Gracias!"},
+  en:{lunch:"Lunch",dinner:"Dinner",eyebrow:"TODAY · TABLE AVAILABILITY",title:"Limited availability",both:s=>"Fully booked · "+s,one:(s,v)=>v+" · Fully booked · "+s,thanks:"Thank you for choosing us!",status:(s,v)=>(v.length===2?"La Tasca and Santori":v[0])+": fully booked for "+s.toLowerCase(),book:(s,v)=>"Book "+s.toLowerCase()+(v?" at "+v:""),dates:"Other dates",cancel:"Join the waiting list · WhatsApp",hint:"Still want to join us? Tables for 2–4 guests may become available during service. Join our waiting list and we’ll let you know if there is room.",foot:"Groups of more than 4 guests: contact us on WhatsApp to confirm availability before arriving.",open:(s,v)=>"You can also check availability for "+s.toLowerCase()+(v?" at "+v:"")+".",noOther:"",prefill:s=>"Hello, I would like to join the waiting list for "+s+" today. We are ___ guests. Please let me know if a table becomes available. Thank you!"},
+  pt:{lunch:"Almoço",dinner:"Jantar",eyebrow:"HOJE · DISPONIBILIDADE DE MESAS",title:"Disponibilidade limitada",both:s=>"Salões lotados · "+s,one:(s,v)=>v+" · Salão lotado · "+s,thanks:"Obrigado por nos escolher!",status:(s,v)=>(v.length===2?"La Tasca e Santori: salões lotados":v[0]+": salão lotado")+" para o "+s.toLowerCase(),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" no "+v:""),dates:"Outras datas",cancel:"Entrar na lista de espera · WhatsApp",hint:"Ainda quer nos visitar? Mesas para 2 a 4 pessoas podem ficar disponíveis durante o serviço. Entre na lista de espera e avisaremos se houver lugar.",foot:"Grupos de mais de 4 pessoas: consulte pelo WhatsApp para confirmar a disponibilidade antes de chegar.",open:(s,v)=>"Você também pode consultar a disponibilidade para o "+s.toLowerCase()+(v?" no "+v:"")+".",noOther:"",prefill:s=>"Olá, gostaria de entrar na lista de espera para hoje ("+s+"). Somos ___ pessoas. Avisem-me se surgir uma mesa. Obrigado!"}
  };
  const render=()=>{
-  link.dataset.waitlist="false";
+  link.dataset.waitlist="false";thanks.hidden=true;
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
   const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
@@ -83,7 +91,7 @@
     pt:{title:"Salões lotados · Deck disponível",message:"Nesta noite, os salões do La Tasca e do Santori estão lotados. Temos disponibilidade somente no deck do La Tasca, conforme as condições climáticas.",cta:"Consultar disponibilidade do deck pelo WhatsApp",foot:"Reservas online pausadas hoje. Confirme sua mesa com nossa equipe antes de chegar.",prefill:"Olá, gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Somos ___ pessoas. Obrigado!"}
    }[lang];
    banner.hidden=false;banner.dataset.partial="true";banner.dataset.demand="false";banner.dataset.openVenue="false";
-   eyebrow.textContent=w.eyebrow;title.textContent=d.title;message.textContent=d.message;
+   eyebrow.textContent=w.eyebrow;title.textContent=d.title;thanks.textContent=w.thanks;thanks.hidden=false;message.textContent=d.message;
    delay.hidden=true;actions.hidden=false;actions.style.display="";otherLink.hidden=true;
    link.textContent=d.cta;link.href="https://wa.me/5492944788994?text="+encodeURIComponent(d.prefill);
    const next=new Date(day+"T12:00:00Z");next.setUTCDate(next.getUTCDate()+1);
@@ -106,7 +114,7 @@
   if(banner.hidden)return;
   banner.dataset.partial="true";banner.dataset.demand="false";delay.hidden=true;actions.hidden=false;actions.style.display="";
   title.textContent=active.length===1?(closed[active[0]].length===2?w.both(w[active[0]]):w.one(w[active[0]],closed[active[0]][0])):w.title;
-  eyebrow.textContent=w.eyebrow;
+  eyebrow.textContent=w.eyebrow;thanks.textContent=w.thanks;thanks.hidden=false;
   const candidate=active.find(s=>closed[s].length===1)||[...shifts].reverse().find(s=>closed[s].length<2);
   const availableVenue=candidate&&closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";
   banner.dataset.openVenue=String(Boolean(availableVenue));
