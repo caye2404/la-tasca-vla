@@ -2,6 +2,7 @@
 <html lang="es">
 
 <head>
+  <meta name="robots" content="noindex,follow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap"
     rel="stylesheet"
   >
 
@@ -1328,54 +1329,19 @@
     .btn-order .btn-icon{background:rgba(49,183,95,.26);color:#b3ffc6}
     @media(max-width:760px){.hero-order-links{margin:11px auto 3px;gap:8px}.hero-order-links a{width:100%;max-width:100%;min-height:48px}}
 
-    /* RESEÑAS: CARRUSEL EDITORIAL LA TASCA + SANTORI */
+    /* OPINIONES DE LA TASCA Y SANTORI */
     .guest-reviews{padding:clamp(70px,9vw,110px) 0;background:radial-gradient(ellipse at 50% 0,rgba(151,110,61,.12),transparent 62%),linear-gradient(180deg,#10100f 0%,#1b1814 55%,#111110 100%);border-top:1px solid rgba(218,185,129,.18);border-bottom:1px solid rgba(218,185,129,.22)}
     .guest-reviews__heading{text-align:center;margin:0 auto 38px;max-width:780px}
     .guest-reviews__heading .section-label{color:#dec08b}
     .guest-reviews__heading h2{font:500 clamp(42px,6vw,70px)/1.02 'Cormorant Garamond',Georgia,serif;color:#fdf4e4;margin:11px 0 19px}
     .guest-reviews__heading p{font-size:13px;color:#cabb9f;line-height:1.9;margin:0 auto;max-width:630px}
-    .guest-reviews__frame{max-width:920px;margin:0 auto;border:1px solid rgba(218,185,129,.45);background:linear-gradient(125deg,rgba(43,35,25,.91),rgba(20,21,19,.97));border-radius:18px;box-shadow:0 22px 72px rgba(0,0,0,.36);position:relative;overflow:hidden}
-    .guest-reviews__frame:before{content:"";position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,#f5ddaa,transparent);pointer-events:none}
-    .guest-reviews__frame:after{content:"✦";position:absolute;top:-22px;right:28px;font:300 160px/1 'Cormorant Garamond',Georgia,serif;color:rgba(223,193,141,.10);pointer-events:none}
-    .guest-review{min-height:315px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px clamp(24px,7vw,80px) 23px;position:relative;z-index:1;transition:opacity .26s ease,transform .26s ease;opacity:1;transform:translateY(0)}
-    .guest-review.is-fading{opacity:0;transform:translateY(7px)}
-    .guest-review__meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 13px;align-items:center;min-height:25px}
-    .guest-review__place{border-radius:99px;border:1px solid #d2b277;color:#f6deb1;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-    .guest-review__source{font-size:11px;color:#dfcfb5;letter-spacing:.4px}
-    .guest-review__stars{margin:17px 0 4px;color:#edc783;letter-spacing:5px;font-size:20px;line-height:1}
-    .guest-review__stars[hidden]{display:none}
-    .guest-review__text{font:500 clamp(24px,3.6vw,38px)/1.23 'Cormorant Garamond',Georgia,serif;color:#fff8ea;max-width:760px;margin:20px 0 22px;text-wrap:balance}
-    .guest-review__attribution{font-size:12px;font-weight:700;letter-spacing:.3px;color:#f0d5a3}
-    .guest-review__date{font-size:10px;color:#a99b87;letter-spacing:.8px;margin-top:4px}
-    .guest-reviews__controls{position:relative;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 18px 23px;z-index:1}
-    .guest-reviews__arrow{width:48px;height:44px;display:grid;place-items:center;border:1px solid rgba(221,189,128,.52);background:rgba(18,18,16,.6);color:#f8dca8;border-radius:8px;font-size:19px;cursor:pointer;transition:background .2s}
-    .guest-reviews__arrow:hover{background:#5b452c}
-    .guest-reviews__dots{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
-    .guest-reviews__dot{width:10px;height:10px;border:1px solid #d1b587;border-radius:50%;background:transparent;cursor:pointer;padding:0;transition:width .2s,background .2s}
-    .guest-reviews__dot[aria-current=true]{background:#e4c58c;width:23px;border-radius:99px}
-    .guest-reviews__arrow:focus-visible,.guest-reviews__dot:focus-visible,.guest-reviews__source-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
-    .guest-reviews__below{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:0 25px 28px}
-    .guest-reviews__counter{font-size:10px;color:#ada087;letter-spacing:1.1px;font-variant-numeric:tabular-nums}
-    .guest-reviews__source-link{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f4d49b;text-decoration:underline;text-underline-offset:4px}
-    .guest-reviews__source-link:hover{color:white}
-    .guest-reviews__footnote{text-align:center;max-width:790px;margin:20px auto 0;color:#988b7b;font-size:10px;line-height:1.75}
     @media(max-width:650px){
       .guest-reviews{padding:64px 0}
       .guest-reviews__heading{margin-bottom:24px}
       .guest-reviews__heading h2{font-size:47px;margin:12px 0}
       .guest-reviews__heading p{font-size:12px;line-height:1.7}
-      .guest-reviews__frame{border-radius:11px}
-      .guest-reviews__frame:after{right:12px;top:-8px;font-size:95px}
-      .guest-review{min-height:360px;padding:30px 19px 14px}
-      .guest-review__text{font-size:clamp(25px,7vw,32px);margin:19px 0}
-      .guest-reviews__arrow{height:43px;width:43px}
-      .guest-reviews__dots{max-width:188px;gap:6px}
-      .guest-reviews__footnote{font-size:9px;padding:0 10px}
     }
-    @media(prefers-reduced-motion:reduce){
-      .guest-review,.guest-reviews__dot{transition:none}
-      .guest-review.is-fading{opacity:1;transform:none}
-    }
+
 
 
     /* PORTADA DESPEJADA: LA CABAÑA DEBE VERSE */
@@ -1413,7 +1379,6 @@
     .salon-gallery-instagram{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 17px;margin:29px auto 0;color:#c7baa5;font-size:11px}
     .salon-gallery-instagram a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 18px;border-radius:99px;border:1px solid rgba(215,181,128,.57);color:#f3d7a4;font-weight:700;transition:background .2s}
     .salon-gallery-instagram a:hover{background:rgba(215,181,128,.20)}
-    .guest-reviews__footnote{color:#9e8c75;font-size:10px;line-height:1.6;max-width:590px}
     @media(max-width:980px){
       .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .gallery-card--feature{grid-column:span 2;min-height:390px}
@@ -1697,7 +1662,7 @@ html{scroll-behavior:smooth}body{background:#090a09!important}
   <!-- ACCESOS FUERA DE LA FOTO: HERO DESPEJADO -->
   <section class="home-quick-access">
     <div class="container">
-      <div class="home-directions"><a class="home-directions__main" href="https://www.google.com/maps/search/?api=1&query=Av.+Arrayanes+6155,+Villa+La+Angostura,+Neuqu%C3%A9n,+Argentina" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a La Tasca y Santori con Google Maps"><span class="home-directions__pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="home-directions__copy"><strong>Cómo llegar</strong><small>Av. Arrayanes 6155 · Villa La Angostura</small></span><span class="home-directions__arrow" aria-hidden="true">↗</span></a><a href="#ubicacion" class="home-directions__secondary">Ver mapa y horarios más abajo ↓</a></div>
+      <div class="home-directions"><a class="home-directions__main" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155,+Villa+La+Angostura,+Neuqu%C3%A9n,+Argentina" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar a La Tasca y Santori con Google Maps"><span class="home-directions__pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="home-directions__copy"><strong>Cómo llegar</strong><small>Av. Arrayanes 6155 · Villa La Angostura</small></span><span class="home-directions__arrow" aria-hidden="true">↗</span></a><a href="#ubicacion" class="home-directions__secondary">Ver mapa y horarios más abajo ↓</a></div>
       <nav class="hero-menu-access" aria-label="Acceso directo a las cartas completas">
         <a href="cartas.html?restaurante=tasca" class="hero-menu-access__link">VER CARTA LA TASCA <span aria-hidden="true">↗</span></a>
         <a href="cartas.html?restaurante=santori" class="hero-menu-access__link">VER CARTA SANTORI <span aria-hidden="true">↗</span></a>
@@ -2184,39 +2149,11 @@ html{scroll-behavior:smooth}body{background:#090a09!important}
   </section>
 
 
-  <!-- OPINIONES REALES: RESÚMENES DEL INFORME DE REPUTACIÓN 15/09/2026 -->
-  <section class="guest-reviews" id="opiniones" aria-labelledby="guest-reviews-title">
-    <div class="container" id="guest-reviews">
-      <div class="guest-reviews__heading">
-        <div class="section-label">La Tasca · Santori · Google Maps · Tripadvisor</div>
-        <h2 id="guest-reviews-title">La experiencia, contada por quienes nos visitan</h2>
-        <p>Sabores que se recuerdan, momentos para compartir y personas que nos eligen. Conocé algunas experiencias de nuestros visitantes.</p>
-      </div>
-      <div class="guest-reviews__frame">
-        <article class="guest-review" id="guest-review" aria-label="Opinión de un visitante" aria-live="off">
-          <div class="guest-review__meta">
-            <span class="guest-review__place" id="guest-review-venue">Santori</span>
-            <span class="guest-review__source" id="guest-review-source">Google Maps</span>
-          </div>
-          <div class="guest-review__stars" id="guest-review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-          <p class="guest-review__text" id="guest-review-text">Destaca la atención a su familia, el menú infantil, la frescura del sushi y el ceviche, y el ambiente cálido.</p>
-          <span class="guest-review__attribution" id="guest-review-author">Belén Musladini</span>
-          <span class="guest-review__date" id="guest-review-date">Septiembre de 2026</span>
-        </article>
-        <nav class="guest-reviews__controls" aria-label="Controles de opiniones">
-          <button class="guest-reviews__arrow" id="guest-review-back" type="button" aria-label="Opinión anterior">←</button>
-          <div class="guest-reviews__dots" id="guest-review-dots" aria-label="Seleccionar opinión"></div>
-          <button class="guest-reviews__arrow" id="guest-review-next" type="button" aria-label="Siguiente opinión">→</button>
-        </nav>
-        <div class="guest-reviews__below">
-          <span class="guest-reviews__counter" id="guest-review-progress">1 / 10</span>
-          <a class="guest-reviews__source-link" id="guest-review-link" href="https://es.restaurantguru.com/Santori-Villa-La-Angostura" target="_blank" rel="noopener">VER MÁS OPINIONES ↗</a>
-        </div>
-      </div>
-      <p class="guest-reviews__footnote">Opiniones resumidas · Google Maps y Tripadvisor · Julio–noviembre 2026</p>
+  <section class="guest-reviews" id="opiniones">
+    <div class="guest-reviews__heading">
+      <h2><a href="/#opiniones">Opiniones de La Tasca y Santori</a></h2>
     </div>
   </section>
-
 
   <!-- TRIPADVISOR -->
 
@@ -2394,12 +2331,12 @@ html{scroll-behavior:smooth}body{background:#090a09!important}
 
         <div class="visit-map" aria-label="Mapa de ubicación de La Tasca y Santori">
           <h3>Encontranos en el mapa</h3>
-          <iframe class="visit-map__frame" src="https://www.google.com/maps?q=Av.%20Arrayanes%206155%2C%20Villa%20La%20Angostura%2C%20Neuqu%C3%A9n&output=embed" title="Mapa de La Tasca y Santori, Av. Arrayanes 6155, Villa La Angostura" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe class="visit-map__frame" src="https://www.google.com/maps?q=Av.%20Arrayanes%206155%2C%20Villa%20La%20Angostura%2C%20Neuqu%C3%A9n&amp;output=embed" title="Mapa de La Tasca y Santori, Av. Arrayanes 6155, Villa La Angostura" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="map-wrap">
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Av.+Arrayanes+6155,+Villa+La+Angostura,+Neuquén,+Argentina"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155,+Villa+La+Angostura,+Neuquén,+Argentina"
             target="_blank"
             rel="noopener"
             class="icon-btn"
@@ -2557,7 +2494,7 @@ html{scroll-behavior:smooth}body{background:#090a09!important}
 
   <script src="booking-pause-banner.js?v=2" defer></script>
   <script src="i18n.js?v=9" defer></script>
-  <script src="reviews.js?v=3" defer></script>
+
 <script>document.querySelectorAll('.at-menu-list a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));</script><script>(function(){const d={"es":{"eyebrow":"INFORMACIÓN IMPORTANTE PARA TU VISITA","title":"Ingresá por la Ruta Nacional 40","body":"La entrada principal de La Tasca y Santori está sobre la Ruta Nacional 40 (Av. Arrayanes 6155). Algunas indicaciones de Google Maps pueden llevarte a la calle trasera. Buscá nuestro cartel de La Tasca sobre la ruta y el acceso principal con escaleras.","map":"VER UBICACIÓN EN GOOGLE MAPS ↗"},"en":{"eyebrow":"IMPORTANT ARRIVAL INFORMATION","title":"Enter from National Route 40","body":"The main entrance to La Tasca and Santori is on National Route 40 (Av. Arrayanes 6155). Google Maps may direct you to the rear street. Look for our La Tasca sign along the highway and the main staircase entrance.","map":"VIEW LOCATION ON GOOGLE MAPS ↗"},"pt":{"eyebrow":"INFORMAÇÕES IMPORTANTES PARA SUA VISITA","title":"Entre pela Ruta Nacional 40","body":"A entrada principal de La Tasca e Santori fica na Ruta Nacional 40 (Av. Arrayanes 6155). O Google Maps pode indicar a rua dos fundos. Procure a placa La Tasca na rodovia e a entrada principal com escadas.","map":"VER LOCALIZAÇÃO NO GOOGLE MAPS ↗"}};function apply(){const l=window.siteI18n?.language?.()||'es';document.querySelectorAll('[data-arrival]').forEach(e=>e.textContent=d[l]?.[e.dataset.arrival]||d.es[e.dataset.arrival]);}document.addEventListener('click',e=>{if(e.target.closest('[data-lang-button]'))setTimeout(apply,0)});document.addEventListener('DOMContentLoaded',apply);})();</script><script id="at-translation-fix">(function(){const dict={"RESERVAR MESA":["BOOK A TABLE","RESERVAR MESA"],"MENÚ":["MENU","MENU"],"Nuestras propuestas":["Our restaurants","Nossas propostas"],"Pedidos para llevar":["Takeaway orders","Pedidos para viagem"],"Eventos especiales":["Special events","Eventos especiais"],"Opiniones":["Reviews","Avaliações"],"Información y contacto":["Information and contact","Informações e contato"],"VILLA LA ANGOSTURA · PATAGONIA":["VILLA LA ANGOSTURA · PATAGONIA","VILLA LA ANGOSTURA · PATAGÔNIA"],"Dos maneras de vivir la gastronomía.":["Two ways to experience dining.","Duas maneiras de viver a gastronomia."],"Un mismo lugar. Dos identidades. Elegí la experiencia que más te inspire.":["One place. Two identities. Choose the experience that inspires you.","Um lugar. Duas identidades. Escolha a experiência que mais combina com você."],"COCINA DE PRODUCTO":["SEASONAL CUISINE","COZINHA DE PRODUTO"],"COCINA NIKKEI":["NIKKEI CUISINE","COZINHA NIKKEI"],"Sabores patagónicos, cocina de estación y encuentros alrededor de la mesa.":["Patagonian flavours, seasonal cooking and memorable moments around the table.","Sabores patagônicos, cozinha sazonal e encontros ao redor da mesa."],"Sushi, sabores del mar y una propuesta de inspiración japonesa y peruana.":["Sushi, flavours of the sea and cuisine inspired by Japan and Peru.","Sushi, sabores do mar e uma proposta inspirada no Japão e no Peru."],"EXPLORAR LA CARTA ↗":["EXPLORE THE MENU ↗","EXPLORAR O CARDÁPIO ↗"],"TODO LO QUE NECESITÁS":["EVERYTHING YOU NEED","TUDO O QUE VOCÊ PRECISA"],"Descubrí más":["Discover more","Descubra mais"],"Cómo llegar y horarios":["Directions and opening hours","Como chegar e horários"],"Nuestros espacios":["Our spaces","Nossos espaços"],"Contacto":["Contact","Contato"],"Elegí tus platos favoritos y armá tu pedido desde nuestra web.":["Choose your favourite dishes and place your order on our website.","Escolha seus pratos favoritos e monte seu pedido no nosso site."],"Armar pedido ↗":["Place an order ↗","Fazer pedido ↗"],"Av. Arrayanes 6155 · Villa La Angostura · Neuquén. Almuerzo y cena.":["Av. Arrayanes 6155 · Villa La Angostura · Neuquén. Lunch and dinner.","Av. Arrayanes 6155 · Villa La Angostura · Neuquén. Almoço e jantar."],"Abrir Google Maps ↗":["Open Google Maps ↗","Abrir Google Maps ↗"],"La Tasca se encuentra en planta baja y Santori arriba, en la cabaña. También contamos con espacios exteriores.":["La Tasca is on the ground floor and Santori upstairs in the chalet. Outdoor seating is also available.","La Tasca fica no térreo e Santori no andar superior, na cabana. Também temos espaços ao ar livre."],"Consultas y pedidos directamente con nuestros equipos.":["Contact our teams for enquiries and orders.","Fale com nossas equipes para consultas e pedidos."],"WhatsApp Santori ↗":["Santori WhatsApp ↗","WhatsApp Santori ↗"],"Reservar online ↗":["Book online ↗","Reservar online ↗"]};const entries=Object.entries(dict);function apply(){const lang=window.siteI18n?.language?.()||new URLSearchParams(location.search).get('lang')||'es';const idx=lang==='en'?0:lang==='pt'?1:-1;document.querySelectorAll('.at-nav,.at-intro,.at-pair,.at-more').forEach(root=>{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){const original=node.__atOriginal||(node.__atOriginal=node.textContent);const trimmed=original.trim();if(!dict[trimmed])continue;node.textContent=original.replace(trimmed,idx<0?trimmed:dict[trimmed][idx]);}});document.documentElement.lang=lang;}window.addEventListener('site:languagechange',apply);document.addEventListener('DOMContentLoaded',()=>{apply();setTimeout(apply,250)});})();</script></body>
 
 </html>
