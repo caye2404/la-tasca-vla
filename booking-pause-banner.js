@@ -79,9 +79,56 @@
   en:{lunch:"Lunch",dinner:"Dinner",eyebrow:"TODAY · TABLE AVAILABILITY",title:"Limited availability",both:s=>"Fully booked · "+s,one:(s,v)=>v+" · Fully booked · "+s,thanks:"Thank you for choosing us!",status:(s,v)=>(v.length===2?"La Tasca and Santori":v[0])+": fully booked for "+s.toLowerCase(),book:(s,v)=>"Book "+s.toLowerCase()+(v?" at "+v:""),dates:"Other dates",cancel:"Join the waiting list · WhatsApp",hint:"Still want to join us? Tables for 2–4 guests may become available during service. Join our waiting list and we’ll let you know if there is room.",foot:"Groups of more than 4 guests: contact us on WhatsApp to confirm availability before arriving.",open:(s,v)=>"You can also check availability for "+s.toLowerCase()+(v?" at "+v:"")+".",noOther:"",prefill:s=>"Hello, I would like to join the waiting list for "+s+" today. We are ___ guests. Please let me know if a table becomes available. Thank you!"},
   pt:{lunch:"Almoço",dinner:"Jantar",eyebrow:"HOJE · DISPONIBILIDADE DE MESAS",title:"Disponibilidade limitada",both:s=>"Salões lotados · "+s,one:(s,v)=>v+" · Salão lotado · "+s,thanks:"Obrigado por nos escolher!",status:(s,v)=>(v.length===2?"La Tasca e Santori: salões lotados":v[0]+": salão lotado")+" para o "+s.toLowerCase(),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" no "+v:""),dates:"Outras datas",cancel:"Entrar na lista de espera · WhatsApp",hint:"Ainda quer nos visitar? Mesas para 2 a 4 pessoas podem ficar disponíveis durante o serviço. Entre na lista de espera e avisaremos se houver lugar.",foot:"Grupos de mais de 4 pessoas: consulte pelo WhatsApp para confirmar a disponibilidade antes de chegar.",open:(s,v)=>"Você também pode consultar a disponibilidade para o "+s.toLowerCase()+(v?" no "+v:"")+".",noOther:"",prefill:s=>"Olá, gostaria de entrar na lista de espera para hoje ("+s+"). Somos ___ pessoas. Avisem-me se surgir uma mesa. Obrigado!"}
  };
+ let demandSnapshot={date:"",rows:[],at:0};
+ const demandPanel=document.createElement("aside");demandPanel.id="publicDemandNotice";demandPanel.hidden=true;demandPanel.className="salon-completo-aviso";demandPanel.setAttribute("aria-label","Disponibilidad actual de salones");demandPanel.setAttribute("data-no-translate","");
+ banner.before(demandPanel);
+ const demandStyle=document.createElement("style");demandStyle.textContent=`
+ #publicDemandNotice{padding:18px clamp(12px,3vw,30px);background:linear-gradient(120deg,#0a0a0a,#20100a);border-color:#b78a49}
+ #publicDemandNotice h2{font-family:Georgia,serif;font-weight:600;color:#f5dfbc;font-size:clamp(21px,3vw,29px);margin:0 0 11px;text-align:center}
+ .public-demand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .public-demand-card{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:15px 9px;background:#102017;border:1px solid #4b936d;border-radius:8px;color:#d1f4df}
+ .public-demand-card[data-demand=high]{background:#2b1b0b;border-color:#d3a04c;color:#ffdc97}
+ .public-demand-card strong{font-size:clamp(15px,2vw,21px);line-height:1.2}
+ .public-demand-card p{margin:0;color:inherit;font-size:13px;line-height:1.4}
+ .public-demand-card a{display:inline-block;margin-top:5px;padding:9px 12px;min-height:40px;border:1px solid #d9b879;border-radius:6px;background:#e9cf9d;color:#211405!important;font-weight:800;font-size:13px;text-decoration:none}
+ .public-demand-card[data-demand=high] a{background:#3e2c16;color:#ffdfab!important}
+ #publicDemandNotice .public-demand-note{margin:9px 0 0;text-align:center;color:#d2c1a7;font-size:12px}
+ @media(max-width:480px){.public-demand-card{padding:12px 6px}.public-demand-card a{font-size:12px;padding:8px 6px}}
+ `;document.head.append(demandStyle);
+ function renderDemand(day,now,lang,w){
+  demandPanel.hidden=true;demandPanel.replaceChildren();
+  if(orderPage||!state.loaded||state.date!==day||demandSnapshot.date!==day||Date.now()-demandSnapshot.at>90000)return;
+  const shift=now<"15:30"?"lunch":now<"23:00"?"dinner":null;
+  if(!shift||state.pausedByShift[shift]?.length)return;
+  const rows=demandSnapshot.rows.filter(r=>r.shift===shift);
+  if(rows.length!==2||!rows.some(r=>r.demand==="high"))return;
+  const labels={es:{heading:"Hoy · "+w[shift],high:"Últimos lugares",normal:"Reservas online disponibles",cta:"Consultar y reservar",note:"Disponibilidad según horario y cantidad de personas."},en:{heading:"Today · "+w[shift],high:"Limited availability",normal:"Online bookings available",cta:"Check & book",note:"Availability depends on time and party size."},pt:{heading:"Hoje · "+w[shift],high:"Últimos lugares",normal:"Reservas online disponíveis",cta:"Consultar e reservar",note:"Disponibilidade conforme horário e número de pessoas."}}[lang];
+  const heading=document.createElement("h2");heading.textContent=labels.heading;
+  const grid=document.createElement("div");grid.className="public-demand-grid";
+  for(const r of [...rows].sort((a,b)=>Number(b.demand==="high")-Number(a.demand==="high"))){
+   const card=document.createElement("div");card.className="public-demand-card";card.dataset.demand=r.demand;
+   const name=document.createElement("strong");name.textContent=r.venue;
+   const detail=document.createElement("p");detail.textContent=r.demand==="high"?labels.high:labels.normal;
+   const cta=document.createElement("a");cta.textContent=labels.cta;cta.href="reservas.html?fecha="+day+"&turno="+(shift==="dinner"?"cena":"almuerzo")+"&restaurante="+encodeURIComponent(r.venue)+"#requestForm";
+   card.append(name,detail,cta);grid.append(card);
+  }
+  const note=document.createElement("p");note.className="public-demand-note";note.textContent=labels.note;demandPanel.append(heading,grid,note);demandPanel.hidden=false;
+ }
+ let demandBusy=false;
+ async function refreshDemand(){
+  if(orderPage||demandBusy)return;demandBusy=true;const requestedDay=localDay();
+  try{
+   const response=await fetch(endpoint.replace("reservation_online_pause_shift_status_v2","reservation_public_demand_today"),{method:"POST",headers:{"apikey":key,"authorization":"Bearer "+key,"content-type":"application/json"},body:"{}",cache:"no-store"});
+   if(!response.ok)throw Error("demand unavailable");
+   const rows=await response.json();if(!Array.isArray(rows)||requestedDay!==localDay())throw Error("invalid demand");
+   demandSnapshot={date:requestedDay,rows:rows.filter(r=>r.service_date===requestedDay&&["La Tasca","Santori"].includes(r.venue)&&["lunch","dinner"].includes(r.shift)&&["high","normal"].includes(r.demand)),at:Date.now()};
+  }catch{demandSnapshot={date:"",rows:[],at:0};}
+  finally{demandBusy=false;render();}
+ }
  const render=()=>{
   link.dataset.waitlist="false";thanks.hidden=true;
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
+  renderDemand(day,now,lang,w);
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
   const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
   if(deckOnly&&!orderPage){
@@ -149,10 +196,10 @@
   finally{busy=false;if(requestedDay!==localDay())void refresh();}
  };
  window.refreshReservationsPause=refresh;publish();
- if(!orderPage){refresh();setInterval(refresh,10000);}
+ if(!orderPage){refresh();refreshDemand();setInterval(refresh,10000);setInterval(refreshDemand,30000);}
  let lastClock=clock.format(new Date());
  setInterval(()=>{if(expirePreviousDay()&&!orderPage)void refresh();const now=clock.format(new Date());if(lastClock!==now){lastClock=now;render();}},1000);
- const resume=()=>{render();if(!orderPage)refresh();};
+ const resume=()=>{render();if(!orderPage){refresh();refreshDemand();}};
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)resume()});
  window.addEventListener("pageshow",resume);window.addEventListener("focus",resume);
 })();
