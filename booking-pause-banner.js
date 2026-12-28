@@ -83,11 +83,11 @@
  const demandPanel=document.createElement("aside");demandPanel.id="publicDemandNotice";demandPanel.hidden=true;demandPanel.className="salon-completo-aviso";demandPanel.setAttribute("aria-label","Disponibilidad actual de salones");demandPanel.setAttribute("data-no-translate","");
  banner.before(demandPanel);
  const demandStyle=document.createElement("style");demandStyle.textContent=`
- #publicDemandNotice{padding:18px clamp(12px,3vw,30px);background:linear-gradient(120deg,#0a0a0a,#20100a);border-color:#b78a49}
+ #publicDemandNotice{padding:18px clamp(12px,3vw,30px);background:linear-gradient(120deg,#0a0a0a,#20100a);border:1px solid #b78a49}
  #publicDemandNotice h2{font-family:Georgia,serif;font-weight:600;color:#f5dfbc;font-size:clamp(21px,3vw,29px);margin:0 0 11px;text-align:center}
  .public-demand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .public-demand-card{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:15px 9px;background:#102017;border:1px solid #4b936d;border-radius:8px;color:#d1f4df}
- .public-demand-card[data-demand=high]{background:#2b1b0b;border-color:#d3a04c;color:#ffdc97}
+ .public-demand-card[data-demand=high]{background:#35140e;border:2px solid #e9a05b;color:#ffdc97}.public-demand-card[data-demand=high] p{font-weight:800;font-size:clamp(17px,2.1vw,22px)}
  .public-demand-card strong{font-size:clamp(15px,2vw,21px);line-height:1.2}
  .public-demand-card p{margin:0;color:inherit;font-size:13px;line-height:1.4}
  .public-demand-card a{display:inline-block;margin-top:5px;padding:9px 12px;min-height:40px;border:1px solid #d9b879;border-radius:6px;background:#e9cf9d;color:#211405!important;font-weight:800;font-size:13px;text-decoration:none}
@@ -102,7 +102,7 @@
   if(!shift||state.pausedByShift[shift]?.length)return;
   const rows=demandSnapshot.rows.filter(r=>r.shift===shift);
   if(rows.length!==2||!rows.some(r=>r.demand==="high"))return;
-  const labels={es:{heading:"Hoy · "+w[shift],high:"Últimos lugares",normal:"Reservas online disponibles",cta:"Consultar y reservar",note:"Disponibilidad según horario y cantidad de personas."},en:{heading:"Today · "+w[shift],high:"Limited availability",normal:"Online bookings available",cta:"Check & book",note:"Availability depends on time and party size."},pt:{heading:"Hoje · "+w[shift],high:"Últimos lugares",normal:"Reservas online disponíveis",cta:"Consultar e reservar",note:"Disponibilidade conforme horário e número de pessoas."}}[lang];
+  const labels={es:{heading:"Hoy · "+w[shift],high:"¡Pocos lugares!",normal:"Reservas online disponibles",cta:"Consultar y reservar",note:"Alta demanda. Consultá disponibilidad y reservá con anticipación; los lugares dependen del horario y la cantidad de personas."},en:{heading:"Today · "+w[shift],high:"Limited availability!",normal:"Online bookings available",cta:"Check & book",note:"Availability depends on time and party size."},pt:{heading:"Hoje · "+w[shift],high:"Poucas vagas!",normal:"Reservas online disponíveis",cta:"Consultar e reservar",note:"Disponibilidade conforme horário e número de pessoas."}}[lang];
   const heading=document.createElement("h2");heading.textContent=labels.heading;
   const grid=document.createElement("div");grid.className="public-demand-grid";
   for(const r of [...rows].sort((a,b)=>Number(b.demand==="high")-Number(a.demand==="high"))){
