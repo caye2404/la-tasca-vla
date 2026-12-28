@@ -165,7 +165,8 @@
   const candidate=active.find(s=>closed[s].length===1)||[...shifts].reverse().find(s=>closed[s].length<2);
   const availableVenue=candidate&&closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";
   banner.dataset.openVenue=String(Boolean(availableVenue));
-  if(availableVenue){title.textContent=({es:availableVenue+" · Consultá disponibilidad",en:availableVenue+" · Check availability",pt:availableVenue+" · Consulte a disponibilidade"}[lang])+" · "+w[candidate];}
+  const availableHigh=Boolean(availableVenue&&demandSnapshot.date===day&&Date.now()-demandSnapshot.at<=90000&&demandSnapshot.rows.some(r=>r.venue===availableVenue&&r.shift===candidate&&r.demand==="high"));
+  if(availableVenue){title.textContent=availableVenue+" · "+(availableHigh?({es:"¡Pocos lugares!",en:"Limited availability!",pt:"Poucas vagas!"}[lang]):({es:"Consultá disponibilidad",en:"Check availability",pt:"Consulte a disponibilidade"}[lang]))+" · "+w[candidate];}
   punctuality.textContent=({es:"◷ "+"Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp.",en:"◷ "+"Please arrive on time. We hold your table for 15 minutes from your booked time; after that, if you have not arrived, the table will be released. If you are running late, let us know on WhatsApp.",pt:"◷ "+"Esperamos você no horário. Guardamos sua mesa por 15 minutos a partir do horário reservado; depois desse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp."})[lang];
   message.textContent=(availableVenue?w.status(w[candidate],closed[candidate])+". ":active.length>1?active.map(s=>w.status(w[s],closed[s])).join(" · ")+". ":"")+w.hint+(candidate?" "+w.open(w[candidate],availableVenue):"");
   otherLink.hidden=!candidate;
