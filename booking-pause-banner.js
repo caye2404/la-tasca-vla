@@ -98,7 +98,7 @@
  function renderDemand(day,now,lang,w){
   demandPanel.hidden=true;demandPanel.replaceChildren();
   if(orderPage||!state.loaded||state.date!==day||demandSnapshot.date!==day||Date.now()-demandSnapshot.at>90000)return;
-  const shift=now<"15:30"?"lunch":now<"23:00"?"dinner":null;
+  const shift=now<"15:30"?"lunch":now<"23:30"?"dinner":null;
   if(!shift||state.pausedByShift[shift]?.length)return;
   const rows=demandSnapshot.rows.filter(r=>r.shift===shift);
   if(rows.length!==2||!rows.some(r=>r.demand==="high"))return;
@@ -146,7 +146,7 @@
    foot.textContent=d.foot;punctuality.textContent="";
    return;
   }
-  const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:00"?["dinner"]:[]);
+  const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:30"?["dinner"]:[]);
   const closed=state.date===day?state.pausedByShift:{lunch:[],dinner:[]};
   const active=shifts.filter(s=>closed[s].length>0);
   const deckShifts=shifts.filter(s=>state.deckPausedByShift?.[s]);
@@ -169,8 +169,10 @@
   if(availableVenue){title.textContent=availableVenue+" · "+(availableHigh?({es:"¡Pocos lugares!",en:"Limited availability!",pt:"Poucas vagas!"}[lang]):({es:"Consultá disponibilidad",en:"Check availability",pt:"Consulte a disponibilidade"}[lang]))+" · "+w[candidate];}
   punctuality.textContent=({es:"◷ "+"Te esperamos a horario. Guardamos tu mesa durante 15 minutos desde la hora reservada; pasado ese plazo, si no llegaste, la mesa se libera. Si vas a demorarte, avisanos por WhatsApp.",en:"◷ "+"Please arrive on time. We hold your table for 15 minutes from your booked time; after that, if you have not arrived, the table will be released. If you are running late, let us know on WhatsApp.",pt:"◷ "+"Esperamos você no horário. Guardamos sua mesa por 15 minutos a partir do horário reservado; depois desse prazo, se você não chegar, a mesa será liberada. Em caso de atraso, avise-nos pelo WhatsApp."})[lang];
   message.textContent=(availableVenue?w.status(w[candidate],closed[candidate])+". ":active.length>1?active.map(s=>w.status(w[s],closed[s])).join(" · ")+". ":"")+w.hint+(candidate?" "+w.open(w[candidate],availableVenue):"");
+  if(candidate==="dinner"&&availableVenue)message.textContent+=" "+({es:"Recibimos comensales hasta las 23:30 hs, horario de cierre de cocina. Consultá disponibilidad antes de venir.",en:"We welcome diners until 11:30 PM, when the kitchen closes. Please check availability before coming.",pt:"Recebemos clientes até as 23h30, horário de fechamento da cozinha. Consulte a disponibilidade antes de vir."})[lang];
   otherLink.hidden=!candidate;
   if(candidate){const other=closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";otherLink.textContent=w.book(w[candidate],other);otherLink.href="reservas.html?fecha="+day+"&turno="+(candidate==="dinner"?"cena":"almuerzo")+(other?"&restaurante="+encodeURIComponent(other):"")+"#requestForm"}
+  if(candidate==="dinner"&&availableVenue&&now>="23:00"){otherLink.textContent=({es:"Consultar mesa por WhatsApp",en:"Check table availability on WhatsApp",pt:"Consultar mesa pelo WhatsApp"})[lang];otherLink.href="https://wa.me/"+(availableVenue==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(({es:"Hola, ¿tienen disponibilidad para cenar ahora?",en:"Hello, do you have a table available for dinner now?",pt:"Olá, há mesa disponível para jantar agora?"})[lang]);}
   const tomorrow=new Date(day+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+"#requestForm";
   link.dataset.waitlist="true";link.textContent=w.cancel;link.href="https://wa.me/"+(active.length===1&&closed[active[0]].length===1&&closed[active[0]][0]==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(w.prefill(active.map(s=>w[s]).join(" / ")));foot.textContent=w.foot+" "+({es:"Te avisaremos si se libera una mesa. La lista de espera no confirma una reserva.",en:"We will contact you if a table becomes available. Joining the waiting list does not confirm a booking.",pt:"Avisaremos se surgir uma mesa. A lista de espera não confirma a reserva."})[lang];
