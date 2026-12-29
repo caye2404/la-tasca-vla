@@ -98,7 +98,7 @@
  function renderDemand(day,now,lang,w){
   demandPanel.hidden=true;demandPanel.replaceChildren();
   if(orderPage||!state.loaded||state.date!==day||demandSnapshot.date!==day||Date.now()-demandSnapshot.at>90000)return;
-  const shift=now<"15:30"?"lunch":now<"23:30"?"dinner":null;
+  const shift=now<"15:30"?"lunch":now<"23:00"?"dinner":null;
   if(!shift||state.pausedByShift[shift]?.length)return;
   const rows=demandSnapshot.rows.filter(r=>r.shift===shift);
   if(rows.length!==2||!rows.some(r=>r.demand==="high"))return;
@@ -128,9 +128,11 @@
  const render=()=>{
   link.dataset.waitlist="false";thanks.hidden=true;
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
+  // Los avisos operativos son independientes del cierre de cocina y de las pausas en la base.
+  if(now>="23:00"){demandPanel.hidden=true;banner.hidden=true;return;}
   renderDemand(day,now,lang,w);
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
-  const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:30"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
+  const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:00"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
   if(deckOnly&&!orderPage){
    const d={
     es:{title:"Salones completos · Deck disponible",message:"Esta noche los salones de La Tasca y Santori están completos. Tenemos disponibilidad únicamente en el deck de La Tasca, sujeto a las condiciones climáticas.",cta:"Consultar disponibilidad del deck por WhatsApp",foot:"Reservas online pausadas por hoy. Confirmá tu mesa con nuestro equipo antes de venir.",prefill:"Hola, quisiera consultar disponibilidad para cenar hoy en el deck de La Tasca. Somos ___ personas. ¡Gracias!"},
@@ -146,7 +148,7 @@
    foot.textContent=d.foot;punctuality.textContent="";
    return;
   }
-  const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:30"?["dinner"]:[]);
+  const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:00"?["dinner"]:[]);
   const closed=state.date===day?state.pausedByShift:{lunch:[],dinner:[]};
   const active=shifts.filter(s=>closed[s].length>0);
   const deckShifts=shifts.filter(s=>state.deckPausedByShift?.[s]);
@@ -172,7 +174,6 @@
   if(candidate==="dinner"&&availableVenue)message.textContent+=" "+({es:"Recibimos comensales hasta las 23:30 hs, horario de cierre de cocina. Consultá disponibilidad antes de venir.",en:"We welcome diners until 11:30 PM, when the kitchen closes. Please check availability before coming.",pt:"Recebemos clientes até as 23h30, horário de fechamento da cozinha. Consulte a disponibilidade antes de vir."})[lang];
   otherLink.hidden=!candidate;
   if(candidate){const other=closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";otherLink.textContent=w.book(w[candidate],other);otherLink.href="reservas.html?fecha="+day+"&turno="+(candidate==="dinner"?"cena":"almuerzo")+(other?"&restaurante="+encodeURIComponent(other):"")+"#requestForm"}
-  if(candidate==="dinner"&&availableVenue&&now>="23:00"){otherLink.textContent=({es:"Consultar mesa por WhatsApp",en:"Check table availability on WhatsApp",pt:"Consultar mesa pelo WhatsApp"})[lang];otherLink.href="https://wa.me/"+(availableVenue==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(({es:"Hola, ¿tienen disponibilidad para cenar ahora?",en:"Hello, do you have a table available for dinner now?",pt:"Olá, há mesa disponível para jantar agora?"})[lang]);}
   const tomorrow=new Date(day+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+"#requestForm";
   link.dataset.waitlist="true";link.textContent=w.cancel;link.href="https://wa.me/"+(active.length===1&&closed[active[0]].length===1&&closed[active[0]][0]==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(w.prefill(active.map(s=>w[s]).join(" / ")));foot.textContent=w.foot+" "+({es:"Te avisaremos si se libera una mesa. La lista de espera no confirma una reserva.",en:"We will contact you if a table becomes available. Joining the waiting list does not confirm a booking.",pt:"Avisaremos se surgir uma mesa. A lista de espera não confirma a reserva."})[lang];
