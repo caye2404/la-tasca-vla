@@ -215,6 +215,13 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:13px;l
 html[lang^=en] #quickVenueButtons button[data-recommended=true]::after{content:"Check availability"}html[lang^=pt] #quickVenueButtons button[data-recommended=true]::after{content:"Consulte a disponibilidade"}
 #quickVenueButtons button[data-recommended=true][aria-pressed=true]::after{color:#392008}
 </style><link rel="stylesheet" href="location-guard.css?v=2">
+<style id="early-dinner-recommendation-style">
+#earlyDinnerRecommendation[hidden]{display:none!important}
+#earlyDinnerRecommendation{margin:1px 0 0;padding:9px 12px;border:1px solid #c8a66e;border-radius:9px;background:#312213;color:#fff0ce;font-size:13px;font-weight:650;line-height:1.4}
+#requestForm .quick-times button[data-early-label]:not(:disabled){grid-column:span 2;border:2px solid #f1cf91;background:#3d2816;color:#ffe6b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;line-height:1.15}
+#requestForm .quick-times button[data-early-label][aria-pressed=true]:not(:disabled){background:#e5c38b;color:#251608}
+#requestForm .quick-times button[data-early-label]:not(:disabled)::after{content:attr(data-early-label);font-size:.72em;font-weight:700;line-height:1.15}
+</style>
 </head>
 <body>
 <main class="layout">
@@ -290,7 +297,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
       <span id="serviceHoursHint" data-no-translate style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
       <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
     </label>
-    <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div><p class="wide arrival-time-note" data-no-translate>◷ <span data-book-fast-lang="es">15 minutos de tolerancia</span><span data-book-fast-lang="en">15-minute grace period</span><span data-book-fast-lang="pt">15 minutos de tolerância</span></p>
+    <p id="earlyDinnerRecommendation" class="wide" role="status" data-no-translate hidden></p><div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div><p class="wide arrival-time-note" data-no-translate>◷ <span data-book-fast-lang="es">15 minutos de tolerancia</span><span data-book-fast-lang="en">15-minute grace period</span><span data-book-fast-lang="pt">15 minutos de tolerância</span></p>
     <aside id="kitchen-hours-notice" class="wide" role="status" aria-live="polite" aria-atomic="true" data-no-translate>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       <div><strong id="kitchenHoursTitle">Horario de cocina · Almuerzo hasta las 15:30 hs</strong><p id="kitchenHoursDetail">Para disfrutar tu experiencia, te pedimos realizar tu pedido antes del cierre de cocina.</p></div>
@@ -670,6 +677,58 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   if(document.getElementById("kitchenHoursTitle").textContent!==heading)document.getElementById("kitchenHoursTitle").textContent=heading;
   if(document.getElementById("kitchenHoursDetail").textContent!==detail)document.getElementById("kitchenHoursDetail").textContent=detail;
  }
+
+// Recomendación del primer turno: una consulta de disponibilidad sin crear reservas.
+// Se verifica por restaurante, sector, fecha y PAX, con caché corta y sin imponer un horario.
+let earlyDinnerCheck=null,earlyDinnerTimer=null;
+const earlyDinnerCopy={
+ es:{label:"Recomendado",notice:t=>"Primer turno recomendado: "+t+" hs. Consultado para tu grupo. Elegí el horario para confirmar disponibilidad."},
+ en:{label:"Recommended",notice:t=>"Recommended early dinner: "+t+". Checked for your group. Choose the time to confirm availability."},
+ pt:{label:"Recomendado",notice:t=>"Primeiro horário recomendado: "+t+". Consultado para seu grupo. Escolha o horário para confirmar a disponibilidade."}
+};
+function earlyDinnerContext(){
+ const f=form.elements,venue=f.venue.value,sector=f.sector.value,date=dateInput.value,guests=Number(f.guests.value);
+ if(quickShift!=="dinner"||holidayConsultationOnly()||!venue||!sector||!date||!Number.isInteger(guests)||guests<1||guests>12||isPausedToday()||shiftBlocked("dinner"))return null;
+ const slots=["20:00","20:30"].filter(t=>[...timeInput.options].some(o=>o.value===t&&!o.disabled)&&(date!==today()||t>nowClock()));
+ if(!slots.length)return null;
+ return {key:JSON.stringify([venue,sector,date,guests,slots]),venue,sector,date,guests,slots};
+}
+function paintEarlyDinner(){
+ const ctx=earlyDinnerContext(),notice=document.getElementById("earlyDinnerRecommendation");
+ const time=ctx&&earlyDinnerCheck?.key===ctx.key&&earlyDinnerCheck.expires>Date.now()?earlyDinnerCheck.time:null;
+ const copy=earlyDinnerCopy[getLang()]||earlyDinnerCopy.es;
+ for(const b of document.querySelectorAll("#quickTimeButtons button")){
+  const recommended=Boolean(time&&b.dataset.slotTime===time&&!b.disabled);
+  if(recommended){b.dataset.earlyLabel=copy.label;b.setAttribute("aria-label",time+" · "+copy.label);}
+  else if(b.hasAttribute("data-early-label")){delete b.dataset.earlyLabel;b.setAttribute("aria-label",b.dataset.slotTime||b.textContent);}
+ }
+ notice.hidden=!time;
+ if(time)notice.textContent=copy.notice(time);
+}
+function refreshEarlyDinner(){
+ const ctx=earlyDinnerContext();
+ if(!ctx){clearTimeout(earlyDinnerTimer);earlyDinnerCheck?.controller?.abort();earlyDinnerCheck=null;paintEarlyDinner();return;}
+ if(earlyDinnerCheck?.key===ctx.key&&(earlyDinnerCheck.pending||earlyDinnerCheck.expires>Date.now())){paintEarlyDinner();return;}
+ clearTimeout(earlyDinnerTimer);earlyDinnerCheck?.controller?.abort();
+ const current={key:ctx.key,time:null,expires:0,pending:true,controller:new AbortController()};
+ earlyDinnerCheck=current;paintEarlyDinner();
+ earlyDinnerTimer=setTimeout(async()=>{
+  try{
+   for(const time of ctx.slots){
+    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},signal:current.controller.signal,
+     body:JSON.stringify({action:"availability",venue:ctx.venue,sector:ctx.sector,service_date:ctx.date,service_time:time,guests:ctx.guests})});
+    const data=await response.json();
+    if(earlyDinnerCheck!==current)return;
+    if(!response.ok||!data.ok)throw Error("Availability");
+    if(data.available===true){current.time=time;break;}
+    const alternative=ctx.slots.find(t=>t!==time&&Array.isArray(data.alternatives)&&data.alternatives.some(a=>a.time===t));
+    if(alternative){current.time=alternative;break;}
+   }
+  }catch{current.time=null;}
+  finally{if(earlyDinnerCheck===current){current.pending=false;current.expires=Date.now()+45000;paintEarlyDinner();}}
+ },250);
+}
+
  function renderQuickControls(){
    renderKitchenHours();
    syncBookingSector();
@@ -692,12 +751,12 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   const target=document.querySelector("#quickTimeButtons");
   target.replaceChildren();
   const chosen=timeInput.value;
-  if(holidayConsultationOnly()){renderHoliday();return;}
+  if(holidayConsultationOnly()){renderHoliday();paintEarlyDinner();return;}
   for(const time of quickShift==="lunch"?
     ["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:15"]:
     ["20:00","20:30","21:00","21:30","22:00","22:30","23:00"].filter(t=>!specialDate()||t<="22:00")){
    const option=[...timeInput.options].find(o=>o.value===time);
-   const control=document.createElement("button");control.type="button";control.textContent=time;
+   const control=document.createElement("button");control.type="button";control.textContent=time;control.dataset.slotTime=time;
    control.disabled=!option||option.disabled||shiftBlocked(quickShift);control.setAttribute("aria-pressed",String(chosen===time));
    control.setAttribute("aria-label",time+(control.disabled?" · "+word.passed:""));
    control.addEventListener("click",()=>{
@@ -707,6 +766,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    });
    target.append(control);
   }
+  paintEarlyDinner();
  }
  function updateSlots(){
   const selected=dateInput.value,previous=timeInput.value;
@@ -818,6 +878,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    if(serial!==previewRequest)return;
    if(!response.ok||!data.ok)throw Error("No availability");
    if(!data.available){
+    if(earlyDinnerCheck?.time===time){earlyDinnerCheck.expires=0;earlyDinnerCheck.time=null;refreshEarlyDinner();}
     // Offer a later free slot first, or an earlier free slot if needed. Guest must accept.
     const choices=(Array.isArray(data.alternatives)?data.alternatives:[])
      .filter(x=>typeof x.time==="string"&&x.time.length===5&&x.time[2]===":"&&
@@ -954,6 +1015,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    button.textContent=pauseState()?.loaded?words.all:"VERIFICANDO ESTADO DE RESERVAS…";
    clearAlternatives();
   }else if(!sending){button.textContent=L("confirmBtn");}
+  refreshEarlyDinner();
  };
  document.querySelector("#chooseOtherVenue").addEventListener("click",event=>{
   event.preventDefault();
@@ -1006,7 +1068,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  });
  form.elements.venue.addEventListener("change",renderQuickControls);
 
- dateInput.addEventListener("change",()=>{quickShiftUserChosen=false;timeInput.value="";clearAutoShift();updateSlots();updatePauseUI();checkAvailability()});
+ dateInput.addEventListener("change",()=>{quickShiftUserChosen=requestedBooking.get("preferencia")==="temprano"&&quickShift==="dinner";timeInput.value="";clearAutoShift();updateSlots();updatePauseUI();checkAvailability()});
  timeInput.addEventListener("change",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
  form.elements.venue.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updateSlots();updatePauseUI();checkAvailability()});
   form.elements.sector.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updatePauseUI();checkAvailability()});
