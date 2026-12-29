@@ -222,6 +222,10 @@ html[lang^=en] #quickVenueButtons button[data-recommended=true]::after{content:"
 #requestForm .quick-times button[data-early-label][aria-pressed=true]:not(:disabled){background:#e5c38b;color:#251608}
 #requestForm .quick-times button[data-early-label]:not(:disabled)::after{content:attr(data-early-label);font-size:.72em;font-weight:700;line-height:1.15}
 </style>
+<style id="lunch-priority-paused-dinner">
+#todayCloseNotice[data-lunch-open=true] #chooseOtherShift{order:-3;grid-column:1/-1;width:min(100%,450px);min-height:58px;display:flex;align-items:center;justify-content:center;background:#f1d39b;color:#211006;border:1px solid #ffe4ad;border-radius:7px;text-decoration:none;font-size:17px;padding:13px}
+#todayCloseNotice[data-lunch-open=true] #chooseOtherVenue{order:-2;background:transparent;color:#f5dbad;text-decoration:underline;min-height:38px;font-size:13px;border:0;padding:4px}
+</style>
 </head>
 <body>
 <main class="layout">
@@ -638,8 +642,8 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  // Al abrir la página, usar el turno que todavía admite reservas en la fecha elegida.
  // Nunca elegir Cena por defecto si todavía quedan horarios de Almuerzo disponibles.
  const defaultQuickShift=()=>dateInput.value===today()&&nowClock()>="15:15"?"dinner":"lunch";
- let quickShift=requestedBooking.get("turno")==="cena"?"dinner":defaultQuickShift();
- let quickShiftUserChosen=requestedBooking.get("turno")==="cena";
+ let quickShift=requestedBooking.get("turno")==="cena"?"dinner":requestedBooking.get("turno")==="almuerzo"?"lunch":defaultQuickShift();
+ let quickShiftUserChosen=["cena","almuerzo"].includes(requestedBooking.get("turno"));
  const quickDays=(date,count)=>{
   const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+count);
   return d.toISOString().slice(0,10);
@@ -988,7 +992,18 @@ function refreshEarlyDinner(){
   const shiftLink=document.querySelector("#chooseOtherShift");
   shiftLink.hidden=!ps?.loaded||shiftBlocked(alternate)||alternate==="lunch"&&nowClock()>="15:15";
   shiftLink.dataset.shift=alternate;shiftLink.textContent=words.otherShift;
-  if(lang==="es"&&alternate==="lunch")shiftLink.textContent="Consultar disponibilidad para el almuerzo";
+  const selectedVenue=form.elements.venue.value;
+  const lunchCandidate=selectedVenue||closed.find(v=>!shiftBlocked("lunch",v));
+  const lunchOpen=Boolean(showContact&&shift==="dinner"&&dateInput.value===today()&&nowClock()<"15:15"&&lunchCandidate&&(closed.includes(lunchCandidate)||deckClosed)&&!shiftBlocked("lunch",lunchCandidate));
+  notice.dataset.lunchOpen=String(lunchOpen);
+  shiftLink.dataset.lunchVenue=lunchOpen?lunchCandidate:"";
+  if(lunchOpen){
+   const v=lunchCandidate;
+   shiftLink.hidden=false;
+   shiftLink.textContent=({es:"Reservar almuerzo en "+v,en:"Book lunch at "+v,pt:"Reservar almoço no "+v})[lang];
+   document.querySelector("#pauseVenueTitle").textContent=({es:v+" · Almuerzo habilitado",en:v+" · Lunch bookings open",pt:v+" · Almoço disponível para reservas"})[lang];
+   document.querySelector("#pauseVenueDetail").textContent=({es:"La pausa es únicamente para la cena. Para el almuerzo podés consultar los horarios y reservar online.",en:"Only dinner bookings are paused. Check lunch times and book online.",pt:"A pausa é apenas para o jantar. Consulte os horários e reserve o almoço online."})[lang];
+  }else if(lang==="es"&&alternate==="lunch")shiftLink.textContent="Consultar disponibilidad para el almuerzo";
   for(const control of document.querySelectorAll("[data-quick-venue]")){
    const paused=dateInput.value===today()&&closed.includes(control.dataset.quickVenue);
    control.dataset.pausedToday=String(paused);control.dataset.recommended=String(Boolean(showContact&&other===control.dataset.quickVenue));
@@ -1026,7 +1041,8 @@ function refreshEarlyDinner(){
   document.querySelectorAll("[data-quick-venue]").forEach(b=>{if(b.dataset.quickVenue===venue)b.focus()});
  });
  document.querySelector("#chooseOtherShift").addEventListener("click",event=>{
-  event.preventDefault();const target=event.currentTarget.dataset.shift;
+  event.preventDefault();const target=event.currentTarget.dataset.shift,lunchVenue=event.currentTarget.dataset.lunchVenue;
+  if(target==="lunch"&&lunchVenue&&form.elements.venue.value!==lunchVenue){form.elements.venue.value=lunchVenue;form.elements.venue.dispatchEvent(new Event("change",{bubbles:true}));}
   const control=document.querySelector('[data-quick-shift="'+target+'"]');if(control)control.click();
  });
  document.querySelector("#chooseTomorrow").addEventListener("click",event=>{
@@ -1149,7 +1165,7 @@ function refreshEarlyDinner(){
 })();
 </script>
 <script src="booking-receipt.js?v=4"></script>
-<script src="booking-pause-banner.js?v=24" defer></script>
+<script src="booking-pause-banner.js?v=25" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
 <script id="booking-fast-ux-script">
