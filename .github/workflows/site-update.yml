@@ -1,0 +1,40 @@
+name: Fecha de actualización pública
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site-update.js'
+      - '.github/**'
+      - 'README.MD'
+      - 'compras-*'
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-update-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Registrar última edición real de contenido público
+        shell: bash
+        run: |
+          set -euo pipefail
+          stamp="$(git log -1 --format=%cI -- . ':(exclude)site-update.js' ':(exclude).github/**' ':(exclude)README.MD' ':(exclude)compras-*')"
+          test -n "$stamp"
+          printf '// Fecha de la última edición del sitio. Generado por el proceso de actualización.\nwindow.LA_TASCA_SITE_UPDATED_AT = "%s";\n' "$stamp" > site-update.js
+          if git diff --quiet -- site-update.js; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-update.js
+          git commit -m "Actualiza fecha real de edición de la web"
+          git push origin HEAD:main

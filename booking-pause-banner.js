@@ -90,24 +90,42 @@
  freshnessStyle.textContent=`
  #public-update-stamp[hidden],#public-update-stamp time[hidden]{display:none!important}
  #public-update-stamp{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 12px;background:linear-gradient(100deg,#0b0b0b,#26100f);border-bottom:1px solid #544332;color:#d7c4a0;font:600 12px/1.5 Montserrat,Arial,sans-serif;text-align:center}
- #public-update-stamp::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#c4a477}
- #public-update-stamp[data-fresh="true"]::before{background:#70d6a1}
+ #public-update-stamp .public-stamp-group{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;min-width:0}
+ #public-update-stamp .public-stamp-group[hidden]{display:none!important}
+ #public-update-stamp .public-stamp-group::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#c4a477}
+ #public-update-stamp .public-stamp-booking{border-left:1px solid #544332;padding-left:11px;margin-left:4px}
+ #public-update-stamp[data-fresh="true"] .public-stamp-booking::before{background:#70d6a1}
+ @media(max-width:700px){#public-update-stamp{flex-direction:column;gap:3px}#public-update-stamp .public-stamp-booking{border-left:0;padding-left:0;margin-left:0}}
  #public-update-stamp time{font-variant-numeric:tabular-nums;color:#f9e1b5}
  .panel #public-update-stamp{margin:8px 0 10px;border:1px solid #544332;border-radius:7px}
  @media(max-width:480px){#public-update-stamp{font-size:11px;gap:5px;padding:7px 10px}}
  `;
  document.head.append(freshnessStyle);
  const updateStampText=document.createElement("span"),updateStampTime=document.createElement("time");
- freshness.append(updateStampText,updateStampTime);
+ const pageStamp=document.createElement("div"),pageStampText=document.createElement("span"),pageStampTime=document.createElement("time");
+ pageStamp.className="public-stamp-group public-stamp-page";
+ pageStamp.append(pageStampText,pageStampTime);
+ const bookingStamp=document.createElement("div");
+ bookingStamp.className="public-stamp-group public-stamp-booking";
+ bookingStamp.append(updateStampText,updateStampTime);
+ freshness.append(pageStamp,bookingStamp);
  const updateDateFormat=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"2-digit",year:"numeric"});
  const updateStampCopy={
-  es:{live:"Reservas actualizadas",pending:"Consultando estado de reservas…",stale:"No se pudo actualizar el estado de reservas",time:"hs · Argentina"},
-  en:{live:"Booking status updated",pending:"Checking booking status…",stale:"Unable to refresh booking status",time:"· Argentina time"},
-  pt:{live:"Reservas atualizadas",pending:"Consultando o status das reservas…",stale:"Não foi possível atualizar o status das reservas",time:"· Horário da Argentina"}
+  es:{site:"Página actualizada",siteMissing:"Fecha de actualización de la página no disponible",live:"Reservas actualizadas",pending:"Consultando estado de reservas…",stale:"No se pudo actualizar el estado de reservas",time:"hs · Argentina"},
+  en:{site:"Website updated",siteMissing:"Website update date unavailable",live:"Booking status updated",pending:"Checking booking status…",stale:"Unable to refresh booking status",time:"· Argentina time"},
+  pt:{site:"Site atualizado",siteMissing:"Data de atualização do site indisponível",live:"Reservas atualizadas",pending:"Consultando o status das reservas…",stale:"Não foi possível atualizar o status das reservas",time:"· Horário da Argentina"}
  };
  function renderUpdateStamp(day,lang){
   if(freshness.hidden)return;
   const c=updateStampCopy[lang];
+  const siteDate=new Date(window.LA_TASCA_SITE_UPDATED_AT||NaN);
+  const siteValid=Number.isFinite(siteDate.getTime());
+  pageStampText.textContent=siteValid?c.site:c.siteMissing;
+  pageStampTime.hidden=!siteValid;
+  if(siteValid){
+   pageStampTime.textContent="· "+updateDateFormat.format(siteDate)+" · "+clock.format(siteDate)+" "+c.time;
+   pageStampTime.dateTime=siteDate.toISOString();
+  }
   const fresh=state.loaded&&publicStatusAt>0&&state.date===day&&Date.now()-publicStatusAt<=90000;
   const message=fresh?c.live:(publicStatusFailed||publicStatusAt)?c.stale:c.pending;
   if(updateStampText.textContent!==message)updateStampText.textContent=message;
