@@ -3201,7 +3201,7 @@ html:not([lang^=en]):not([lang^=pt]) #takeaway-demand-20261229 [data-ta-demand-l
 @media(max-width:700px){#fi26-domo{grid-template-columns:1fr;max-width:480px;margin:18px auto 22px}#fi26-domo .domo-copy{text-align:center;padding:22px 17px}}
 </style>
 <section id="fi26-domo" aria-labelledby="fi26-domo-title" data-no-translate>
-<figure class="domo-media"><img src="assets/fiestas-2026/domo-fuego-colgante.webp" width="900" height="900" loading="lazy" decoding="async" alt="Domo de fuego abierto con carnes y verduras suspendidas sobre brasas / Open live-fire dome with meats and vegetables suspended over embers / Domo de fogo aberto com carnes e vegetais suspensos sobre brasas"></figure>
+<figure class="domo-media"><img src="assets/fiestas-2026/domo-fuego-colgante.webp" width="900" height="900" loading="lazy" decoding="async" alt="Domo de fuego abierto con carnes y verduras suspendidas sobre brasas / Open live-fire dome with meats and vegetables suspended over embers / Domo de fogo aberto com carnes e vegetais suspensos sobre brasas"><div class="domo-atmosphere" aria-hidden="true"><div class="domo-firelight"></div><div class="domo-smoke domo-smoke-one"></div><div class="domo-smoke domo-smoke-two"></div><div class="domo-sparks"><i style="--x:32%;--delay:0s;--duration:3.80s;--dx:-55px;--dy:-95px;--size:4px"></i><i style="--x:51%;--delay:-1.37s;--duration:4.45s;--dx:-32px;--dy:-108px;--size:2px"></i><i style="--x:70%;--delay:-2.74s;--duration:5.10s;--dx:-9px;--dy:-121px;--size:2px"></i><i style="--x:40%;--delay:-4.11s;--duration:5.75s;--dx:14px;--dy:-134px;--size:2px"></i><i style="--x:59%;--delay:-5.48s;--duration:6.40s;--dx:37px;--dy:-147px;--size:4px"></i><i style="--x:29%;--delay:-0.05s;--duration:3.80s;--dx:-51px;--dy:-160px;--size:2px"></i><i style="--x:48%;--delay:-1.42s;--duration:4.45s;--dx:-28px;--dy:-173px;--size:2px"></i><i style="--x:67%;--delay:-2.79s;--duration:5.10s;--dx:-5px;--dy:-186px;--size:2px"></i><i style="--x:37%;--delay:-4.16s;--duration:5.75s;--dx:18px;--dy:-199px;--size:4px"></i><i style="--x:56%;--delay:-5.53s;--duration:6.40s;--dx:41px;--dy:-212px;--size:2px"></i><i style="--x:26%;--delay:-0.1s;--duration:3.80s;--dx:-47px;--dy:-225px;--size:2px"></i><i style="--x:45%;--delay:-1.47s;--duration:4.45s;--dx:-24px;--dy:-238px;--size:2px"></i><i style="--x:64%;--delay:-2.84s;--duration:5.10s;--dx:-1px;--dy:-101px;--size:4px"></i><i style="--x:34%;--delay:-4.21s;--duration:5.75s;--dx:22px;--dy:-114px;--size:2px"></i><i style="--x:53%;--delay:-5.58s;--duration:6.40s;--dx:45px;--dy:-127px;--size:2px"></i><i style="--x:72%;--delay:-0.15s;--duration:3.80s;--dx:-43px;--dy:-140px;--size:2px"></i><i style="--x:42%;--delay:-1.52s;--duration:4.45s;--dx:-20px;--dy:-153px;--size:4px"></i><i style="--x:61%;--delay:-2.89s;--duration:5.10s;--dx:3px;--dy:-166px;--size:2px"></i></div></div><button class="domo-motion-toggle" type="button" aria-pressed="false" hidden><span class="domo-pause-label"><span data-festive-lang="es">❚❚ Pausar efecto</span><span data-festive-lang="en">❚❚ Pause effect</span><span data-festive-lang="pt">❚❚ Pausar efeito</span></span><span class="domo-play-label"><span data-festive-lang="es">▶ Animar</span><span data-festive-lang="en">▶ Animate</span><span data-festive-lang="pt">▶ Animar</span></span></button></figure>
 <div class="domo-copy"><p class="domo-kicker">La Tasca · <span data-festive-lang="es">31 de diciembre</span><span data-festive-lang="en">December 31</span><span data-festive-lang="pt">31 de dezembro</span></p>
 <h3 id="fi26-domo-title"><span data-festive-lang="es">Domo de fuego</span><span data-festive-lang="en">Live-fire dome</span><span data-festive-lang="pt">Domo de fogo</span></h3>
 <p class="domo-optional" style="padding:10px 14px;background:#f2d39d;color:#2a110b!important;border-radius:5px;font-weight:700"><span data-festive-lang="es">Propuesta opcional · No incluida en el menú de $220.000 por adulto</span><span data-festive-lang="en">Optional experience · Not included in the ARS $220,000 adult menu</span><span data-festive-lang="pt">Experiência opcional · Não incluída no menu de ARS $220.000 por adulto</span></p>
@@ -4380,6 +4380,38 @@ body.cl-credit-visible #easyModeFloating:not(:focus-visible),body.cl-credit-visi
 .availability-waitlist-cta:focus-visible{outline:2px solid white;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-secondary[data-waitlist="true"]::after,#todayCloseNotice:not([data-other-open="true"]) .pause-contact-primary::after,.availability-waitlist-cta::after{animation:none!important;opacity:.8;transform:none}}
 </style>
+<style id="domo-live-fire-effects">
+#fi26-domo{position:relative}
+#fi26-domo .domo-media{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1}
+#fi26-domo .domo-media>img{width:100%;height:100%;object-fit:cover;transform-origin:50% 67%;display:block}
+#fi26-domo .domo-atmosphere{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate}
+#fi26-domo .domo-firelight{position:absolute;left:12%;right:10%;top:55%;height:39%;background:radial-gradient(ellipse at 51% 50%,#ffb04e8c 0%,#ff55193b 30%,#ff572200 70%);mix-blend-mode:screen;opacity:.56;transform-origin:50% 55%}
+#fi26-domo .domo-smoke{position:absolute;bottom:23%;width:54%;height:46%;background:radial-gradient(ellipse at 50% 60%,#ffdab718 0%,#d1a69210 32%,transparent 70%);opacity:0;transform-origin:50% 90%}
+#fi26-domo .domo-smoke-one{left:19%}
+#fi26-domo .domo-smoke-two{left:35%;width:46%}
+#fi26-domo .domo-sparks{position:absolute;inset:0}
+#fi26-domo .domo-sparks i{position:absolute;left:var(--x);top:74%;height:var(--size);width:var(--size);border-radius:50%;background:#ffdc85;box-shadow:0 0 5px 1px #ffa340,0 0 9px #ff4922;opacity:0}
+#fi26-domo .domo-motion-toggle{position:absolute;z-index:2;right:10px;bottom:10px;min-height:34px;padding:7px 11px;border-radius:20px;border:1px solid #e5c68b70;color:#fff1d8;background:#160a07d9;font:600 11px/1.25 system-ui,sans-serif;cursor:pointer}
+#fi26-domo .domo-motion-toggle[hidden]{display:none!important}
+#fi26-domo .domo-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#fi26-domo .domo-motion-toggle .domo-play-label,#fi26-domo .domo-motion-toggle[aria-pressed=true] .domo-pause-label{display:none}
+#fi26-domo .domo-motion-toggle[aria-pressed=true] .domo-play-label{display:inline}
+#fi26-domo.domo-effect-active .domo-media>img{animation:domoCinematicZoom 12s ease-in-out infinite alternate!important}
+#fi26-domo.domo-effect-active .domo-firelight{animation:domoFirePulse 2.5s ease-in-out infinite!important}
+#fi26-domo.domo-effect-active .domo-smoke-one{animation:domoSmokeLift 7s ease-out infinite!important}
+#fi26-domo.domo-effect-active .domo-smoke-two{animation:domoSmokeLift 8s -3s ease-out infinite!important}
+#fi26-domo.domo-effect-active .domo-sparks i{animation:domoEmberRise var(--duration) var(--delay) linear infinite!important}
+#fi26-domo.domo-effect-active .domo-book{position:relative;isolation:isolate}
+#fi26-domo.domo-effect-active .domo-book::after{content:"";position:absolute;inset:-3px;border:1px solid #eec88b;border-radius:9px;pointer-events:none;animation:domoInvitation 3s ease-out infinite!important}
+@keyframes domoCinematicZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes domoFirePulse{0%,100%{opacity:.46;transform:scale(.96)}20%{opacity:.9;transform:scale(1.04)}39%{opacity:.62;transform:scale(.99)}57%{opacity:1;transform:scale(1.08)}79%{opacity:.54;transform:scale(1.01)}}
+@keyframes domoSmokeLift{0%{transform:translate(0,8%) scale(.8);opacity:0}22%{opacity:.95}65%{opacity:.45}100%{transform:translate(9%,-44%) scale(1.5);opacity:0}}
+@keyframes domoEmberRise{0%{transform:translate(0,5px) scale(.5);opacity:0}12%{opacity:1}45%{opacity:.85}75%{opacity:.4}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@keyframes domoInvitation{0%{transform:scale(1);opacity:.7}75%,100%{transform:scale(1.045);opacity:0}}
+@media(max-width:700px){#fi26-domo .domo-sparks i:nth-child(n+13){display:none}}
+@media(prefers-reduced-motion:reduce){#fi26-domo.domo-effect-active .domo-media>img,#fi26-domo.domo-effect-active .domo-firelight,#fi26-domo.domo-effect-active .domo-smoke,#fi26-domo.domo-effect-active .domo-sparks i,#fi26-domo.domo-effect-active .domo-book::after{animation:none!important}#fi26-domo .domo-motion-toggle{display:none!important}}
+</style>
+<script id="domo-live-fire-controller">(()=>{const section=document.getElementById("fi26-domo");if(!section)return;const button=section.querySelector(".domo-motion-toggle"),reduced=matchMedia("(prefers-reduced-motion: reduce)");let visible=false,paused=false;function sync(){section.classList.toggle("domo-effect-active",visible&&!document.hidden&&!paused&&!reduced.matches);button.hidden=reduced.matches;button.setAttribute("aria-pressed",String(paused));}button.addEventListener("click",()=>{paused=!paused;sync()});if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.08}).observe(section.querySelector(".domo-media"))}else{visible=true}document.addEventListener("visibilitychange",sync);if(reduced.addEventListener)reduced.addEventListener("change",sync);sync()})();</script>
 </body>
 
 </html>
