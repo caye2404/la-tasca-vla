@@ -538,7 +538,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   const messages={
   es:{
    autoShiftTitle:"Organizamos las llegadas para atenderte mejor",
-   autoShiftDetail:(from,to)=>"El horario de "+from+" ya no tiene cupo. Para evitar que lleguen demasiadas mesas juntas (máximo 3 reservas cada 30 minutos), te proponemos las "+to+". Confirmá que te sirve el nuevo horario.",
+   autoShiftDetail:(from,to)=>"El horario de "+from+" ya no tiene cupo. Para evitar que lleguen demasiadas mesas juntas, te proponemos las "+to+". Confirmá que te sirve el nuevo horario.",
    autoShiftAccept:to=>"Aceptar "+to,
    autoShiftAccepted:to=>"Horario aceptado: "+to,
    autoShiftWarning:"Aceptá el horario sugerido antes de confirmar la reserva.",
@@ -581,7 +581,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   },
   en:{
    autoShiftTitle:"Staggered arrivals for better service",
-   autoShiftDetail:(from,to)=>"The "+from+" slot is no longer available. To avoid too many tables arriving together (maximum 3 bookings per 30 minutes), we suggest "+to+". Please accept this new time before confirming.",
+   autoShiftDetail:(from,to)=>"The "+from+" slot is no longer available. To avoid too many tables arriving together, we suggest "+to+". Please accept this new time before confirming.",
    autoShiftAccept:to=>"Accept "+to,
    autoShiftAccepted:to=>"Time accepted: "+to,
    autoShiftWarning:"Please accept the suggested time before confirming your booking.",
@@ -624,7 +624,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   },
   pt:{
    autoShiftTitle:"Chegadas distribuídas para melhor atendimento",
-   autoShiftDetail:(from,to)=>"O horário de "+from+" não tem mais vagas. Para evitar muitas mesas chegando juntas (máximo de 3 reservas a cada 30 minutos), sugerimos "+to+". Confirme se esse novo horário funciona para você.",
+   autoShiftDetail:(from,to)=>"O horário de "+from+" não tem mais vagas. Para evitar muitas mesas chegando juntas, sugerimos "+to+". Confirme se esse novo horário funciona para você.",
    autoShiftAccept:to=>"Aceitar "+to,
    autoShiftAccepted:to=>"Horário aceito: "+to,
    autoShiftWarning:"Aceite o novo horário antes de confirmar a reserva.",
@@ -883,7 +883,7 @@ function refreshEarlyDinner(){
    b.setAttribute("aria-label",L("chooseAlternative")+" "+suggestion.time);
    const tm=document.createElement("strong");tm.textContent=suggestion.time;
    const occupancy=document.createElement("span");
-   occupancy.textContent=L("groupCount",suggestion.groups,Number(data.max_groups_per_time)||3);
+   occupancy.textContent=Number(suggestion.groups)+" "+({es:"reservas",en:"bookings",pt:"reservas"}[getLang()]||"reservas");
    b.append(tm,occupancy);
    b.onclick=()=>{
     timeInput.value=suggestion.time;
