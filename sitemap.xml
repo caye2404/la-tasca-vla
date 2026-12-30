@@ -1,12 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://la-tasca-santori.pages.dev/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/la-tasca/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/en/la-tasca/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/pt/la-tasca/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/santori/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/en/santori/</loc></url>
-  <url><loc>https://la-tasca-santori.pages.dev/pt/santori/</loc></url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/la-tasca/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+  </url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/en/la-tasca/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+  </url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/pt/la-tasca/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/la-tasca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/la-tasca/"/>
+  </url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/santori/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/santori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/santori/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/santori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/santori/"/>
+  </url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/en/santori/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/santori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/santori/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/santori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/santori/"/>
+  </url>
+  <url>
+    <loc>https://la-tasca-santori.pages.dev/pt/santori/</loc>
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://la-tasca-santori.pages.dev/santori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://la-tasca-santori.pages.dev/en/santori/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://la-tasca-santori.pages.dev/pt/santori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://la-tasca-santori.pages.dev/santori/"/>
+  </url>
   <url><loc>https://la-tasca-santori.pages.dev/cartas</loc></url>
   <url><loc>https://la-tasca-santori.pages.dev/reservas</loc></url>
   <url><loc>https://la-tasca-santori.pages.dev/pedidos</loc></url>
