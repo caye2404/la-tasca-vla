@@ -3,10 +3,11 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" data-default-icon="/favicon.ico" data-domo-icon="/assets/fiestas-2026/domo-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" data-default-icon="/favicon-48.png" data-domo-icon="/assets/fiestas-2026/domo-favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" data-default-icon="/favicon-192.png" data-domo-icon="/assets/fiestas-2026/domo-favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" data-default-icon="/apple-touch-icon.png" data-domo-icon="/assets/fiestas-2026/domo-favicon-180.png">
+  <script id="domo-favicon-switch">(()=>{const sync=()=>{const domo=location.hash==="#fi26-domo";document.querySelectorAll("link[data-domo-icon]").forEach(icon=>{const href=domo?icon.dataset.domoIcon:icon.dataset.defaultIcon;if(icon.getAttribute("href")!==href)icon.setAttribute("href",href);});};sync();window.addEventListener("hashchange",sync);window.addEventListener("pageshow",sync);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta property="og:type" content="website">
