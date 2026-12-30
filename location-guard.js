@@ -31,9 +31,24 @@
  dialog.querySelector("[data-cancel]").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("close",()=>{pending=null;});
  function linkPayload(url){
-  const suffix=w().confirmed+"\nAv. Arrayanes 6155, Puerto Manzano, Villa La Angostura.\n"+map;
-  const text=url.searchParams.get("text")||w().generic;
-  if(!text.includes(map))url.searchParams.set("text",text.trimEnd()+"\n\n"+suffix);
+  const language=lang(),copy={
+   es:{prefix:"Hola, vengo de la página web.",generic:"Hola, vengo de la página web y quisiera consultar por una reserva en Villa La Angostura."},
+   en:{prefix:"Hello, I came from the website.",generic:"Hello, I came from the website and would like to ask about a reservation in Villa La Angostura."},
+   pt:{prefix:"Olá, vim pelo site.",generic:"Olá, vim pelo site e gostaria de consultar uma reserva em Villa La Angostura."}
+  }[language];
+  let text=(url.searchParams.get("text")||"").trim();
+  // The location is confirmed in the dialog. Keep the WhatsApp message short,
+  // and retain any existing date, party size, waiting-list or order details.
+  for(const item of Object.values(words)){
+   const suffix="\n\n"+item.confirmed+"\nAv. Arrayanes 6155, Puerto Manzano, Villa La Angostura.\n"+map;
+   if(text.includes(suffix))text=text.split(suffix)[0].trim();
+  }
+  if(!text)text=copy.generic;
+  else if(!Object.values({es:"vengo de la página web",en:"came from the website",pt:"vim pelo site"}).some(marker=>text.toLowerCase().includes(marker))){
+   const body=text.replace(/^(?:hola|hello|olá|ola)[,!\s]+/i,"").trim();
+   text=copy.prefix+(body?" "+body.charAt(0).toUpperCase()+body.slice(1):"");
+  }
+  url.searchParams.set("text",text);
   return url.href;
  }
  go.addEventListener("click",()=>{
