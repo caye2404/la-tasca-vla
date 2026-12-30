@@ -4384,7 +4384,7 @@ const groups=[...document.querySelectorAll('.winery-double-rail,.payment-methods
 for(const group of groups){const els=group.classList.contains('winery-double-rail')?[...group.querySelectorAll('.winery-marquee')]:[group];const row=document.createElement('div');row.className='curated-carousel-control';row.setAttribute('data-no-translate','');const b=document.createElement('button');b.type='button';row.append(b);group.after(row);buttons.push([b,els]);b.addEventListener('click',()=>{const paused=!els.some(el=>el.classList.contains('rail-manual'));for(const el of els){el.classList.toggle('rail-manual',paused);el.scrollLeft=0}sync()});for(const el of els){el.tabIndex=0;el.addEventListener('focusin',()=>{for(const other of els)other.classList.add('rail-manual');sync()})}}
 window.addEventListener('site:languagechange',sync);sync();
 })();</script>
-<script src="location-guard.js?v=2" defer></script>
+<script src="location-guard.js?v=3" defer></script>
 <style id="cl-mobile-rails-author-20261227">
 .cl-authorship-strip{display:flex;justify-content:center;align-items:center;min-height:25px;padding:4px 12px;background:#080808;border-bottom:1px solid rgba(224,190,133,.23);font-size:10px;line-height:1.4;letter-spacing:.075em;text-align:center;color:#c8b79b}
 .cl-authorship-strip a{color:inherit;text-decoration:none}.cl-authorship-strip strong{color:#e8ce9d;font-weight:600}.cl-authorship-strip a:hover{text-decoration:underline}
