@@ -229,34 +229,10 @@ html[lang^=en] #quickVenueButtons button[data-recommended=true]::after{content:"
 </head>
 <body>
 <main class="layout">
-<style id="jan1-closure-style">
-#jan1-closure[hidden]{display:none!important}#jan1-closure{box-sizing:border-box;width:min(1320px,calc(100% - 28px));margin:12px auto;padding:clamp(12px,2vw,22px);background:linear-gradient(110deg,#280909,#090707);border:1px solid #c6a674;border-radius:8px;text-align:center;color:#fff1de}
-#jan1-closure>strong{display:block;font:600 clamp(23px,3vw,32px)/1.15 Georgia,serif;color:#ffe1a8;margin-bottom:12px}
-#jan1-closure .jan-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#jan1-closure .jan-status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border:1px solid;border-radius:7px;font-size:13px}
-#jan1-closure .jan-open{background:#102b20;border-color:#599f78;color:#d4f7e0}
-#jan1-closure .jan-closed{background:#2e1012;border-color:#b66b69;color:#ffdada}
-#jan1-closure .jan-status b{font-size:clamp(13px,1.8vw,19px);line-height:1.25}
-#jan1-closure .jan-hours{font-size:clamp(16px,2vw,23px);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
-#jan1-closure .jan-actions{margin:12px auto 7px}
-#jan1-closure .jan-lunch{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 20px;background:#e8ca91;color:#211008!important;border-radius:6px;font-weight:800;font-size:15px;text-decoration:none}
-#jan1-closure .jan-foot{margin:7px 0 0;color:#f2d6a5;font-size:12px;line-height:1.5}
-#jan1-closure .jan-contact{color:#f8e0ae!important;text-decoration:underline;font-weight:700}
-#jan1-closure [data-jan-lang]{display:none}html:not([lang^=en]):not([lang^=pt]) #jan1-closure [data-jan-lang=es],html[lang^=en] #jan1-closure [data-jan-lang=en],html[lang^=pt] #jan1-closure [data-jan-lang=pt]{display:inline}
-@media(max-width:480px){#jan1-closure .jan-status{padding:10px 4px;font-size:11px}#jan1-closure .jan-lunch{box-sizing:border-box;width:100%;padding:9px;font-size:14px}}
-</style><aside id="jan1-closure" data-no-translate role="status" hidden>
-<strong><span data-jan-lang="es">1 de enero · Disponibilidad</span><span data-jan-lang="en">January 1 · Availability</span><span data-jan-lang="pt">1º de janeiro · Disponibilidade</span></strong>
-<div class="jan-services">
-<div class="jan-status jan-open"><b><span data-jan-lang="es">ALMUERZO · HAY LUGAR</span><span data-jan-lang="en">LUNCH · AVAILABLE</span><span data-jan-lang="pt">ALMOÇO · DISPONÍVEL</span></b><span class="jan-hours">12:00 – 15:30 hs</span><span><span data-jan-lang="es">La Tasca y Santori</span><span data-jan-lang="en">La Tasca and Santori</span><span data-jan-lang="pt">La Tasca e Santori</span></span></div>
-<div class="jan-status jan-closed"><b><span data-jan-lang="es">CENA · SALONES COMPLETOS</span><span data-jan-lang="en">DINNER · FULLY BOOKED</span><span data-jan-lang="pt">JANTAR · SALÕES LOTADOS</span></b><span class="jan-hours">20:00 – 23:30 hs</span><span><span data-jan-lang="es">Reservas online pausadas</span><span data-jan-lang="en">Online bookings paused</span><span data-jan-lang="pt">Reservas online pausadas</span></span></div>
-</div>
-<div class="jan-actions"><a class="jan-other jan-lunch" href="reservas.html?fecha=2027-01-01&amp;turno=almuerzo#requestForm"><span data-jan-lang="es">Reservá tu almuerzo · 1 de enero</span><span data-jan-lang="en">Book lunch · January 1</span><span data-jan-lang="pt">Reserve o almoço · 1º de janeiro</span></a></div>
-<p class="jan-foot"><span data-jan-lang="es">Para la cena: lista de espera o consulta por el Deck de La Tasca, sujeto al clima y disponibilidad.</span><span data-jan-lang="en">For dinner: waiting list or check La Tasca’s deck, subject to weather and availability.</span><span data-jan-lang="pt">Para o jantar: lista de espera ou consulta sobre o Deck do La Tasca, sujeito ao clima e disponibilidade.</span> <a href="index.html#contacto" class="jan-contact"><span data-jan-lang="es">Consultar por WhatsApp</span><span data-jan-lang="en">Ask on WhatsApp</span><span data-jan-lang="pt">Consultar pelo WhatsApp</span></a></p>
-</aside><script id="jan1-closure-script">(()=>{const el=document.getElementById("jan1-closure");const until=Date.parse("2027-01-01T23:00:00-03:00");function sync(){el.hidden=Date.now()>=until;const date=document.querySelector('#requestForm input[name="service_date"]');if(date?.value==="2027-01-01"&&document.querySelector("#holidayBooking")?.hidden===false)el.hidden=true;}sync();document.addEventListener("DOMContentLoaded",sync);document.addEventListener("change",()=>queueMicrotask(sync));document.addEventListener("click",()=>queueMicrotask(sync));window.addEventListener("pageshow",sync);setInterval(sync,30000)})();</script>
+
  <a class="back" href="index.html">← Volver a La Tasca y Santori</a>
  <div class="top"><div class="eyebrow">VILLA LA ANGOSTURA · LA TASCA & SANTORI</div>
- <h1>Tu próxima mesa, <em>nosotros la preparamos.</em></h1>
- <p>Elegí restaurante, fecha y horario. Si hay disponibilidad, tu mesa se confirma al instante. Si está completo, podés anotarte en nuestra lista de espera.</p></div>
+ <h1 data-no-translate><span data-book-fast-lang="es">Reservá tu mesa</span><span data-book-fast-lang="en">Book your table</span><span data-book-fast-lang="pt">Reserve sua mesa</span></h1></div>
  <!-- 25/12/2026 · disponibilidad especial; se oculta automáticamente al finalizar el día -->
 <style id="christmas-day-availability-style">
 #christmas-day-availability[hidden]{display:none!important}
@@ -294,17 +270,11 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 #daily-kitchen-close .kclose-hours strong{margin-left:3px;font-size:clamp(17px,2.3vw,23px)}
 @media(max-width:600px){#daily-kitchen-close .kclose-hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}#daily-kitchen-close .kclose-hours div{white-space:normal}#daily-kitchen-close .kclose-hours strong{display:block;margin:0;white-space:nowrap;font-size:clamp(16px,4.6vw,21px)}#daily-kitchen-close .kclose-hours small{font-size:11px}}
 </style><aside id="daily-kitchen-close" data-no-translate aria-labelledby="daily-kitchen-close-heading"><div class="kclose-heading" id="daily-kitchen-close-heading"><span class="kclose-clock" aria-hidden="true">◷</span><span data-kclose-lang="es">Horarios habituales de cocina</span><span data-kclose-lang="en">Regular kitchen hours</span><span data-kclose-lang="pt">Horários habituais da cozinha</span></div><div class="kclose-hours"><div><span data-kclose-lang="es">Almuerzo</span><span data-kclose-lang="en">Lunch</span><span data-kclose-lang="pt">Almoço</span> <strong>12:00 – 15:30</strong><small><span data-kclose-lang="es">Cierre de cocina: 15:30 hs</span><span data-kclose-lang="en">Kitchen closes at 3:30 PM</span><span data-kclose-lang="pt">Cozinha fecha às 15h30</span></small></div><div><span data-kclose-lang="es">Cena</span><span data-kclose-lang="en">Dinner</span><span data-kclose-lang="pt">Jantar</span> <strong>20:00 – 23:30</strong><small><span data-kclose-lang="es">Cierre de cocina: 23:30 hs</span><span data-kclose-lang="en">Kitchen closes at 11:30 PM</span><span data-kclose-lang="pt">Cozinha fecha às 23h30</span></small></div></div><p><span data-kclose-lang="es">Te recomendamos llegar con tiempo y realizar tu pedido antes del cierre de cocina. Consultá disponibilidad y horarios especiales por fiestas.</span><span data-kclose-lang="en">Please arrive in time to order before the kitchen closes. Check availability and special holiday hours.</span><span data-kclose-lang="pt">Chegue com tempo para fazer seu pedido antes do fechamento da cozinha. Consulte a disponibilidade e os horários especiais de festas.</span></p></aside>
-<div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
-   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><div class="pause-contact-actions" id="pauseContactActions" hidden><a id="pauseContactPrimary" class="pause-contact-primary" target="_blank" rel="noopener noreferrer"></a><a id="pauseContactSantori" class="pause-contact-secondary" target="_blank" rel="noopener noreferrer" hidden></a><small id="pauseContactFoot"></small></div><div class="pause-other-actions"><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div></div>
+
+   
 <section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical de <strong>22:00 a 23:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 to 11:00 PM</strong></span><span data-book-fast-lang="pt">Show musical das <strong>22h às 23h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
     <form id="requestForm" class="grid">
-<fieldset id="booking-locality" class="locality-gate wide" data-no-translate>
- <legend><span data-locality-lang="es">📍 Villa La Angostura</span><span data-locality-lang="en">📍 Villa La Angostura</span><span data-locality-lang="pt">📍 Villa La Angostura</span></legend>
- <p><span data-locality-lang="es">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span><span data-locality-lang="en">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span><span data-locality-lang="pt">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span></p>
- <div class="locality-options"><label><input type="checkbox" name="location_confirmed" value="vla" required> <span data-locality-lang="es">Confirmo que mi reserva es en Villa La Angostura.</span><span data-locality-lang="en">I confirm my booking is in Villa La Angostura.</span><span data-locality-lang="pt">Confirmo que minha reserva é em Villa La Angostura.</span></label></div>
- <p class="locality-error" role="alert" hidden></p>
- <a class="locality-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155%2C+Villa+La+Angostura%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener noreferrer"><span data-locality-lang="es">Ver ubicación en Google Maps</span><span data-locality-lang="en">View location on Google Maps</span><span data-locality-lang="pt">Ver localização no Google Maps</span> ↗</a>
-</fieldset>
+
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
       <button type="button" data-quick-venue="La Tasca" data-no-translate><strong>La Tasca</strong><small><span data-book-fast-lang="es">Cocina patagónica y de autor · Planta baja</span><span data-book-fast-lang="en">Patagonian and signature cuisine · Ground floor</span><span data-book-fast-lang="pt">Cozinha patagônica e autoral · Térreo</span></small></button>
       <button type="button" data-quick-venue="Santori" data-no-translate><strong>Santori</strong><small><span data-book-fast-lang="es">Sushi Nikkei · Planta alta</span><span data-book-fast-lang="en">Nikkei sushi · Upstairs</span><span data-book-fast-lang="pt">Sushi Nikkei · Andar superior</span></small></button>
@@ -334,6 +304,8 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
       <button type="button" data-quick-shift="lunch">Almuerzo</button>
       <button type="button" data-quick-shift="dinner">Cena</button>
     </div>
+<div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
+<div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><div class="pause-contact-actions" id="pauseContactActions" hidden><a id="pauseContactPrimary" class="pause-contact-primary" target="_blank" rel="noopener noreferrer"></a><a id="pauseContactSantori" class="pause-contact-secondary" target="_blank" rel="noopener noreferrer" hidden></a><small id="pauseContactFoot"></small></div><div class="pause-other-actions"><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div></div>
     <section id="holidayBooking" class="wide" hidden data-no-translate style="border:1px solid #b99a64;border-radius:14px;padding:18px;background:linear-gradient(135deg,#1c0808,#38251f);color:#f7e8d1;line-height:1.5"><strong id="holidayBookingTitle" style="font-size:19px"></strong><p id="holidayBookingDetail"></p><p id="holidayBookingSchedule" style="font-size:13px"></p><div id="holidayBookingLinks" style="display:flex;gap:10px;flex-wrap:wrap"></div><p id="holidayBookingFoot" style="font-size:12px"></p></section>
 <label class="book-fast-time-label wide">Horario
       <select name="service_time" id="time" required><option value="">Elegí el horario</option></select>
@@ -345,7 +317,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       <div><strong id="kitchenHoursTitle">Horario de cocina · Almuerzo hasta las 15:30 hs</strong><p id="kitchenHoursDetail">Para disfrutar tu experiencia, te pedimos realizar tu pedido antes del cierre de cocina.</p></div>
     </aside>
-    <div id="availabilityBox" class="wide availability-box" aria-live="polite">
+    <div id="availabilityBox" class="wide availability-box" data-preview-kind="idle" aria-live="polite">
      <strong>Disponibilidad en tiempo real</strong>
      <p>Elegí restaurante, fecha, horario y personas para consultar lugares disponibles.</p>
     </div>
@@ -367,6 +339,13 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
       </label>
     </details>
     <label class="trap" aria-hidden="true">Sitio web <input name="website" tabindex="-1" autocomplete="off"></label>
+<fieldset id="booking-locality" class="locality-gate wide" data-no-translate>
+ <legend><span data-locality-lang="es">📍 Villa La Angostura</span><span data-locality-lang="en">📍 Villa La Angostura</span><span data-locality-lang="pt">📍 Villa La Angostura</span></legend>
+ <p><span data-locality-lang="es">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span><span data-locality-lang="en">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span><span data-locality-lang="pt">Av. Arrayanes 6155 · Puerto Manzano · Neuquén</span></p>
+ <div class="locality-options"><label><input type="checkbox" name="location_confirmed" value="vla" required> <span data-locality-lang="es">Confirmo que mi reserva es en Villa La Angostura.</span><span data-locality-lang="en">I confirm my booking is in Villa La Angostura.</span><span data-locality-lang="pt">Confirmo que minha reserva é em Villa La Angostura.</span></label></div>
+ <p class="locality-error" role="alert" hidden></p>
+ <a class="locality-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Arrayanes+6155%2C+Villa+La+Angostura%2C+Neuqu%C3%A9n%2C+Argentina" target="_blank" rel="noopener noreferrer"><span data-locality-lang="es">Ver ubicación en Google Maps</span><span data-locality-lang="en">View location on Google Maps</span><span data-locality-lang="pt">Ver localização no Google Maps</span> ↗</a>
+</fieldset>
     <label class="agree wide">
       <input type="checkbox" name="consent" required>
       <span>Acepto que La Tasca y Santori utilicen estos datos únicamente para gestionar mi reserva o solicitud de lista de espera.</span>
@@ -562,7 +541,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Elegí restaurante, fecha, horario y personas para consultar lugares disponibles.",
    checking:"Consultando disponibilidad…",checkingDetail:"Estamos comprobando los lugares para el turno seleccionado.",
    available:"Hay lugar para tu grupo",
-   availableDetail:n=>n+" lugares disponibles en el sector elegido para este turno. La reserva se confirma al finalizar.",
+   availableDetail:n=>"Completá tus datos y confirmá tu reserva.",
    wait:"Sin disponibilidad · Lista de espera",
    waitDetail:n=>"No quedan suficientes lugares para "+n+" personas en el salón a esa hora. Podés anotarte en la lista de espera; te contactaremos por WhatsApp si se libera una mesa. No queda confirmada.",
    previewError:"No pudimos consultar el cupo",
@@ -605,7 +584,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Choose your restaurant, date, time and party size to check available seats.",
    checking:"Checking availability…",checkingDetail:"We're checking availability for your selected time.",
    available:"A table is available for your group",
-   availableDetail:n=>n+" seats are available in the selected area for this time slot. Your booking is confirmed when you finish.",
+   availableDetail:n=>"Enter your details and confirm your booking.",
    wait:"Fully booked · Waiting list",
    waitDetail:n=>"There aren't enough seats for "+n+" guests in the dining room at this time. You can join the waiting list and we'll message you on WhatsApp if a table opens up. This is NOT a confirmed booking.",
    previewError:"Couldn't check availability",
@@ -648,7 +627,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    chooseDetail:"Escolha o restaurante, a data, o horário e o número de pessoas para consultar os lugares disponíveis.",
    checking:"Consultando disponibilidade…",checkingDetail:"Estamos verificando as vagas para o horário selecionado.",
    available:"Há lugar para seu grupo",
-   availableDetail:n=>n+" lugares disponíveis no setor escolhido para este horário. Sua reserva será confirmada ao finalizar.",
+   availableDetail:n=>"Preencha seus dados e confirme sua reserva.",
    wait:"Sem disponibilidade · Lista de espera",
    waitDetail:n=>"Não há lugares suficientes para "+n+" pessoas no salão nesse horário. Você pode entrar na lista de espera e entraremos em contato pelo WhatsApp se houver uma mesa disponível. A reserva NÃO está confirmada.",
    previewError:"Não foi possível consultar a disponibilidade",
@@ -861,6 +840,7 @@ function refreshEarlyDinner(){
  }
  const preview=(kind,title,detail)=>{
   availabilityBox.className="wide availability-box "+kind;
+  availabilityBox.dataset.previewKind=kind||"idle";
   availabilityBox.replaceChildren();
   const strong=document.createElement("strong");strong.textContent=title;
   const p=document.createElement("p");p.textContent=detail;
@@ -968,7 +948,7 @@ function refreshEarlyDinner(){
    if(arrivals===maxGroups-1)
     preview("nearly",L("arrivalNear"),L("arrivalNearDetail",arrivals,maxGroups)+" "+L("availableDetail",free));
    else
-    preview("available",L("available"),L("availableDetail",free)+" "+L("arrivalInfo",arrivals,maxGroups,Number(data.arrival_pax)||0));
+    preview("available",L("available"),L("availableDetail",free));
    if(autoShift){clearAlternatives();button.disabled=!autoShift.accepted;}
    else {renderAlternatives(data);button.disabled=isPausedToday();}
   }catch{
@@ -1012,7 +992,8 @@ function refreshEarlyDinner(){
    pt:{loading:"Consultando disponibilidade…",one:v=>v+" · "+shiftWord+" lotado",all:shiftWord+" · Reservas completas",detail:v=>"Consulte a disponibilidade no "+v+" neste turno ou escolha outro turno ou data.",full:"Este turno está lotado. Consulte outro turno ou data.",wait:"Estamos verificando as reservas.",switch:v=>"Consultar disponibilidade no "+v,dates:"Consultar amanhã",otherShift:"Consultar disponibilidade para "+altWord}
   }[lang]||{};
   const deckClosed=selectedDeck()&&deckBlocked(shift);
-  const showContact=ps?.loaded&&(closed.length>0||deckClosed)&&dateInput.value===today()&&!specialCutoff()&&!holidayConsultationOnly();
+  const selectedForNotice=form.elements.venue.value;
+  const showContact=ps?.loaded&&(deckClosed||(!selectedForNotice&&closed.length>0)||closed.includes(selectedForNotice))&&dateInput.value===today()&&!specialCutoff()&&!holidayConsultationOnly();
    notice.hidden=(!blocked&&!showContact)||specialCutoff()||holidayConsultationOnly();
    const contactCopy={
     es:{title:"Reservas online pausadas",hint:"Mesas para 2 a 4 personas: ¡consultanos! Pueden liberarse lugares durante el servicio. Si no hay disponibilidad, podés ingresar a la lista de espera.",cta:"Anotarme en lista de espera · WhatsApp",foot:"Grupos de más de 4 personas: consultá por WhatsApp para confirmar disponibilidad antes de venir.",prefill:(v)=>"Hola, quisiera anotarme en la lista de espera para hoy ("+shiftWord+") en "+v+". Somos ___ personas. ¿Me avisan si se libera una mesa? ¡Gracias!"},
@@ -1326,5 +1307,40 @@ body{background:radial-gradient(ellipse at 0% 0%,#810d0d 0%,#300404 22%,#100202 
 @keyframes waitlistInvitationPulse{0%{opacity:.95;transform:scale(1);box-shadow:0 0 0 0 #6ce5a66a}75%,100%{opacity:0;transform:scale(1.035);box-shadow:0 0 0 8px #6ce5a600}}
 .availability-waitlist-cta:focus-visible{outline:2px solid white;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-secondary[data-waitlist="true"]::after,#todayCloseNotice:not([data-other-open="true"]) .pause-contact-primary::after,.availability-waitlist-cta::after{animation:none!important;opacity:.8;transform:none}}
+</style>
+<style id="booking-compact-20261230">
+/* The public page retains its banners; the booking page shows only contextual notices. */
+.arrival-policy-early,#daily-kitchen-close,.arrival-time-note,#serviceHoursHint,#earlyDinnerRecommendation{display:none!important}
+#availabilityBox[data-preview-kind="idle"]{display:none!important}
+#todayCloseNotice[hidden],#specialBookingNotice[hidden],#kitchen-hours-notice[hidden]{display:none!important}
+#todayCloseNotice,#specialBookingNotice{grid-column:1/-1;margin:0}
+#kitchen-hours-notice:not([data-late="true"]) #kitchenHoursDetail{display:none}
+#kitchen-hours-notice:not([data-late="true"]){background:transparent;border:0;box-shadow:none;padding:0;margin:0;gap:6px}
+#kitchen-hours-notice:not([data-late="true"]) strong{font-size:12px;font-weight:600}
+html:not(.easy-reservation) .layout{padding-top:12px}
+html:not(.easy-reservation) .top{margin-bottom:10px}
+html:not(.easy-reservation) .top h1{font-size:clamp(32px,5vw,43px);margin:4px 0}
+html:not(.easy-reservation) #formHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:not(.easy-reservation) .panel[aria-labelledby="formHeading"]>.fine{display:none}
+html:not(.easy-reservation) #requestForm{gap:8px}
+html:not(.easy-reservation) #quickVenueButtons button{min-height:57px;padding:8px 6px}
+html:not(.easy-reservation) #quickVenueButtons small{font-size:10px}
+html:not(.easy-reservation) .book-fast-heading{margin:5px 0 0}
+html:not(.easy-reservation) #requestForm .quick-choice button,html:not(.easy-reservation) #requestForm .quick-times button{min-height:44px}
+html:not(.easy-reservation) #booking-locality{padding:7px 10px;background:transparent;margin:2px 0;border-color:#a88b6066}
+html:not(.easy-reservation) #booking-locality>p:not(.locality-error){display:none}
+html:not(.easy-reservation) #booking-locality .locality-options label{padding:5px 0;border:0;background:transparent;min-height:32px}
+html:not(.easy-reservation) #booking-locality .locality-map{font-size:11px;min-height:24px;padding:0}
+html:not(.easy-reservation) #bookingPunctuality{padding:8px 10px;margin:0;background:transparent;border-color:#a88b6066}
+html:not(.easy-reservation) #requestForm #bookingPunctuality p{font-size:11px;line-height:1.4}
+html:not(.easy-reservation) #requestForm #bookingPunctuality strong{font-size:12px}
+html:not(.easy-reservation) #requestForm .agree{padding:4px 0;font-size:11px}
+html:not(.easy-reservation) #requestForm .quick-notes{padding:8px 10px}
+html:not(.easy-reservation) #requestForm #todayCloseNotice:not([hidden]){padding:12px;gap:8px}
+html:not(.easy-reservation) #requestForm #todayCloseNotice:not([hidden]) strong{font-size:clamp(17px,3vw,23px)}
+html:not(.easy-reservation) #requestForm #todayCloseNotice:not([hidden]) p{font-size:13px;line-height:1.4;margin:5px 0}
+html:not(.easy-reservation) #requestForm #todayCloseNotice .pause-contact-primary{min-height:44px;padding:9px 12px}
+#public-update-stamp{margin:0 0 8px!important;padding:4px 0!important}
+@media(min-width:550px){html:not(.easy-reservation) #requestForm{grid-template-columns:repeat(2,minmax(0,1fr))}html:not(.easy-reservation) #requestForm label:has(input[name="guest_name"]),html:not(.easy-reservation) #requestForm label:has(input[name="phone"]){grid-column:auto}}
 </style>
 </body></html>
