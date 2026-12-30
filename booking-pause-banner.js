@@ -146,6 +146,9 @@
  let demandSnapshot={date:"",rows:[],at:0};
  const demandPanel=document.createElement("aside");demandPanel.id="publicDemandNotice";demandPanel.hidden=true;demandPanel.className="salon-completo-aviso";demandPanel.setAttribute("aria-label","Disponibilidad actual de salones");demandPanel.setAttribute("data-no-translate","");
  banner.before(demandPanel);
+ // On the homepage only, keep today's status above the future-date notice.
+ const janNotice=document.getElementById("jan1-closure");
+ if(homeAnchor&&janNotice)janNotice.before(demandPanel);
  const demandStyle=document.createElement("style");demandStyle.textContent=`
  #publicDemandNotice{padding:18px clamp(12px,3vw,30px);background:linear-gradient(120deg,#0a0a0a,#20100a);border:1px solid #b78a49}
  #publicDemandNotice h2{font-family:Georgia,serif;font-weight:600;color:#f5dfbc;font-size:clamp(21px,3vw,29px);margin:0 0 11px;text-align:center}
@@ -156,6 +159,8 @@
  .public-demand-card p{margin:0;color:inherit;font-size:13px;line-height:1.4}
  .public-demand-card a{display:inline-block;margin-top:5px;padding:9px 12px;min-height:40px;border:1px solid #d9b879;border-radius:6px;background:#e9cf9d;color:#211405!important;font-weight:800;font-size:13px;text-decoration:none}
  .public-demand-card[data-demand=high] a{background:#3e2c16;color:#ffdfab!important}
+ #publicDemandNotice .today-reserve-link{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 6px;background:#e8ca91;color:#211008!important;border:1px solid #ffe1a8;border-radius:6px;font-weight:800;font-size:clamp(13px,1.8vw,17px);text-align:center;text-decoration:none}
+ #publicDemandNotice .public-demand-note+.public-demand-grid{margin-top:12px}
  #publicDemandNotice .public-demand-note{margin:9px 0 0;text-align:center;color:#d2c1a7;font-size:12px}
  @media(max-width:480px){.public-demand-card{padding:12px 6px}.public-demand-card a{font-size:12px;padding:8px 6px}}
  `;document.head.append(demandStyle);
@@ -165,7 +170,22 @@
   const shift=now<"15:30"?"lunch":now<"23:00"?"dinner":null;
   if(!shift||state.pausedByShift[shift]?.length)return;
   const rows=demandSnapshot.rows.filter(r=>r.shift===shift);
-  if(rows.length!==2||!rows.some(r=>r.demand==="high"))return;
+  const todayPromo=Boolean(homeAnchor&&day==="2026-12-30"&&!state.pausedByShift.lunch.length&&!state.pausedByShift.dinner.length&&publicStatusAt>0&&Date.now()-publicStatusAt<=90000);
+  if(rows.length!==2||(!todayPromo&&!rows.some(r=>r.demand==="high")))return;
+  if(todayPromo){
+   const t={
+    es:{heading:"Hoy, 30 de diciembre · ¡Hay lugar!",intro:shift==="lunch"?"Almuerzo y cena: consultá horarios disponibles. Alta demanda por la noche; reservá con anticipación.":"Cena: alta demanda, todavía podés consultar disponibilidad y reservar.",cta:"Reservar"},
+    en:{heading:"Today, December 30 · Tables available!",intro:shift==="lunch"?"Lunch and dinner: check available times. High dinner demand; book ahead.":"Dinner: high demand, check availability and book.",cta:"Book"},
+    pt:{heading:"Hoje, 30 de dezembro · Há vagas!",intro:shift==="lunch"?"Almoço e jantar: consulte os horários disponíveis. Alta procura à noite; reserve com antecedência.":"Jantar: alta procura, consulte a disponibilidade e reserve.",cta:"Reservar"}
+   }[lang];
+   const heading=document.createElement("h2");heading.textContent=t.heading;
+   const intro=document.createElement("p");intro.className="public-demand-note";intro.textContent=t.intro;
+   const grid=document.createElement("div");grid.className="public-demand-grid";
+   for(const venue of ["La Tasca","Santori"]){
+    const cta=document.createElement("a");cta.className="today-reserve-link";cta.textContent=t.cta+" "+venue;cta.href="reservas.html?fecha="+day+"&restaurante="+encodeURIComponent(venue)+"#requestForm";grid.append(cta);
+   }
+   demandPanel.append(heading,intro,grid);demandPanel.hidden=false;return;
+  }
   const labels={es:{heading:"Hoy · "+w[shift],high:"¡Pocos lugares!",normal:"Reservas online disponibles",cta:"Consultar y reservar",note:"Alta demanda. Consultá disponibilidad y reservá con anticipación; los lugares dependen del horario y la cantidad de personas."},en:{heading:"Today · "+w[shift],high:"Limited availability!",normal:"Online bookings available",cta:"Check & book",note:"Availability depends on time and party size."},pt:{heading:"Hoje · "+w[shift],high:"Poucas vagas!",normal:"Reservas online disponíveis",cta:"Consultar e reservar",note:"Disponibilidade conforme horário e número de pessoas."}}[lang];
   const heading=document.createElement("h2");heading.textContent=labels.heading;
   const grid=document.createElement("div");grid.className="public-demand-grid";
