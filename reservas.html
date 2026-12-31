@@ -348,7 +348,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 </fieldset>
     <label class="agree wide">
       <input type="checkbox" name="consent" required>
-      <span>Acepto que La Tasca y Santori utilicen estos datos únicamente para gestionar mi reserva o solicitud de lista de espera.</span>
+      <span data-no-translate><span data-book-fast-lang="es">Acepto el uso de estos datos únicamente para gestionar mi solicitud de reserva.</span><span data-book-fast-lang="en">I agree to the use of my details solely to manage my booking request.</span><span data-book-fast-lang="pt">Aceito o uso destes dados apenas para gerenciar meu pedido de reserva.</span></span>
     </label>
     <aside class="booking-punctuality wide" id="bookingPunctuality" aria-label="Condiciones de puntualidad de la reserva">
      <div class="clock-icon" aria-hidden="true">◷</div>
@@ -933,6 +933,7 @@ function refreshEarlyDinner(){
      return;
     }
     if(autoShift)clearAutoShift();
+    if(date==="2026-12-30"){preview("error",L("noSlotsTitle"),({es:"Elegí otra fecha o turno. Gracias por elegirnos.",en:"Please choose another date or service. Thank you.",pt:"Escolha outra data ou turno. Obrigado."})[getLang()]);clearAlternatives();button.disabled=true;return;}
     preview("waitlist",L("noSlotsTitle"),({es:"Si se libera una mesa, te contactamos por WhatsApp. Anotarte no confirma la reserva.",en:"We’ll contact you on WhatsApp if a table becomes available. Joining does not confirm a booking.",pt:"Entraremos em contato pelo WhatsApp se surgir uma mesa. Entrar na lista não confirma a reserva."})[getLang()]);
     const wait=document.createElement("a");
     wait.className="availability-waitlist-cta";wait.target="_blank";wait.rel="noopener noreferrer";
@@ -1001,7 +1002,9 @@ function refreshEarlyDinner(){
     pt:{title:"Reservas online pausadas",hint:"Mesas para 2 a 4 pessoas: consulte-nos! Podem surgir lugares durante o serviço. Se não houver disponibilidade, você pode entrar na lista de espera.",cta:"Entrar na lista de espera · WhatsApp",foot:"Grupos de mais de 4 pessoas: consulte pelo WhatsApp para confirmar a disponibilidade antes de chegar.",prefill:v=>"Olá, gostaria de entrar na lista de espera para hoje ("+shiftWord+") no "+v+". Somos ___ pessoas. Avisem-me se surgir uma mesa. Obrigado!"}
    }[lang]||{};
    const contactActions=document.querySelector("#pauseContactActions"),primaryContact=document.querySelector("#pauseContactPrimary"),secondaryContact=document.querySelector("#pauseContactSantori");
-   contactActions.hidden=!showContact;
+   const noWaitlistToday=dateInput.value==="2026-12-30";
+   contactActions.hidden=!showContact||noWaitlistToday;
+   if(noWaitlistToday)contactActions.style.setProperty("display","none","important");else contactActions.style.removeProperty("display");
    notice.classList.toggle("pause-contact-active",Boolean(showContact));
    notice.dataset.otherOpen=String(Boolean(showContact&&other));
    if(showContact){
@@ -1017,11 +1020,12 @@ function refreshEarlyDinner(){
   const switchLink=document.querySelector("#chooseOtherVenue");
   document.querySelector("#pauseVenueTitle").textContent=!ps?.loaded?words.loading:other?words.one(closed[0]):words.all;
   document.querySelector("#pauseVenueDetail").textContent=!ps?.loaded?words.wait:other?words.detail(other):words.full;
-   if(showContact){
+   if(showContact&&!noWaitlistToday){
     document.querySelector("#pauseVenueTitle").textContent=other?({es:other+" · Consultá disponibilidad",en:other+" · Check availability",pt:other+" · Consulte a disponibilidade"}[lang]+" · "+shiftWord):shiftWord+" · "+contactCopy.title;
     document.querySelector("#pauseVenueDetail").textContent=(other?closed[0]+" · "+contactCopy.title+". ":"")+contactCopy.hint;
    }
   if(deckClosed){document.querySelector("#pauseVenueTitle").textContent=({es:"Deck · Reservas online pausadas",en:"Deck · Online bookings paused",pt:"Deck · Reservas online pausadas"})[lang];document.querySelector("#pauseVenueDetail").textContent=({es:"Podés elegir el salón u otra fecha, o consultar por WhatsApp.",en:"Choose an indoor table or another date, or ask us on WhatsApp.",pt:"Escolha o salão ou outra data, ou consulte pelo WhatsApp."})[lang];}
+  if(noWaitlistToday&&showContact){document.querySelector("#pauseVenueTitle").textContent=deckClosed?({es:"Deck · Reservas pausadas",en:"Deck · Bookings paused",pt:"Deck · Reservas pausadas"})[lang]:other?words.one(closed[0]):words.all;document.querySelector("#pauseVenueDetail").textContent=other?words.detail(other):({es:"Gracias por elegirnos. Podés reservar para otra fecha.",en:"Thank you for choosing us. Please choose another date.",pt:"Obrigado por nos escolher. Reserve para outra data."})[lang];}
   document.querySelector("#chooseTomorrow").textContent=words.dates;
   switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other)+" ↗":"";
   const shiftLink=document.querySelector("#chooseOtherShift");
@@ -1200,7 +1204,7 @@ function refreshEarlyDinner(){
 })();
 </script>
 <script src="booking-receipt.js?v=4"></script>
-<script src="site-update.js" defer></script><script src="booking-pause-banner.js?v=28" defer></script>
+<script src="site-update.js" defer></script><script src="booking-pause-banner.js?v=29" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
 <script id="booking-fast-ux-script">
