@@ -1,2 +1,2 @@
 // Fecha de la última edición del sitio. Generado por el proceso de actualización.
-window.LA_TASCA_SITE_UPDATED_AT = "2026-12-31T09:07:55-03:00";
+window.LA_TASCA_SITE_UPDATED_AT = "2026-12-31T22:29:53-03:00";
