@@ -85,16 +85,18 @@
  // Invitación puntual, sin modificar la disponibilidad online ni confirmar mesas.
  const deckWeather=document.createElement("aside");deckWeather.id="deckWeatherNotice";deckWeather.hidden=true;
  deckWeather.className="salon-completo-aviso";deckWeather.setAttribute("data-no-translate","");deckWeather.setAttribute("aria-label","Deck y pronóstico del tiempo");
- const weatherTitle=document.createElement("h2"),weatherIntro=document.createElement("p"),weatherGrid=document.createElement("div"),weatherMeta=document.createElement("p"),weatherLive=document.createElement("a"),weatherCTA=document.createElement("a"),weatherFoot=document.createElement("p");
- weatherGrid.className="deck-weather-grid";weatherMeta.className="deck-weather-meta";weatherLive.className="deck-weather-live";weatherCTA.className="deck-weather-cta";weatherFoot.className="deck-weather-foot";
+ const weatherTitle=document.createElement("h2"),weatherIndoor=document.createElement("p"),weatherIntro=document.createElement("p"),weatherGrid=document.createElement("div"),weatherMeta=document.createElement("p"),weatherLive=document.createElement("a"),weatherCTA=document.createElement("a"),weatherFoot=document.createElement("p");
+ weatherIndoor.className="deck-weather-indoor";weatherIndoor.hidden=true;weatherGrid.className="deck-weather-grid";weatherMeta.className="deck-weather-meta";weatherLive.className="deck-weather-live";weatherCTA.className="deck-weather-cta";weatherFoot.className="deck-weather-foot";
  weatherLive.href="https://www.accuweather.com/es/ar/villa-la-angostura/1227987/hourly-weather-forecast/1227987";weatherLive.target="_blank";weatherLive.rel="noopener noreferrer";
  weatherCTA.target="_blank";weatherCTA.rel="noopener noreferrer";weatherMeta.append(weatherLive);
- deckWeather.append(weatherTitle,weatherIntro,weatherGrid,weatherMeta,weatherCTA,weatherFoot);
+ deckWeather.append(weatherTitle,weatherIndoor,weatherIntro,weatherGrid,weatherMeta,weatherCTA,weatherFoot);
  if(homeAnchor)banner.after(deckWeather);
  const deckWeatherStyle=document.createElement("style");
  deckWeatherStyle.textContent=`
  #deckWeatherNotice{max-width:1120px;background:radial-gradient(ellipse at 50% 0%,#203f32 0%,#15271e 35%,#0b1010 85%);border-color:#89b89c;text-align:center;color:#f1f8ec}
  #deckWeatherNotice h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,41px);color:#f1dfb7;margin:0 0 8px;line-height:1.15}
+ #deckWeatherNotice .deck-weather-indoor{box-sizing:border-box;display:block;max-width:650px;margin:10px auto 9px;padding:9px 12px;border-radius:6px;background:#462019;border:1px solid #b76f59;color:#ffdfcf;font-weight:700;font-size:clamp(13px,1.5vw,16px)}
+ #deckWeatherNotice .deck-weather-indoor[hidden]{display:none!important}
  #deckWeatherNotice>p{margin:6px auto 12px;font-size:clamp(13px,1.5vw,16px);max-width:650px;color:#ecf1e6;line-height:1.5}
  .deck-weather-grid{max-width:660px;margin:14px auto 9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
  .deck-weather-cell{display:flex;min-width:0;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:#ffffff0b;border:1px solid #86aa8e55;border-radius:7px;padding:11px 4px}
@@ -114,10 +116,11 @@
   const show=Boolean(homeAnchor&&day==="2027-01-01"&&now<"23:00"&&state.loaded&&state.date===day&&!state.deckPausedByShift.dinner&&!publicStatusFailed&&publicStatusAt>0&&Date.now()-publicStatusAt<=90000);
   deckWeather.hidden=!show;if(!show)return;
   const t={
-   es:{title:"¿Una cena al aire libre en el Deck?",intro:"Disfrutá la noche en La Tasca. Consultá disponibilidad para el Deck; sujeto al clima y confirmación del equipo.",now:"12:46 hs",forecast:"Pronóstico",meta:"Pronóstico consultado a las 12:46 · 1% de probabilidad de lluvia por la noche · ",live:"Ver clima actualizado",cta:"Consultar Deck por WhatsApp",foot:"La consulta no confirma una reserva. El Deck depende de las condiciones climáticas.",prefill:"Hola, vengo de la página. Quería consultar disponibilidad para cenar hoy en el Deck de La Tasca. ¡Gracias!"},
-   en:{title:"Dinner outdoors on the deck?",intro:"Enjoy an evening at La Tasca. Check deck availability, subject to weather and team confirmation.",now:"12:46",forecast:"Forecast",meta:"Forecast checked at 12:46 · 1% chance of rain tonight · ",live:"Check updated weather",cta:"Ask about the deck on WhatsApp",foot:"An enquiry does not confirm a booking. The deck depends on weather conditions.",prefill:"Hello, I am visiting your website and would like to check availability for dinner on La Tasca’s deck tonight. Thank you!"},
-   pt:{title:"Um jantar ao ar livre no Deck?",intro:"Aproveite a noite no La Tasca. Consulte a disponibilidade do deck, conforme o clima e confirmação da equipe.",now:"12h46",forecast:"Previsão",meta:"Previsão consultada às 12h46 · 1% de chance de chuva à noite · ",live:"Ver clima atualizado",cta:"Consultar Deck pelo WhatsApp",foot:"A consulta não confirma uma reserva. O Deck depende das condições climáticas.",prefill:"Olá, vim pelo site e gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Obrigado!"}
+   es:{title:"¡Tenemos lugar esta noche en el Deck!",indoor:"Cena de hoy · Salones interiores de La Tasca y Santori completos. ¡Gracias por elegirnos!",intro:"Disfrutá una cena al aire libre en La Tasca. Disponibilidad sujeta al clima y confirmación del equipo.",now:"12:46 hs",forecast:"Pronóstico",meta:"Pronóstico consultado a las 12:46 · 1% de probabilidad de lluvia por la noche · ",live:"Ver clima actualizado",cta:"Consultar Deck por WhatsApp",foot:"La consulta no confirma una reserva. El Deck depende de las condiciones climáticas.",prefill:"Hola, vengo de la página. Quería consultar disponibilidad para cenar hoy en el Deck de La Tasca. ¡Gracias!"},
+   en:{title:"We have outdoor deck seating tonight!",indoor:"Tonight · La Tasca and Santori indoor dining rooms are fully booked. Thank you for choosing us!",intro:"Enjoy dinner outdoors at La Tasca. Seating is subject to weather and team confirmation.",now:"12:46",forecast:"Forecast",meta:"Forecast checked at 12:46 · 1% chance of rain tonight · ",live:"Check updated weather",cta:"Ask about the deck on WhatsApp",foot:"An enquiry does not confirm a booking. The deck depends on weather conditions.",prefill:"Hello, I am visiting your website and would like to check availability for dinner on La Tasca’s deck tonight. Thank you!"},
+   pt:{title:"Temos lugares esta noite no Deck!",indoor:"Jantar de hoje · Salões internos do La Tasca e Santori lotados. Obrigado por nos escolher!",intro:"Desfrute de um jantar ao ar livre no La Tasca. Disponibilidade sujeita ao clima e confirmação da equipe.",now:"12h46",forecast:"Previsão",meta:"Previsão consultada às 12h46 · 1% de chance de chuva à noite · ",live:"Ver clima atualizado",cta:"Consultar Deck pelo WhatsApp",foot:"A consulta não confirma uma reserva. O Deck depende das condições climáticas.",prefill:"Olá, vim pelo site e gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Obrigado!"}
   }[lang];
+  weatherIndoor.hidden=state.pausedByShift.dinner.length!==2;weatherIndoor.textContent=t.indoor;
   const h=Number(now.slice(0,2)),key=lang+"|"+h+"|"+(now<"13:46");
   if(weatherRenderKey===key)return;weatherRenderKey=key;
   weatherTitle.textContent=t.title;weatherIntro.textContent=t.intro;weatherCTA.textContent=t.cta;weatherCTA.href="https://wa.me/5492944788994?text="+encodeURIComponent(t.prefill);weatherFoot.textContent=t.foot;
@@ -387,6 +390,17 @@
     dinnerNoticeDates.textContent=w.dates;dinnerNoticeDates.href=datesLink.href;datesLink.hidden=true;dinnerNotice.hidden=false;
     otherLink.hidden=false;otherLink.textContent=t.cta;otherLink.href="reservas.html?fecha="+day+"&turno=almuerzo"+(venue?"&restaurante="+encodeURIComponent(venue):"")+"#requestForm";
     demandPanel.hidden=true;
+   }
+   // El aviso verde concentra TODA la comunicación de la cena cuando el Deck recibe consultas.
+   // El cartel principal queda dedicado al almuerzo; tras su cierre, sólo se muestra el Deck.
+   if(homeAnchor&&!deckWeather.hidden&&closed.dinner.length===2){
+    dinnerNotice.hidden=true;
+    if(now>="15:30"){banner.hidden=true;}
+    else if(closed.lunch.length===2){
+     title.textContent=w.both(w.lunch);message.textContent=w.status(w.lunch,closed.lunch)+". "+w.thanks;
+     thanks.hidden=true;otherLink.hidden=true;dinnerLink.hidden=true;hideWaitingList();
+     datesLink.hidden=false;punctuality.textContent="";
+    }
    }
  };
  const publish=()=>{window.reservationsPause=state;render();window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}))};
