@@ -44,6 +44,7 @@
  const style=document.createElement("style");
  style.textContent=`
  .salon-completo-aviso[hidden],.salon-completo-aviso [hidden]{display:none!important}
+ .deck-fully-booked-today #deck-opening-today,.deck-fully-booked-today .summer-deck__cta{display:none!important}
  .salon-completo-aviso{position:relative;z-index:2;display:block;width:min(1120px,calc(100% - 32px));box-sizing:border-box;margin:20px auto 24px;padding:clamp(20px,3vw,34px) clamp(16px,4vw,56px);color:#fff3de;background:radial-gradient(ellipse at 50% -45%,#901414 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%);border:1px solid #c6a674;border-radius:10px;box-shadow:0 8px 28px #0003;font-family:Montserrat,Arial,sans-serif}
  .salon-completo-inner{box-sizing:border-box;max-width:850px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
  .salon-completo-eyebrow{margin:0!important;color:#f4d39e!important;font-size:11px!important;font-weight:750!important;letter-spacing:.13em;line-height:1.4}
@@ -312,8 +313,26 @@
   banner.dataset.lunchPromo="false";dinnerNotice.hidden=true;
   const noWaitlistToday=day==="2026-12-30";
   const hideWaitingList=()=>{link.hidden=true;link.style.setProperty("display","none","important");link.removeAttribute("href");link.dataset.waitlist="false";foot.hidden=true;foot.style.setProperty("display","none","important");};
-  // Los avisos operativos son independientes del cierre de cocina y de las pausas en la base.
+  // El aviso de lleno termina a las 23:00 hora argentina, sin reabrir reservas.
+  const allFullTonight=state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&state.deckPausedByShift.dinner&&now>="15:30"&&now<"23:00";
+  document.documentElement.classList.toggle("deck-fully-booked-today",Boolean(allFullTonight));
   if(now>="23:00"){demandPanel.hidden=true;banner.hidden=true;return;}
+  if(allFullTonight&&!orderPage){
+   const t={
+    es:{title:"¡Salones y Deck completos!",message:"Cena de hoy · La Tasca y Santori. Todos nuestros salones y el Deck están completos. Podés reservar para otra fecha.",thanks:"¡Gracias por elegirnos!"},
+    en:{title:"Fully booked · Indoor dining and deck!",message:"Tonight · La Tasca and Santori. All dining rooms and the outdoor deck are fully booked. Please choose another date.",thanks:"Thank you for choosing us!"},
+    pt:{title:"Salões e Deck lotados!",message:"Jantar de hoje · La Tasca e Santori. Todos os salões e o deck estão lotados. Reserve para outra data.",thanks:"Obrigado por nos escolher!"}
+   }[lang];
+   deckWeather.hidden=true;demandPanel.hidden=true;
+   banner.hidden=false;banner.dataset.partial="false";banner.dataset.demand="false";banner.dataset.openVenue="false";
+   eyebrow.textContent=({es:"CENA DE HOY",en:"TONIGHT",pt:"JANTAR DE HOJE"})[lang]+" · "+day.split("-").reverse().join("/");
+   title.textContent=t.title;thanks.textContent=t.thanks;thanks.hidden=false;message.textContent=t.message;
+   delay.hidden=true;actions.hidden=false;actions.style.display="";otherLink.hidden=true;dinnerLink.hidden=true;
+   hideWaitingList();punctuality.textContent="";
+   const next=new Date(day+"T12:00:00Z");next.setUTCDate(next.getUTCDate()+1);
+   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+next.toISOString().slice(0,10)+"#requestForm";
+   return;
+  }
   renderDemand(day,now,lang,w);
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
   const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:00"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
