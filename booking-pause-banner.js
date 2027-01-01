@@ -110,33 +110,22 @@
  #deckWeatherNotice .deck-weather-foot{font-size:12px;color:#cfdbce;margin:10px auto 0}
  @media(max-width:480px){.deck-weather-grid{gap:5px}.deck-weather-cell{padding:9px 2px}.deck-weather-cta{width:100%;padding:12px 8px}}
  `;if(homeAnchor)document.head.append(deckWeatherStyle);
- const weatherForecast20270101={13:23,14:24,15:24,16:25,17:26,18:26,19:26,20:24,21:22,22:20,23:19};
  let weatherRenderKey="";
  function renderDeckWeather(day,now,lang){
-  // El pronóstico es una consulta puntual del 1/1, no una medición en vivo.
+  // La disponibilidad del Deck es independiente del widget meteorológico permanente.
   const show=Boolean(homeAnchor&&day==="2027-01-01"&&now<"23:00"&&state.loaded&&state.date===day&&!state.deckPausedByShift.dinner&&!publicStatusFailed&&publicStatusAt>0&&Date.now()-publicStatusAt<=90000);
   deckWeather.hidden=!show;if(!show)return;
   const t={
-   es:{title:"¡Tenemos lugar esta noche en el Deck!",indoor:"Cena de hoy · Salones interiores de La Tasca y Santori completos. ¡Gracias por elegirnos!",intro:"Disfrutá una cena al aire libre en La Tasca. Disponibilidad sujeta al clima y confirmación del equipo.",now:"12:46 hs",forecast:"Pronóstico",meta:"Pronóstico consultado a las 12:46 · 1% de probabilidad de lluvia por la noche · ",live:"Ver clima actualizado",cta:"Consultar Deck por WhatsApp",foot:"La consulta no confirma una reserva. El Deck depende de las condiciones climáticas.",prefill:"Hola, vengo de la página. Quería consultar disponibilidad para cenar hoy en el Deck de La Tasca. ¡Gracias!"},
-   en:{title:"We have outdoor deck seating tonight!",indoor:"Tonight · La Tasca and Santori indoor dining rooms are fully booked. Thank you for choosing us!",intro:"Enjoy dinner outdoors at La Tasca. Seating is subject to weather and team confirmation.",now:"12:46",forecast:"Forecast",meta:"Forecast checked at 12:46 · 1% chance of rain tonight · ",live:"Check updated weather",cta:"Ask about the deck on WhatsApp",foot:"An enquiry does not confirm a booking. The deck depends on weather conditions.",prefill:"Hello, I am visiting your website and would like to check availability for dinner on La Tasca’s deck tonight. Thank you!"},
-   pt:{title:"Temos lugares esta noite no Deck!",indoor:"Jantar de hoje · Salões internos do La Tasca e Santori lotados. Obrigado por nos escolher!",intro:"Desfrute de um jantar ao ar livre no La Tasca. Disponibilidade sujeita ao clima e confirmação da equipe.",now:"12h46",forecast:"Previsão",meta:"Previsão consultada às 12h46 · 1% de chance de chuva à noite · ",live:"Ver clima atualizado",cta:"Consultar Deck pelo WhatsApp",foot:"A consulta não confirma uma reserva. O Deck depende das condições climáticas.",prefill:"Olá, vim pelo site e gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Obrigado!"}
+   es:{title:"¡Tenemos lugar esta noche en el Deck!",indoor:"Cena de hoy · Salones interiores de La Tasca y Santori completos. ¡Gracias por elegirnos!",intro:"Disfrutá una cena al aire libre en La Tasca. Disponibilidad sujeta al clima y confirmación del equipo.",live:"Ver clima actualizado",cta:"Consultar Deck por WhatsApp",foot:"La consulta no confirma una reserva. El Deck depende de las condiciones climáticas.",prefill:"Hola, vengo de la página. Quería consultar disponibilidad para cenar hoy en el Deck de La Tasca. ¡Gracias!"},
+   en:{title:"We have outdoor deck seating tonight!",indoor:"Tonight · La Tasca and Santori indoor dining rooms are fully booked. Thank you for choosing us!",intro:"Enjoy dinner outdoors at La Tasca. Seating is subject to weather and team confirmation.",live:"Check updated weather",cta:"Ask about the deck on WhatsApp",foot:"An enquiry does not confirm a booking. The deck depends on weather conditions.",prefill:"Hello, I am visiting your website and would like to check availability for dinner on La Tasca’s deck tonight. Thank you!"},
+   pt:{title:"Temos lugares esta noite no Deck!",indoor:"Jantar de hoje · Salões internos do La Tasca e Santori lotados. Obrigado por nos escolher!",intro:"Desfrute de um jantar ao ar livre no La Tasca. Disponibilidade sujeita ao clima e confirmação da equipe.",live:"Ver clima atualizado",cta:"Consultar Deck pelo WhatsApp",foot:"A consulta não confirma uma reserva. O Deck depende das condições climáticas.",prefill:"Olá, vim pelo site e gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Obrigado!"}
   }[lang];
   weatherIndoor.hidden=state.pausedByShift.dinner.length!==2;weatherIndoor.textContent=t.indoor;
-  const h=Number(now.slice(0,2)),key=lang+"|"+h+"|"+(now<"13:46");
+  const key=lang;
   if(weatherRenderKey===key)return;weatherRenderKey=key;
   weatherTitle.textContent=t.title;weatherIntro.textContent=t.intro;weatherCTA.textContent=t.cta;weatherCTA.href="https://wa.me/5492944788994?text="+encodeURIComponent(t.prefill);weatherFoot.textContent=t.foot;
-  weatherMeta.replaceChildren(document.createTextNode(t.meta),weatherLive);weatherLive.textContent=t.live;
-  const entries=[];
-  if(now<"13:46")entries.push([t.now,22,"☀"]);
-  else if(h<20&&weatherForecast20270101[h]!==undefined)entries.push([String(h).padStart(2,"0")+":00 · "+t.forecast,weatherForecast20270101[h],"☀"]);
-  for(const n of [20,22,23])if(h<=n)entries.push([n+":00",weatherForecast20270101[n],n===20?"☀":"☾"]);
-  weatherGrid.replaceChildren();
-  for(const [label,temp,icon] of entries){
-   const cell=document.createElement("div");cell.className="deck-weather-cell";
-   const top=document.createElement("span");top.textContent=label;
-   const val=document.createElement("strong");val.textContent=icon+" "+temp+"°C";
-   cell.append(top,val);weatherGrid.append(cell);
-  }
+  weatherGrid.hidden=true;weatherMeta.hidden=true;weatherGrid.style.display="none";weatherMeta.style.display="none";
+
  }
 
  // Última consulta exitosa del estado público; nunca la hora de visita.
