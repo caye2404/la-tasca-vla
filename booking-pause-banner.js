@@ -82,6 +82,59 @@
  else if(bookingAnchor)bookingAnchor.before(banner);
  else document.body.prepend(banner);
  let state={date:localDay(),pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},deckPausedByShift:{lunch:false,dinner:false},loaded:false};
+ // Invitación puntual, sin modificar la disponibilidad online ni confirmar mesas.
+ const deckWeather=document.createElement("aside");deckWeather.id="deckWeatherNotice";deckWeather.hidden=true;
+ deckWeather.className="salon-completo-aviso";deckWeather.setAttribute("data-no-translate","");deckWeather.setAttribute("aria-label","Deck y pronóstico del tiempo");
+ const weatherTitle=document.createElement("h2"),weatherIntro=document.createElement("p"),weatherGrid=document.createElement("div"),weatherMeta=document.createElement("p"),weatherLive=document.createElement("a"),weatherCTA=document.createElement("a"),weatherFoot=document.createElement("p");
+ weatherGrid.className="deck-weather-grid";weatherMeta.className="deck-weather-meta";weatherLive.className="deck-weather-live";weatherCTA.className="deck-weather-cta";weatherFoot.className="deck-weather-foot";
+ weatherLive.href="https://www.accuweather.com/es/ar/villa-la-angostura/1227987/hourly-weather-forecast/1227987";weatherLive.target="_blank";weatherLive.rel="noopener noreferrer";
+ weatherCTA.target="_blank";weatherCTA.rel="noopener noreferrer";weatherMeta.append(weatherLive);
+ deckWeather.append(weatherTitle,weatherIntro,weatherGrid,weatherMeta,weatherCTA,weatherFoot);
+ if(homeAnchor)banner.after(deckWeather);
+ const deckWeatherStyle=document.createElement("style");
+ deckWeatherStyle.textContent=`
+ #deckWeatherNotice{max-width:1120px;background:radial-gradient(ellipse at 50% 0%,#203f32 0%,#15271e 35%,#0b1010 85%);border-color:#89b89c;text-align:center;color:#f1f8ec}
+ #deckWeatherNotice h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,41px);color:#f1dfb7;margin:0 0 8px;line-height:1.15}
+ #deckWeatherNotice>p{margin:6px auto 12px;font-size:clamp(13px,1.5vw,16px);max-width:650px;color:#ecf1e6;line-height:1.5}
+ .deck-weather-grid{max-width:660px;margin:14px auto 9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
+ .deck-weather-cell{display:flex;min-width:0;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:#ffffff0b;border:1px solid #86aa8e55;border-radius:7px;padding:11px 4px}
+ .deck-weather-cell>span{font-size:clamp(11px,1.5vw,13px);color:#cde2d2}
+ .deck-weather-cell>strong{font-size:clamp(19px,3vw,29px);color:#ffe3a0;font-variant-numeric:tabular-nums}
+ #deckWeatherNotice .deck-weather-meta{font-size:12px;margin:5px auto 15px;color:#bcd1c3}
+ .deck-weather-live{color:#f6d99e!important;text-decoration:underline!important;text-underline-offset:3px}
+ .deck-weather-cta{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:52px;max-width:100%;padding:12px 24px;color:#17241b!important;background:#e6d0a0;border-radius:7px;border:1px solid #ffe6ad;font-weight:800;text-decoration:none!important}
+ .deck-weather-cta:hover,.deck-weather-cta:focus-visible{background:#fff0c4;color:#17241b!important}
+ #deckWeatherNotice .deck-weather-foot{font-size:12px;color:#cfdbce;margin:10px auto 0}
+ @media(max-width:480px){.deck-weather-grid{gap:5px}.deck-weather-cell{padding:9px 2px}.deck-weather-cta{width:100%;padding:12px 8px}}
+ `;if(homeAnchor)document.head.append(deckWeatherStyle);
+ const weatherForecast20270101={13:23,14:24,15:24,16:25,17:26,18:26,19:26,20:24,21:22,22:20,23:19};
+ let weatherRenderKey="";
+ function renderDeckWeather(day,now,lang){
+  // El pronóstico es una consulta puntual del 1/1, no una medición en vivo.
+  const show=Boolean(homeAnchor&&day==="2027-01-01"&&now<"23:00"&&state.loaded&&state.date===day&&!state.deckPausedByShift.dinner&&!publicStatusFailed&&publicStatusAt>0&&Date.now()-publicStatusAt<=90000);
+  deckWeather.hidden=!show;if(!show)return;
+  const t={
+   es:{title:"¿Una cena al aire libre en el Deck?",intro:"Disfrutá la noche en La Tasca. Consultá disponibilidad para el Deck; sujeto al clima y confirmación del equipo.",now:"12:46 hs",forecast:"Pronóstico",meta:"Pronóstico consultado a las 12:46 · 1% de probabilidad de lluvia por la noche · ",live:"Ver clima actualizado",cta:"Consultar Deck por WhatsApp",foot:"La consulta no confirma una reserva. El Deck depende de las condiciones climáticas.",prefill:"Hola, vengo de la página. Quería consultar disponibilidad para cenar hoy en el Deck de La Tasca. ¡Gracias!"},
+   en:{title:"Dinner outdoors on the deck?",intro:"Enjoy an evening at La Tasca. Check deck availability, subject to weather and team confirmation.",now:"12:46",forecast:"Forecast",meta:"Forecast checked at 12:46 · 1% chance of rain tonight · ",live:"Check updated weather",cta:"Ask about the deck on WhatsApp",foot:"An enquiry does not confirm a booking. The deck depends on weather conditions.",prefill:"Hello, I am visiting your website and would like to check availability for dinner on La Tasca’s deck tonight. Thank you!"},
+   pt:{title:"Um jantar ao ar livre no Deck?",intro:"Aproveite a noite no La Tasca. Consulte a disponibilidade do deck, conforme o clima e confirmação da equipe.",now:"12h46",forecast:"Previsão",meta:"Previsão consultada às 12h46 · 1% de chance de chuva à noite · ",live:"Ver clima atualizado",cta:"Consultar Deck pelo WhatsApp",foot:"A consulta não confirma uma reserva. O Deck depende das condições climáticas.",prefill:"Olá, vim pelo site e gostaria de consultar a disponibilidade para jantar hoje no deck do La Tasca. Obrigado!"}
+  }[lang];
+  const h=Number(now.slice(0,2)),key=lang+"|"+h+"|"+(now<"13:46");
+  if(weatherRenderKey===key)return;weatherRenderKey=key;
+  weatherTitle.textContent=t.title;weatherIntro.textContent=t.intro;weatherCTA.textContent=t.cta;weatherCTA.href="https://wa.me/5492944788994?text="+encodeURIComponent(t.prefill);weatherFoot.textContent=t.foot;
+  weatherMeta.replaceChildren(document.createTextNode(t.meta),weatherLive);weatherLive.textContent=t.live;
+  const entries=[];
+  if(now<"13:46")entries.push([t.now,22,"☀"]);
+  else if(h<20&&weatherForecast20270101[h]!==undefined)entries.push([String(h).padStart(2,"0")+":00 · "+t.forecast,weatherForecast20270101[h],"☀"]);
+  for(const n of [20,22,23])if(h<=n)entries.push([n+":00",weatherForecast20270101[n],n===20?"☀":"☾"]);
+  weatherGrid.replaceChildren();
+  for(const [label,temp,icon] of entries){
+   const cell=document.createElement("div");cell.className="deck-weather-cell";
+   const top=document.createElement("span");top.textContent=label;
+   const val=document.createElement("strong");val.textContent=icon+" "+temp+"°C";
+   cell.append(top,val);weatherGrid.append(cell);
+  }
+ }
+
  // Última consulta exitosa del estado público; nunca la hora de visita.
  let publicStatusAt=0,publicStatusFailed=false;
  const freshness=document.createElement("div");
@@ -252,6 +305,7 @@
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
   renderUpdateStamp(day,lang);
   renderNewYearGreeting(day,lang);
+  renderDeckWeather(day,now,lang);
   banner.dataset.lunchPromo="false";dinnerNotice.hidden=true;
   const noWaitlistToday=day==="2026-12-30";
   const hideWaitingList=()=>{link.hidden=true;link.style.setProperty("display","none","important");link.removeAttribute("href");link.dataset.waitlist="false";foot.hidden=true;foot.style.setProperty("display","none","important");};
