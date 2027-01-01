@@ -4474,6 +4474,7 @@ const heading=document.createElement("h2"),mark=document.createElement("span"),c
 mark.className="weather-mark";mark.textContent="☀";mark.setAttribute("aria-hidden","true");heading.append(mark,document.createTextNode(" Villa La Angostura"));
 frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.title="Clima actual de Villa La Angostura";link.target="_blank";link.rel="noopener noreferrer";
 section.append(heading,caption,frame,link);target.before(section);
+const placeWeather=()=>{const notice=document.getElementById('deckWeatherNotice')||document.getElementById('salonCompletoAviso');if(notice&&notice.nextElementSibling!==section)notice.after(section);};window.addEventListener('reservations:pausechange',placeWeather);placeWeather();
 let activeLang="";
 const selectLang=()=>{const raw=document.documentElement.lang.toLowerCase();return raw.startsWith("en")?"en":raw.startsWith("pt")?"pt":"es"};
 const sync=(force=false)=>{const lang=selectLang();if(!force&&lang===activeLang)return;activeLang=lang;
