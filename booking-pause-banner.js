@@ -101,6 +101,37 @@
  @media(max-width:480px){#public-update-stamp{font-size:11px;gap:5px;padding:7px 10px}}
  `;
  document.head.append(freshnessStyle);
+ // Saludo de inicio de año: no reactiva los menús ni la campaña festiva.
+ const newYearGreeting=document.createElement("section");
+ newYearGreeting.id="newYearGreeting2027";newYearGreeting.hidden=true;
+ if(homeAnchor){
+  const greetingStyle=document.createElement("style");
+  greetingStyle.textContent=`
+   #newYearGreeting2027[hidden]{display:none!important}
+   #newYearGreeting2027{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(1320px,calc(100% - 32px));margin:14px auto 8px;padding:clamp(16px,3vw,29px) 18px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#7a211a 0%,#270c0b 56%,#090707 100%);color:#ffebc5;border:1px solid #be975b;border-radius:9px}
+   #newYearGreeting2027 strong{position:relative;z-index:1;display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,6vw,62px);font-weight:600;line-height:1.06;color:#f9dfaa;text-shadow:0 0 22px #ffc77266}
+   #newYearGreeting2027 span.greeting-copy{position:relative;z-index:1;display:block;font-size:clamp(12px,1.5vw,16px);line-height:1.5;margin-top:6px;color:#fff0d7}
+   #newYearGreeting2027 .greeting-spark{position:absolute;pointer-events:none;color:#ffde8d;font-size:clamp(12px,3vw,25px);line-height:1;text-shadow:0 0 12px #ffc467;animation:greetingSpark2027 2.8s ease-in-out infinite;animation-delay:var(--delay);opacity:.5}
+   @keyframes greetingSpark2027{0%,100%{opacity:.25;transform:scale(.72) rotate(-12deg)}50%{opacity:1;transform:scale(1.2) rotate(12deg)}}
+   @media(prefers-reduced-motion:reduce){#newYearGreeting2027 .greeting-spark{animation:none;opacity:.75}}
+   @media(max-width:700px){#newYearGreeting2027{width:calc(100% - 24px);padding:16px 14px;margin:10px auto 8px}}
+   #salonCompletoAviso[data-lunch-promo=true] .salon-completo-thanks{color:#addfc1!important}
+   #salonCompletoAviso[data-lunch-promo=true] .salon-completo-actions .salon-completo-primary:first-child{background:#efcf95!important;color:#211006!important}
+  `;
+  document.head.append(greetingStyle);
+  const greetingTitle=document.createElement("strong"),greetingText=document.createElement("span");greetingText.className="greeting-copy";
+  newYearGreeting.append(greetingTitle,greetingText);
+  for(const [x,y,d] of [[5,17,0],[13,73,.6],[24,28,1.2],[77,24,.35],[88,66,1.3],[95,18,.9]]){
+   const star=document.createElement("i");star.className="greeting-spark";star.setAttribute("aria-hidden","true");star.textContent="✦";star.style.cssText="left:"+x+"%;top:"+y+"%;--delay:"+d+"s";newYearGreeting.append(star);
+  }
+  freshness.after(newYearGreeting);
+ }
+ function renderNewYearGreeting(day,lang){
+  if(!homeAnchor)return;
+  newYearGreeting.hidden=day!=="2027-01-01";
+  const c={es:["¡Feliz 2027!","Gracias por elegirnos. Que sea un año de grandes encuentros."],en:["Happy 2027!","Thank you for choosing us. Here’s to a year of wonderful moments together."],pt:["Feliz 2027!","Obrigado por nos escolher. Que seja um ano de grandes encontros."]}[lang];
+  newYearGreeting.querySelector("strong").textContent=c[0];newYearGreeting.querySelector(".greeting-copy").textContent=c[1];
+ }
  const updateStampText=document.createElement("span"),updateStampTime=document.createElement("time");
  const pageStamp=document.createElement("div"),pageStampText=document.createElement("span"),pageStampTime=document.createElement("time");
  pageStamp.className="public-stamp-group public-stamp-page";
@@ -213,6 +244,8 @@
   link.dataset.waitlist="false";link.hidden=false;link.style.removeProperty("display");foot.hidden=false;foot.style.removeProperty("display");thanks.hidden=true;dinnerLink.hidden=true;
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
   renderUpdateStamp(day,lang);
+  renderNewYearGreeting(day,lang);
+  banner.dataset.lunchPromo="false";
   const noWaitlistToday=day==="2026-12-30";
   const hideWaitingList=()=>{link.hidden=true;link.style.setProperty("display","none","important");link.removeAttribute("href");link.dataset.waitlist="false";foot.hidden=true;foot.style.setProperty("display","none","important");};
   // Los avisos operativos son independientes del cierre de cocina y de las pausas en la base.
@@ -272,6 +305,24 @@
    message.textContent=active.map(s=>w.status(w[s],closed[s])).join(" · ")+". "+({es:"Gracias por elegirnos. Podés consultar disponibilidad para otras fechas.",en:"Thank you for choosing us. Check availability for other dates.",pt:"Obrigado por nos escolher. Consulte a disponibilidade para outras datas."})[lang];
    otherLink.hidden=true;dinnerLink.hidden=true;hideWaitingList();punctuality.textContent="";
   }else if(noWaitlistToday){hideWaitingList();punctuality.textContent="";}
+  // Antes del cierre de cocina, prioriza el almuerzo si las reservas siguen habilitadas.
+   const lunchOpen=now<"15:30"&&closed.dinner.length===2&&closed.lunch.length<2&&publicStatusAt>0&&!publicStatusFailed&&Date.now()-publicStatusAt<=90000;
+   if(homeAnchor&&lunchOpen){
+    const venues=["La Tasca","Santori"].filter(v=>!closed.lunch.includes(v));
+    const venue=venues.length===1?venues[0]:"";
+    const t={
+     es:{title:"¡Reservá tu almuerzo hoy!",available:venue?"Reservas abiertas en "+venue:"Reservas abiertas en La Tasca y Santori",message:"Te esperamos de 12:00 a 15:30 hs (cierre de cocina). Consultá los horarios disponibles.",dinner:"Cena de hoy · Salones completos. ¡Gracias por elegirnos!",cta:"Reservar almuerzo hoy"},
+     en:{title:"Book your lunch today!",available:venue?"Bookings open at "+venue:"Bookings open at La Tasca and Santori",message:"Join us from 12:00 to 15:30 (kitchen closes). Check available times.",dinner:"Tonight · Fully booked. Thank you for choosing us!",cta:"Book lunch today"},
+     pt:{title:"Reserve seu almoço hoje!",available:venue?"Reservas abertas em "+venue:"Reservas abertas no La Tasca e Santori",message:"Esperamos você das 12h às 15h30 (fechamento da cozinha). Consulte os horários disponíveis.",dinner:"Jantar de hoje · Salões lotados. Obrigado por nos escolher!",cta:"Reservar almoço hoje"}
+    }[lang];
+    hideWaitingList();punctuality.textContent="";
+    banner.dataset.lunchPromo="true";banner.dataset.openVenue="true";
+    title.textContent=t.title;thanks.textContent=t.available;thanks.hidden=false;
+    const lunchHigh=demandSnapshot.date===day&&Date.now()-demandSnapshot.at<=90000&&demandSnapshot.rows.some(r=>r.shift==="lunch"&&venues.includes(r.venue)&&r.demand==="high");
+    message.textContent=t.message+(lunchHigh?({es:" Alta demanda: reservá con anticipación.",en:" High demand: book ahead.",pt:" Alta procura: reserve com antecedência."})[lang]:"")+" "+t.dinner;
+    otherLink.hidden=false;otherLink.textContent=t.cta;otherLink.href="reservas.html?fecha="+day+"&turno=almuerzo"+(venue?"&restaurante="+encodeURIComponent(venue):"")+"#requestForm";
+    demandPanel.hidden=true;
+   }
  };
  const publish=()=>{window.reservationsPause=state;render();window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}))};
  const update=(rows)=>{
