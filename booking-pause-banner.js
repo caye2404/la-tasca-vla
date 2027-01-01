@@ -250,8 +250,9 @@
   if(banner.hidden)return;
   banner.dataset.partial="true";banner.dataset.demand="false";delay.hidden=true;actions.hidden=false;actions.style.display="";
   title.textContent=active.length===1?(closed[active[0]].length===2?w.both(w[active[0]]):w.one(w[active[0]],closed[active[0]][0])):w.title;
-  eyebrow.textContent=w.eyebrow;thanks.textContent=w.thanks;thanks.hidden=false;
-  const candidate=active.find(s=>closed[s].length===1)||[...shifts].reverse().find(s=>closed[s].length<2);
+  const dateLabel=day.split("-").reverse().join("/");
+  eyebrow.textContent=({es:"DISPONIBILIDAD DE MESAS",en:"TABLE AVAILABILITY",pt:"DISPONIBILIDADE DE MESAS"})[lang]+" · "+dateLabel;thanks.textContent=w.thanks;thanks.hidden=false;
+  const candidate=active.find(s=>closed[s].length===1);
   const availableVenue=candidate&&closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";
   banner.dataset.openVenue=String(Boolean(availableVenue));
   const availableHigh=Boolean(availableVenue&&demandSnapshot.date===day&&Date.now()-demandSnapshot.at<=90000&&demandSnapshot.rows.some(r=>r.venue===availableVenue&&r.shift===candidate&&r.demand==="high"));
@@ -262,21 +263,15 @@
   otherLink.hidden=!candidate;
   if(candidate){const other=closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";otherLink.textContent=w.book(w[candidate],other);otherLink.href="reservas.html?fecha="+day+"&turno="+(candidate==="dinner"?"cena":"almuerzo")+(other?"&restaurante="+encodeURIComponent(other):"")+"#requestForm"}
   if(noWaitlistToday){message.textContent=active.map(s=>w.status(w[s],closed[s])).join(" · ")+". "+(candidate?w.open(w[candidate],availableVenue):({es:"Podés reservar para otra fecha.",en:"Please choose another date.",pt:"Escolha outra data."})[lang]);}
-  // Durante el almuerzo, una pausa exclusivamente de cena no debe ocultar el turno diurno.
-  const lunchVenues=now<"15:15"&&active.length===1&&active[0]==="dinner"?closed.dinner.filter(v=>!closed.lunch.includes(v)):[];
-  if(lunchVenues.length){
-   const lunchVenue=lunchVenues.length===1?lunchVenues[0]:"";
-   dinnerLink.hidden=!candidate;dinnerLink.href=otherLink.href;dinnerLink.textContent=otherLink.textContent;
-   banner.dataset.openVenue="true";thanks.hidden=true;
-   const names=lunchVenue||"La Tasca & Santori";
-   title.textContent=({es:names+" · Reservá tu almuerzo",en:names+" · Book lunch",pt:names+" · Reserve seu almoço"})[lang];
-   message.textContent=({es:"Para el almuerzo las reservas online están habilitadas. "+closed.dinner.join(" y ")+": pausa únicamente para la cena. Consultá horarios disponibles para tu grupo.",en:"Online lunch bookings are open. "+closed.dinner.join(" and ")+": dinner bookings only are paused. Check available times for your group.",pt:"As reservas online para o almoço estão abertas. "+closed.dinner.join(" e ")+": pausa apenas para o jantar. Consulte os horários disponíveis para seu grupo."})[lang];
-   otherLink.hidden=false;otherLink.textContent=w.book(w.lunch,lunchVenue);otherLink.href="reservas.html?fecha="+day+"&turno=almuerzo"+(lunchVenue?"&restaurante="+encodeURIComponent(lunchVenue):"")+"#requestForm";
-  }
+  const lunchVenues=[]; // Do not advertise available lunch in the closure notice.
   const tomorrow=new Date(day+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+"#requestForm";
   link.dataset.waitlist="true";link.textContent=lunchVenues.length?({es:"Lista de espera · Cena · WhatsApp",en:"Dinner waiting list · WhatsApp",pt:"Lista de espera · Jantar · WhatsApp"})[lang]:w.cancel;link.href="https://wa.me/"+(active.length===1&&closed[active[0]].length===1&&closed[active[0]][0]==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(w.prefill(active.map(s=>w[s]).join(" / ")));foot.textContent=w.foot+" "+({es:"Te avisaremos si se libera una mesa. La lista de espera no confirma una reserva.",en:"We will contact you if a table becomes available. Joining the waiting list does not confirm a booking.",pt:"Avisaremos se surgir uma mesa. A lista de espera não confirma a reserva."})[lang];
-  if(noWaitlistToday){hideWaitingList();punctuality.textContent="";}
+  if(!candidate){
+   banner.dataset.openVenue="false";title.textContent=active.map(s=>closed[s].length===2?w.both(w[s]):w.one(w[s],closed[s][0])).join(" · ");
+   message.textContent=active.map(s=>w.status(w[s],closed[s])).join(" · ")+". "+({es:"Gracias por elegirnos. Podés consultar disponibilidad para otras fechas.",en:"Thank you for choosing us. Check availability for other dates.",pt:"Obrigado por nos escolher. Consulte a disponibilidade para outras datas."})[lang];
+   otherLink.hidden=true;dinnerLink.hidden=true;hideWaitingList();punctuality.textContent="";
+  }else if(noWaitlistToday){hideWaitingList();punctuality.textContent="";}
  };
  const publish=()=>{window.reservationsPause=state;render();window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}))};
  const update=(rows)=>{
