@@ -37,7 +37,10 @@
  foot.textContent="Aviso actualizado automáticamente · Válido solo por hoy";
  const delay=document.createElement("p");delay.className="salon-completo-delay";delay.hidden=true;
  const punctuality=document.createElement("p");punctuality.className="salon-completo-punctuality";
- frame.append(eyebrow,separator,title,thanks,message,delay,actions,foot,punctuality);banner.append(frame);
+ const dinnerNotice=document.createElement("div");dinnerNotice.className="salon-dinner-notice";dinnerNotice.hidden=true;
+ const dinnerNoticeTitle=document.createElement("strong"),dinnerNoticeText=document.createElement("p"),dinnerNoticeDates=document.createElement("a");
+ dinnerNoticeDates.className="salon-completo-action";dinnerNotice.append(dinnerNoticeTitle,dinnerNoticeText,dinnerNoticeDates);
+ frame.append(eyebrow,separator,title,thanks,message,delay,actions,dinnerNotice,foot,punctuality);banner.append(frame);
  const style=document.createElement("style");
  style.textContent=`
  .salon-completo-aviso[hidden],.salon-completo-aviso [hidden]{display:none!important}
@@ -55,6 +58,10 @@
  @media(prefers-reduced-motion:reduce){#salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"],#salonCompletoAviso .salon-completo-actions .salon-completo-secondary[data-waitlist="true"]::after{animation:none!important;transform:none!important;will-change:auto}}
  .salon-completo-line,.salon-completo-delay{display:none!important}
  .salon-completo-foot{display:block;margin:4px 0 0!important;color:#f2d6a5!important;font-size:clamp(12px,1.2vw,14px)!important;font-weight:650!important;line-height:1.5;max-width:650px}
+ .salon-dinner-notice{box-sizing:border-box;width:100%;max-width:620px;background:linear-gradient(120deg,#4b1412,#210b0b);border:1px solid #d88a70;border-left:4px solid #f19478;border-radius:7px;margin-top:9px;padding:15px 12px;text-align:center;color:#fff1e0}
+ .salon-dinner-notice>strong{display:block;font-family:Montserrat,Arial,sans-serif;font-size:clamp(17px,3vw,23px)!important;font-weight:800!important;color:#ffdfd2!important;line-height:1.3}
+ .salon-dinner-notice>p{margin:5px 0 0!important;color:#f9e1d1!important;font-size:14px!important;line-height:1.4}
+ .salon-dinner-notice>a{min-height:36px;margin-top:3px}
  .salon-completo-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;width:100%;max-width:620px;margin-top:9px}
  .salon-completo-action{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-family:Montserrat,Arial,sans-serif;font-weight:700!important;font-size:13px!important;line-height:1.35;min-height:38px;color:#ffe7bd!important;text-decoration:underline!important;text-underline-offset:3px}
  .salon-completo-actions .salon-completo-secondary{width:100%;max-width:450px;min-height:58px;padding:13px 20px;gap:11px;border:2px solid #ffe0a0;border-radius:6px;background:#edcf98;color:#183025!important;text-decoration:none!important;font-size:clamp(14px,2vw,17px)!important;box-shadow:0 0 0 0 #e8c48700;animation:none!important}
@@ -245,7 +252,7 @@
   const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
   renderUpdateStamp(day,lang);
   renderNewYearGreeting(day,lang);
-  banner.dataset.lunchPromo="false";
+  banner.dataset.lunchPromo="false";dinnerNotice.hidden=true;
   const noWaitlistToday=day==="2026-12-30";
   const hideWaitingList=()=>{link.hidden=true;link.style.setProperty("display","none","important");link.removeAttribute("href");link.dataset.waitlist="false";foot.hidden=true;foot.style.setProperty("display","none","important");};
   // Los avisos operativos son independientes del cierre de cocina y de las pausas en la base.
@@ -302,6 +309,7 @@
   link.dataset.waitlist="true";link.textContent=lunchVenues.length?({es:"Lista de espera · Cena · WhatsApp",en:"Dinner waiting list · WhatsApp",pt:"Lista de espera · Jantar · WhatsApp"})[lang]:w.cancel;link.href="https://wa.me/"+(active.length===1&&closed[active[0]].length===1&&closed[active[0]][0]==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(w.prefill(active.map(s=>w[s]).join(" / ")));foot.textContent=w.foot+" "+({es:"Te avisaremos si se libera una mesa. La lista de espera no confirma una reserva.",en:"We will contact you if a table becomes available. Joining the waiting list does not confirm a booking.",pt:"Avisaremos se surgir uma mesa. A lista de espera não confirma a reserva."})[lang];
   if(!candidate){
    banner.dataset.openVenue="false";title.textContent=active.map(s=>closed[s].length===2?w.both(w[s]):w.one(w[s],closed[s][0])).join(" · ");
+   if(active.length===1&&active[0]==="dinner"&&closed.dinner.length===2)title.textContent=({es:"Cena de hoy · Completa",en:"Tonight · Fully booked",pt:"Jantar de hoje · Lotado"})[lang];
    message.textContent=active.map(s=>w.status(w[s],closed[s])).join(" · ")+". "+({es:"Gracias por elegirnos. Podés consultar disponibilidad para otras fechas.",en:"Thank you for choosing us. Check availability for other dates.",pt:"Obrigado por nos escolher. Consulte a disponibilidade para outras datas."})[lang];
    otherLink.hidden=true;dinnerLink.hidden=true;hideWaitingList();punctuality.textContent="";
   }else if(noWaitlistToday){hideWaitingList();punctuality.textContent="";}
@@ -319,7 +327,10 @@
     banner.dataset.lunchPromo="true";banner.dataset.openVenue="true";
     title.textContent=t.title;thanks.textContent=t.available;thanks.hidden=false;
     const lunchHigh=demandSnapshot.date===day&&Date.now()-demandSnapshot.at<=90000&&demandSnapshot.rows.some(r=>r.shift==="lunch"&&venues.includes(r.venue)&&r.demand==="high");
-    message.textContent=t.message+(lunchHigh?({es:" Alta demanda: reservá con anticipación.",en:" High demand: book ahead.",pt:" Alta procura: reserve com antecedência."})[lang]:"")+" "+t.dinner;
+    message.textContent=t.message+(lunchHigh?({es:" Alta demanda: reservá con anticipación.",en:" High demand: book ahead.",pt:" Alta procura: reserve com antecedência."})[lang]:"");
+    dinnerNoticeTitle.textContent=({es:"CENA DE HOY · COMPLETA",en:"TONIGHT · FULLY BOOKED",pt:"JANTAR DE HOJE · LOTADO"})[lang];
+    dinnerNoticeText.textContent=({es:"La Tasca y Santori · Salones llenos. ¡Gracias por elegirnos!",en:"La Tasca and Santori · Fully booked. Thank you for choosing us!",pt:"La Tasca e Santori · Salões lotados. Obrigado por nos escolher!"})[lang];
+    dinnerNoticeDates.textContent=w.dates;dinnerNoticeDates.href=datesLink.href;datesLink.hidden=true;dinnerNotice.hidden=false;
     otherLink.hidden=false;otherLink.textContent=t.cta;otherLink.href="reservas.html?fecha="+day+"&turno=almuerzo"+(venue?"&restaurante="+encodeURIComponent(venue):"")+"#requestForm";
     demandPanel.hidden=true;
    }
