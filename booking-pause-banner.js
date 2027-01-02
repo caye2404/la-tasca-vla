@@ -322,6 +322,22 @@
    datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+next.toISOString().slice(0,10)+"#requestForm";
    return;
   }
+  // Ventana excepcional de reservas online del sábado 2 de enero.
+  if(day==="2027-01-02"&&!orderPage&&state.loaded&&state.date===day){
+   const open=now<"20:30"&&state.pausedByShift.dinner.length<2;
+   const t={
+    es:{title:open?(now<"20:00"?"¡Te esperamos a las 20:00 hs!":"Consultá el turno de las 20:30 hs"):"Cena de hoy · Reservas online cerradas",message:open?"Por alta demanda trabajamos por turnos. Consultá el primer turno disponible (20:00 o 20:30, según cupo). Desde las 21:00 no recibimos nuevas reservas online.":"Los horarios de reserva online para esta noche están cerrados. ¡Gracias por elegirnos!",cta:"Consultar y reservar primer turno"},
+    en:{title:open?(now<"20:00"?"Join us at 8 pm!":"Check the 8:30 pm seating"):"Tonight · Online bookings closed",message:open?"Due to high demand, we operate in seatings. Check availability at 8 or 8:30 pm. New online bookings from 9 pm onward are closed.":"Online bookings for tonight are closed. Thank you for choosing us!",cta:"Check & book early seating"},
+    pt:{title:open?(now<"20:00"?"Esperamos você às 20h!":"Consulte o turno das 20h30"):"Jantar de hoje · Reservas online encerradas",message:open?"Devido à alta procura, trabalhamos por turnos. Consulte disponibilidade às 20h ou 20h30. A partir das 21h não aceitamos novas reservas online.":"As reservas online para esta noite estão encerradas. Obrigado por nos escolher!",cta:"Consultar e reservar primeiro turno"}
+   }[lang];
+   demandPanel.hidden=true;banner.hidden=false;banner.dataset.partial="false";banner.dataset.demand="false";banner.dataset.openVenue="false";
+   eyebrow.textContent=({es:"HOY · CENA",en:"TODAY · DINNER",pt:"HOJE · JANTAR"})[lang]+" · 02/01/2027";
+   title.textContent=t.title;message.textContent=t.message;delay.hidden=true;actions.hidden=false;actions.style.display="";
+   hideWaitingList();punctuality.textContent="";otherLink.hidden=!open;
+   if(open){otherLink.textContent=t.cta;otherLink.href="reservas.html?fecha="+day+"&turno=cena#requestForm";}
+   datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha=2027-01-03#requestForm";
+   return;
+  }
   renderDemand(day,now,lang,w);
   // Disponibilidad comunicada por el equipo: solo cena del 27/12, sin reabrir el sistema.
   const deckOnly=day==="2026-12-27"&&now>="20:00"&&now<"23:00"&&(state.loaded&&state.date===day&&state.pausedByShift.dinner.length===2&&!state.deckPausedByShift?.dinner);
