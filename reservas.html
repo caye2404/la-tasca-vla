@@ -780,7 +780,7 @@ function refreshEarlyDinner(){
    const option=[...timeInput.options].find(o=>o.value===time);
    const control=document.createElement("button");control.type="button";control.textContent=time;control.dataset.slotTime=time;
    control.disabled=!option||option.disabled||shiftBlocked(quickShift);control.setAttribute("aria-pressed",String(chosen===time));
-   control.setAttribute("aria-label",time+(control.disabled?" · "+word.passed:""));
+   control.setAttribute("aria-label",time+(control.disabled?" · "+((dateInput.value==="2027-01-02"&&time>="21:00")?({es:"Completo",en:"Fully booked",pt:"Lotado"}[lang]):word.passed):""));
    control.addEventListener("click",()=>{
     if(control.disabled)return;
     timeInput.value=time;
@@ -803,7 +803,7 @@ function refreshEarlyDinner(){
   for(const group of groups){
    const optgroup=document.createElement("optgroup");optgroup.label=group.label;
    for(const time of group.slots){
-    const passed=isToday&&time<=currentTime,paused=(isToday&&shiftBlocked(time<"17:00"?"lunch":"dinner"));
+    const passed=isToday&&time<=currentTime,paused=(isToday&&shiftBlocked(time<"17:00"?"lunch":"dinner"))||(selected==="2027-01-02"&&time>="21:00");
     const option=new Option(passed?time+L("passed"):paused?time+({es:" · Turno completo",en:" · Fully booked",pt:" · Turno lotado"}[getLang()]||""):time,time);
     option.disabled=passed||paused;
     optgroup.append(option);
@@ -1189,7 +1189,7 @@ function refreshEarlyDinner(){
 })();
 </script>
 <script src="booking-receipt.js?v=4"></script>
-<script src="site-update.js" defer></script><script src="booking-pause-banner.js?v=30" defer></script>
+<script src="site-update.js" defer></script><script src="booking-pause-banner.js?v=36" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
 <script id="booking-fast-ux-script">
