@@ -852,9 +852,9 @@
     "Reservar uma mesa no La Tasca ou Santori"
   ],
   [
-    "SOLICITAR RESERVA EN LA WEB ↗",
-    "BOOK A TABLE ONLINE ↗",
-    "RESERVE UMA MESA ON-LINE ↗"
+    "RESERVAR POR WHATSAPP ↗",
+    "BOOK VIA WHATSAPP ↗",
+    "RESERVAR PELO WHATSAPP ↗"
   ],
   [
     "← Volver a La Tasca y Santori",
@@ -1187,7 +1187,7 @@
   }
 
   // Final public-page wording and accessible language switcher label.
-  for(const [es,en,pt] of [["Reservá online en La Tasca o Santori. También podés escribirnos para consultas y pedidos Take Away.","Book online at La Tasca or Santori. You can also message us about enquiries and takeaway orders.","Reserve on-line no La Tasca ou Santori. Você também pode nos escrever para tirar dúvidas e fazer pedidos para retirada."],["Idioma","Language","Idioma"],["Septiembre de 2026","September 2026","Setembro de 2026"],["12:00 a 16:00 hs","12:00–16:00","12:00–16:00"],["20:00 a 00:00 hs","20:00–00:00","20:00–00:00"]]){
+  for(const [es,en,pt] of [["Reservá por WhatsApp en La Tasca o Santori. También podés escribirnos para consultas y pedidos Take Away.","Book via WhatsApp at La Tasca or Santori. You can also message us about enquiries and takeaway orders.","Reserve pelo WhatsApp no La Tasca ou Santori. Você também pode nos escrever para tirar dúvidas e fazer pedidos para retirada."],["Idioma","Language","Idioma"],["Septiembre de 2026","September 2026","Setembro de 2026"],["12:00 a 16:00 hs","12:00–16:00","12:00–16:00"],["20:00 a 00:00 hs","20:00–00:00","20:00–00:00"]]){
     dictionary.set(normalize(es),en);
     DICTIONARY_PT.set(normalize(es),pt);
   }
