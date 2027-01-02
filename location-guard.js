@@ -44,7 +44,7 @@
    if(text.includes(suffix))text=text.split(suffix)[0].trim();
   }
   if(!text)text=copy.generic;
-  else if(!Object.values({es:"vengo de la página web",en:"came from the website",pt:"vim pelo site"}).some(marker=>text.toLowerCase().includes(marker))){
+  else if(!["vengo de la página","vengo de la pagina","vengo de la web","came from the website","found your website","vim pelo site"].some(marker=>text.toLowerCase().includes(marker))){
    const body=text.replace(/^(?:hola|hello|olá|ola)[,!\s]+/i,"").trim();
    text=copy.prefix+(body?" "+body.charAt(0).toUpperCase()+body.slice(1):"");
   }
